@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zelensky: main points</title>
+<style>
+  :root {
+    --bg: #faf8f4; --card: #ffffff; --ink: #1f2328; --muted: #5b6370;
+    --line: #e4e0d8; --x: #c2410c; --x-soft: #fdebe1; --y: #1d4ed8; --y-soft: #e3ebfd;
+    --shared: #6b7280;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --card: #1f2227; --ink: #e8e6e3; --muted: #9aa1ab;
+      --line: #33373e; --x: #fb923c; --x-soft: #3a2518; --y: #7aa2ff; --y-soft: #1c2640;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 32px; font-size: 1.05rem; }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  h2 { font-size: 1.25rem; margin: 0 0 14px; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Chromosome diagram */
+  .chromos { display: flex; gap: 40px; align-items: flex-end; justify-content: center; margin: 8px 0 20px; }
+  .chromo { text-align: center; }
+  .bar { width: 56px; border-radius: 28px; position: relative; overflow: hidden; margin: 0 auto 8px; }
+  .bar.x { height: 260px; background: var(--x); }
+  .bar.y { height: 96px; background: var(--y); }
+  .bar .tip { position: absolute; left: 0; right: 0; height: 14px; background: var(--shared); }
+  .bar .tip.top { top: 0; } .bar .tip.bottom { bottom: 0; }
+  .chromo b { display: block; font-size: 1.1rem; }
+  .chromo span { color: var(--muted); font-size: .9rem; }
+  .legend { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.x { color: var(--x); font-weight: 600; } td.y { color: var(--y); font-weight: 600; }
+
+  .genes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  .gene { background: var(--x-soft); border-radius: 10px; padding: 14px; }
+  .gene h3 { margin: 0 0 4px; font-size: 1rem; color: var(--x); }
+  .gene p { font-size: .92rem; margin: 0; }
+  .note { margin-top: 14px; font-size: .92rem; color: var(--muted); }
+
+  ol.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+  ol.timeline::before { content: ""; position: absolute; left: 13px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  ol.timeline li { position: relative; padding: 0 0 18px 44px; counter-increment: step; }
+  ol.timeline li:last-child { padding-bottom: 0; }
+  ol.timeline li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--x); color: var(--x); font-weight: 700; font-size: .85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.timeline { counter-reset: step; }
+  ol.timeline b { display: block; }
+
+  .callout { background: var(--y-soft); border-radius: 10px; padding: 14px 16px; margin-top: 12px; }
+
+  ol.questions { margin: 0; padding-left: 22px; }
+  ol.questions li { margin-bottom: 12px; font-weight: 500; }
+  ol.questions li:last-child { margin-bottom: 0; }
+  ol.questions li { margin-bottom: 20px; }
+  .answer {
+    display: block; width: 100%; margin-top: 8px; padding: 10px 12px; font: inherit; font-weight: 400;
+    color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; resize: vertical;
+  }
+  .answer:focus { outline: 2px solid var(--x); outline-offset: 1px; }
+  .actions { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+  #copy {
+    font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 8px;
+    background: var(--x); color: #fff; cursor: pointer;
+  }
+  #copy:hover { filter: brightness(1.08); }
+  #status { color: var(--muted); font-size: .92rem; }
+
+  @media (max-width: 520px) {
+    .chromos { gap: 24px; }
+    .bar.x { height: 200px; } .bar.y { height: 74px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Volodymyr Zelensky: the main points</h1>
+  <p class="lede">President of Ukraine since May 2019. An outstanding wartime communicator and coalition-builder, with a habit of concentrating power and protecting insiders.</p>
+
+  <section>
+    <h2>Who he is</h2>
+    <p>Before politics he was an actor, comedian and co-owner of the studio Kvartal 95. He played a fictional president in the TV series <i>Servant of the People</i>, then ran for real with a party of the same name.</p>
+    <p>His presidency splits into two periods: three years of peacetime politics, then leading the country through Russia's full-scale invasion from February 2022. Most of his reputation, good and bad, comes from the second.</p>
+    <div class="callout">This covers events up to late 2025. The war, peace talks and investigations kept moving after that, so check recent news. Where something is a judgment call rather than a fact, it says so.</div>
+  </section>
+
+  <section>
+    <h2>Timeline</h2>
+    <ol class="timeline">
+      <li><b>Apr 2019</b>Wins the runoff against Poroshenko with about 73%.</li>
+      <li><b>Jul 2019</b>Servant of the People wins an outright majority in parliament, a first in Ukraine's history.</li>
+      <li><b>2019–2020</b>Pulled into US politics (the Trump impeachment over their phone call). Prisoner exchanges. Constitutional Court crisis over anti-corruption rules.</li>
+      <li><b>2020–2021</b>Diia app launches. Farmland market opens after about 20 years of ban. Sanctions on Medvedchuk and his TV channels. "Anti-oligarch" law.</li>
+      <li><b>Feb 24, 2022</b>Russia launches the full-scale invasion. He stays in Kyiv.</li>
+      <li><b>2022</b>Russian forces pushed back from Kyiv, then out of most of Kharkiv region and from Kherson city. EU candidate status in June.</li>
+      <li><b>2023</b>Counteroffensive falls short. Defense procurement scandal; Reznikov replaced. Kolomoisky arrested. Black Sea exports reopen.</li>
+      <li><b>2024</b>Zaluzhnyi replaced by Syrskyi. Avdiivka falls. No election under martial law. EU accession talks open. Kursk incursion.</li>
+      <li><b>2025</b>Oval Office clash (Feb). US minerals deal (Apr). Law curbing NABU and SAP reversed after protests (Jul). Energoatom case reaches his circle; two ministers go, Yermak resigns (Nov). Peace talks continue.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Where he did well</h2>
+    <div class="genes">
+      <div class="gene"><h3>Staying in 2022</h3><p>Many expected the government to fall or flee within days. He stayed in Kyiv, and his daily addresses held the country together and turned world opinion. The biggest thing in his record, credited even by critics.</p></div>
+      <div class="gene"><h3>Foreign support</h3><p>Tens of billions in military and financial aid, sanctions on Russia, and weapons that were off the table at first (tanks, longer-range missiles, F-16s). Holding that coalition for years got harder over time.</p></div>
+      <div class="gene"><h3>EU process</h3><p>Candidate status in 2022 and accession talks in 2024, far faster than anyone expected before the war.</p></div>
+      <div class="gene"><h3>Digital state</h3><p>Diia put documents, business registration and many services on phones, and is studied by other countries.</p></div>
+      <div class="gene"><h3>Long-blocked reforms</h3><p>The farmland market, moving against Medvedchuk's network, and Kolomoisky's arrest broke taboos earlier governments avoided.</p></div>
+      <div class="gene"><h3>Wartime innovation</h3><p>A large drone and missile industry, and the Russian navy pushed back enough to reopen sea exports. Much of the credit is the military's and industry's.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where he did badly</h2>
+    <div class="genes">
+      <div class="gene" style="background:var(--y-soft)"><h3 style="color:var(--y)">Concentrating power</h3><p>A lot runs through the presidential office rather than parliament or cabinet. Yermak was seen as the most powerful unelected person in the country. Many posts went to his old business circle (e.g. Bakanov at the SBU, dismissed in 2022).</p></div>
+      <div class="gene" style="background:var(--y-soft)"><h3 style="color:var(--y)">Corruption close to him</h3><p>Defense procurement scandal (2023), then the 2025 Energoatom case naming Mindich, his former Kvartal 95 partner. In July 2025 he signed a law putting NABU and SAP under the prosecutor general, then reversed it within days after mass protests and EU pressure.</p></div>
+      <div class="gene" style="background:var(--y-soft)"><h3 style="color:var(--y)">Before the invasion</h3><p>Publicly played down Western warnings to avoid panic. Critics say it cost time, especially in the south, where Kherson region fell fast. Whether earlier mobilization would have helped is a judgment call.</p></div>
+      <div class="gene" style="background:var(--y-soft)"><h3 style="color:var(--y)">Military and mobilization</h3><p>The 2023 counteroffensive missed its goals. Mobilization came late and unevenly, with reported abuses by recruitment offices. Tension with Zaluzhnyi ended in his replacement.</p></div>
+      <div class="gene" style="background:var(--y-soft)"><h3 style="color:var(--y)">Media and opposition</h3><p>Major TV channels merged into one wartime "telethon," criticized as too friendly to the government. Sanctions on Poroshenko in 2025 were seen by critics as political.</p></div>
+      <div class="gene" style="background:var(--y-soft)"><h3 style="color:var(--y)">Elections postponed</h3><p>The law bans elections under martial law, and most Ukrainians in polls agreed. But his original term ended in May 2024, and Russia uses that to question his legitimacy.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The overall picture</h2>
+    <table>
+      <tr><th></th><th>Strongest</th><th>Weakest</th></tr>
+      <tr><td>Main points</td><td class="x">wartime leadership, foreign coalition, EU path</td><td class="y">concentrated power, insiders near corruption cases</td></tr>
+    </table>
+    <p class="note">His peacetime record before 2022 was mixed. His long-term legacy will depend a lot on how the war ends and whether the anti-corruption institutions keep their independence.</p>
+  </section>
+
+  <section>
+    <h2>Three questions for you</h2>
+    <ol class="questions">
+      <li><span class="q">Should a wartime president be judged by the same standards on corruption and concentrating power as a peacetime one, or is some of it the cost of war?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer"></textarea></li>
+      <li><span class="q">In early 2022 he played down the invasion warnings to avoid panic. Knowing what you know now, was that the wrong call, or understandable at the time?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer"></textarea></li>
+      <li><span class="q">Compare him with Poroshenko: whose biggest weakness was more similar, and what does that tell you about how Ukrainian politics works?</span>
+        <textarea class="answer" rows="3" placeholder="Your answer"></textarea></li>
+    </ol>
+    <div class="actions">
+      <button id="copy">Copy my answers</button>
+      <span id="status" aria-live="polite"></span>
+    </div>
+  </section>
+<script>
+  // Save answers in this browser, under this document's name
+  const STORAGE_KEY = 'review-page:zelensky';
+  const boxes = document.querySelectorAll('.answer');
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    boxes.forEach((box, i) => { if (saved[i]) box.value = saved[i]; });
+  } catch (e) {}
+  boxes.forEach(box => box.addEventListener('input', () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...boxes].map(b => b.value)));
+    } catch (e) {}
+  }));
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const items = document.querySelectorAll('ol.questions li');
+    const parts = [...items].map((li, i) => {
+      const q = li.querySelector('.q').textContent.trim();
+      const a = li.querySelector('.answer').value.trim() || '(no answer)';
+      return `${i + 1}. ${q}\n${a}`;
+    });
+    const message = 'My answers:\n\n' + parts.join('\n\n');
+    const status = document.getElementById('status');
+    try {
+      await navigator.clipboard.writeText(message);
+      status.textContent = 'Copied. Paste it back to your AI.';
+    } catch (e) {
+      status.textContent = 'Could not copy automatically.';
+    }
+  });
+</script>
+</main>
+</body>
+</html>

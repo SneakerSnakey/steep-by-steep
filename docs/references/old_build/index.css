@@ -1,0 +1,187 @@
+@import '@fontsource/klee-one/latin-400.css';
+@import '@fontsource/klee-one/latin-600.css';
+@import 'tailwindcss' source(none);
+/* Each folder is listed by hand: a catch-all ~/.gitignore ("*") would otherwise hide
+   every file from Tailwind's scanner. Add a line here when you add a new folder under src. */
+@source './*.jsx';
+@source './components/*.jsx';
+@source './components/ui/*.jsx';
+@source './data/*.jsx';
+
+:root {
+  --ink: #e8eef6;
+  --ink-muted: rgba(232, 238, 246, 0.55);
+  --light: #ff6a1a;
+  --edge: 24px;
+  --steep-bg: #1d4a60;
+  --slow: cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+@theme {
+  --font-sans: 'Klee One', serif;
+  --color-ink: #e8eef6;
+  --color-ink-muted: rgba(232, 238, 246, 0.55);
+  --color-light: #ff6a1a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: 'Klee One', serif;
+  color: var(--ink);
+  background: var(--steep-bg);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 1.5px dashed var(--ink-muted);
+  outline-offset: 6px;
+}
+
+/* ---------- type ---------- */
+.t-name {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.08;
+}
+.t-timer {
+  font-size: 72px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--light);
+  font-variant-numeric: tabular-nums;
+}
+.t-note {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* ---------- painted background ---------- */
+.screen {
+  background: var(--steep-bg);
+  transition: background-color 1.2s var(--slow);
+}
+
+/* soft brush-stroke texture over the whole screen */
+.brush {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  mix-blend-mode: soft-light;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.003 0.045' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -0.55'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.11' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0.05  0 0 0 0 0.1  0 0 0 1.3 -0.5'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 600px 600px, 400px 400px;
+}
+
+/* ---------- glow levels (brew check) ---------- */
+.glow {
+  transition:
+    opacity 1.4s var(--slow),
+    transform 1.4s var(--slow);
+  transform-origin: center;
+}
+.glow[data-level='idle'] {
+  opacity: 0.22;
+  transform: scale(0.85);
+}
+.glow[data-level='perfect'] {
+  opacity: 0.95;
+  transform: scale(1.05);
+}
+.glow[data-level='good'] {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+.glow[data-level='issues'] {
+  opacity: 0.6;
+  transform: scale(0.92);
+  animation: flicker 2.6s steps(1, end) infinite;
+}
+.glow[data-level='ruins'] {
+  opacity: 0;
+  transform: scale(0.7);
+}
+@keyframes flicker {
+  0% { opacity: 0.6; }
+  8% { opacity: 0.25; }
+  12% { opacity: 0.55; }
+  30% { opacity: 0.45; }
+  34% { opacity: 0.15; }
+  38% { opacity: 0.6; }
+  62% { opacity: 0.5; }
+  66% { opacity: 0.2; }
+  70% { opacity: 0.58; }
+  100% { opacity: 0.6; }
+}
+
+/* ---------- pour-time wash ---------- */
+.wash {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 70% 45%, rgba(255, 106, 26, 0.55), rgba(255, 106, 26, 0.28) 70%);
+  opacity: 0;
+}
+.wash.on {
+  animation: wash 3.2s var(--slow) 1;
+}
+@keyframes wash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  45% { opacity: 0; }
+  65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- gentle fades ---------- */
+.fade {
+  transition: opacity 0.9s var(--slow), transform 0.9s var(--slow);
+}
+.fade[data-show='false'] {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+.fade[data-show='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* the silhouette that flies into the teaware */
+.flyer {
+  position: fixed;
+  z-index: 25;
+  pointer-events: none;
+  transition:
+    transform 1.1s var(--slow),
+    opacity 1.1s var(--slow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow[data-level='issues'] {
+    animation: none;
+  }
+}
