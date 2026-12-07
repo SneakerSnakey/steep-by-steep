@@ -38,7 +38,7 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 
 ## Typography
 
-Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Nothing smaller than 22px. On laptop (1024px and wider) every size goes up one step.
+Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Nothing smaller than 22px. On laptop (1024px and wider) sizes go up: tea name 72, words 38, numbers 44, timer 200.
 
 ## Shapes and texture
 

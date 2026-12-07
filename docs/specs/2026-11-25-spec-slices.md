@@ -3,7 +3,6 @@
 Spec: 2026-11-25-spec.md
 
 - [x] Slice 1: Pick a tea, Pour, and steep after steep
-  - Filled in: the timer sits on the left at the sliders' spot, the teaware stays on the right while steeping
   - Filled in: the teaware glows half-bright once a tea is picked, as a stand-in until the brew check (Slice 3) sets the levels
   - Filled in: "Pour" and tapping the teaware are ignored while the timer runs; "Pour" comes back at 0
   - Filled in: the silhouette doesn't fly into the teaware yet; picking a tea fades the sliders in
@@ -12,7 +11,9 @@ Spec: 2026-11-25-spec.md
   - Refined: on laptop (1024px and wider) text is a size up (name 56px, timer 110px, other text 30px) and silhouettes are bigger
   - Refined: the start screen shows "Steep by steep" above the gaiwan; "Pick / your tea" appears only after tapping the gaiwan
   - Refined: restyled to DESIGN.md: brush ink on kraft paper (grain, scratches, worn edges), the Z1 gaiwan paints itself stroke by stroke, words in Yuji Boku, numbers and every "g" in Nanum Brush Script; the half-bright glow is gone until Slice 3 gets a new look for it
-  - Try it: Tap the gaiwan, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the ink timer counts down 8 s and stops at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
+  - Refined: the timer sits at the top centre and fades out when it reaches 0; on laptop everything is bigger (name 72px, words 38px, numbers 44px, timer 200px, larger gaiwan and leaves)
+  - Refined: nothing shifts after a tap: the "change tea" line always keeps its space, and fades no longer slide
+  - Try it: Tap the gaiwan, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the ink timer counts down 8 s and fades out at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
   - Boxes: Start screen, Tea info, Saved setup, Steep time, Timer, Steeping screen (timer only)
   - Checks:
     - Green tea, 6 g, 100 ml, 95 °C gives 8, 10, 13, 15 s

@@ -29,7 +29,7 @@ function TeaName({ name }) {
 
 function Leaf({ tea }) {
   return (
-    <svg viewBox="0 0 32 32" className="size-6 shrink-0 overflow-visible lg:size-10" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" filter="url(#dry-brush)" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="size-6 shrink-0 overflow-visible lg:size-12" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" filter="url(#dry-brush)" aria-hidden="true">
       {tea.leaf}
     </svg>
   )
@@ -81,6 +81,7 @@ export default function App() {
 
   const aside = state.listOpen || tea // teaware moved to the right
   const showPour = canPour(state) && !running
+  const showChange = Boolean(tea) && !steeping && !state.listOpen
 
   return (
     <main className="relative flex h-full flex-col overflow-hidden bg-paper p-edge">
@@ -88,20 +89,37 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
-      <header className="relative z-10 min-h-[86px] lg:min-h-[124px]">
+      <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px]">
         <div className="fade" data-show={Boolean(tea || state.listOpen)} aria-hidden={!(tea || state.listOpen)}>
           <TeaName name={tea ? tea.name : 'Pick your tea'} />
         </div>
-        {tea && !steeping && !state.listOpen && (
-          <button className="t-word mt-2 text-ink-muted" onClick={() => dispatch({ type: 'openList' })}>
-            change tea
-          </button>
-        )}
+        {/* always takes its space, so nothing below moves when it shows or hides */}
+        <button
+          className="t-word fade mt-2 text-ink-muted"
+          data-show={showChange}
+          aria-hidden={!showChange}
+          tabIndex={showChange ? 0 : -1}
+          onClick={() => dispatch({ type: 'openList' })}
+        >
+          change tea
+        </button>
       </header>
+
+      {/* the timer: top centre, shown only while it counts down */}
+      <div
+        className="fade fade-late pointer-events-none absolute left-1/2 top-[156px] z-10 -translate-x-1/2 lg:top-6"
+        data-show={running}
+        aria-hidden={!running}
+        aria-live="polite"
+      >
+        <span className="t-timer block text-ink" data-testid="timer">
+          {left}
+        </span>
+      </div>
 
       <section className="relative z-10 flex flex-1 items-center">
         {/* left: tea list, then sliders, then the timer */}
-        <div className="relative w-[56%] max-w-[420px] self-stretch">
+        <div className="relative w-[56%] max-w-[420px] lg:max-w-[560px] self-stretch">
           <ul
             className="fade absolute inset-0 m-0 flex list-none flex-col justify-center gap-1 p-0"
             data-show={state.listOpen}
@@ -150,16 +168,6 @@ export default function App() {
               format={(c) => `${c} °C`}
             />
           </div>
-
-          <div
-            className="fade fade-late absolute inset-0 flex items-center"
-            data-show={steeping}
-            aria-live="polite"
-          >
-            <span className="t-timer text-ink" data-testid="timer">
-              {left}
-            </span>
-          </div>
         </div>
 
         {/* the teaware: centre at first, slides right for the list */}
@@ -177,14 +185,14 @@ export default function App() {
               Steep by steep
             </p>
             <button
-              className="block w-[min(40vw,340px)]"
+              className="block w-[min(40vw,340px)] lg:w-[min(36vw,440px)]"
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'teaware'}
             >
               <Gaiwan key={aside ? "aside" : "start"} paint={!aside} />
             </button>
             <button
-              className="t-word fade text-[26px] text-ink lg:text-[34px]"
+              className="t-word fade text-[26px] text-ink lg:text-[44px]"
               data-show={showPour}
               aria-hidden={!showPour}
               onClick={pour}

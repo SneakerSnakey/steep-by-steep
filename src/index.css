@@ -106,16 +106,16 @@ body {
 /* laptop and wider: every size one step up */
 @media (min-width: 1024px) {
   .t-name {
-    font-size: 56px;
+    font-size: 72px;
   }
   .t-word {
-    font-size: 30px;
+    font-size: 38px;
   }
   .t-num {
-    font-size: 34px;
+    font-size: 44px;
   }
   .t-timer {
-    font-size: 110px;
+    font-size: 200px;
   }
 }
 
@@ -158,7 +158,7 @@ body {
 
 /* gentle fades */
 .fade {
-  transition: opacity 0.9s var(--slow), transform 0.9s var(--slow);
+  transition: opacity 0.9s var(--slow);
 }
 /* waits for what it replaces to fade out first */
 .fade-late[data-show='true'] {
@@ -166,7 +166,6 @@ body {
 }
 .fade[data-show='false'] {
   opacity: 0;
-  transform: translateY(6px);
   pointer-events: none;
 }
 
