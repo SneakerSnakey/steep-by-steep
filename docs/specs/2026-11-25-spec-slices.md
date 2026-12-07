@@ -13,6 +13,8 @@ Spec: 2026-11-25-spec.md
   - Refined: restyled to DESIGN.md: brush ink on kraft paper (grain, scratches, worn edges), the Z1 gaiwan paints itself stroke by stroke, words in Yuji Boku, numbers and every "g" in Nanum Brush Script; the half-bright glow is gone until Slice 3 gets a new look for it
   - Refined: the timer sits at the top centre and fades out when it reaches 0; on laptop everything is bigger (name 72px, words 38px, numbers 44px, timer 200px, larger gaiwan and leaves)
   - Refined: nothing shifts after a tap: the "change tea" line always keeps its space, and fades no longer slide
+  - Refined: one rhythm for every change: what's leaving fades out, then what's new fades in, all together ("Pick your tea" and the tea name included)
+  - Refined: tapping Pour slides the gaiwan back to the centre, where it sat on the start screen, under the timer
   - Try it: Tap the gaiwan, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the ink timer counts down 8 s and fades out at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
   - Boxes: Start screen, Tea info, Saved setup, Steep time, Timer, Steeping screen (timer only)
   - Checks:

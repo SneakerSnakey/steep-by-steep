@@ -79,7 +79,8 @@ export default function App() {
     else if (!steeping && !state.listOpen) dispatch({ type: 'openList' })
   }
 
-  const aside = state.listOpen || tea // teaware moved to the right
+  const aside = state.listOpen || (Boolean(tea) && !steeping) // gaiwan on the right while choosing
+  const started = Boolean(tea) || state.listOpen // past the start screen
   const showPour = canPour(state) && !running
   const showChange = Boolean(tea) && !steeping && !state.listOpen
 
@@ -90,8 +91,14 @@ export default function App() {
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
       <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px]">
-        <div className="fade" data-show={Boolean(tea || state.listOpen)} aria-hidden={!(tea || state.listOpen)}>
-          <TeaName name={tea ? tea.name : 'Pick your tea'} />
+        {/* two titles in the same spot, so one fades out before the other fades in */}
+        <div className="grid">
+          <div className="fade col-start-1 row-start-1" data-show={state.listOpen} aria-hidden={!state.listOpen}>
+            <TeaName name="Pick your tea" />
+          </div>
+          <div className="fade col-start-1 row-start-1" data-show={Boolean(tea) && !state.listOpen} aria-hidden={!tea || state.listOpen}>
+            {tea && <TeaName name={tea.name} />}
+          </div>
         </div>
         {/* always takes its space, so nothing below moves when it shows or hides */}
         <button
@@ -107,7 +114,7 @@ export default function App() {
 
       {/* the timer: top centre, shown only while it counts down */}
       <div
-        className="fade fade-late pointer-events-none absolute left-1/2 top-[156px] z-10 -translate-x-1/2 lg:top-6"
+        className="fade pointer-events-none absolute left-1/2 top-[156px] z-10 -translate-x-1/2 lg:top-6"
         data-show={running}
         aria-hidden={!running}
         aria-live="polite"
@@ -170,7 +177,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* the teaware: centre at first, slides right for the list */}
+        {/* the gaiwan: centre at first, right for the list and sliders, back to centre once you Pour */}
         <div
           className="ware pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-center"
           style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
@@ -179,8 +186,8 @@ export default function App() {
             {/* the start screen's line above the gaiwan, gone once you tap it */}
             <p
               className="t-name fade absolute bottom-full m-0 mb-6 whitespace-nowrap text-ink"
-              data-show={!aside}
-              aria-hidden={Boolean(aside)}
+              data-show={!started}
+              aria-hidden={started}
             >
               Steep by steep
             </p>
@@ -189,7 +196,7 @@ export default function App() {
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'teaware'}
             >
-              <Gaiwan key={aside ? "aside" : "start"} paint={!aside} />
+              <Gaiwan key={started ? "later" : "start"} paint={!started} />
             </button>
             <button
               className="t-word fade text-[26px] text-ink lg:text-[44px]"
