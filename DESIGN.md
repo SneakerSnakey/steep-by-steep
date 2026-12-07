@@ -1,28 +1,20 @@
 ---
 name: Tea steep timer
 colors:
-  steep-1: "#1D4A60"   # start: the orange door's night teal
-  steep-2: "#224B71"
-  steep-3: "#264D81"
-  steep-4: "#2B4E92"
-  steep-5: "#2F53A0"   # middle: the dusk blue (worker on the tower)
-  steep-6: "#335CAC"
-  steep-7: "#3864B7"
-  steep-8: "#3C6DC3"   # final: the sky over the field
-  ink: "#E8EEF6"
-  ink-muted: "rgba(232, 238, 246, 0.55)"
-  light: "#FF6A1A"
+  paper-fresh: "#C9B79A"    # steep 1 of every new tea
+  paper-aged: "#B69C75"     # steep 8 and after
+  ink: "#1B1714"            # sumi black
+  ink-muted: "#1B171488"    # ink at about half strength
+  wear: "#6E4F28"           # scratches and age spots
+  stain: "#7A4A1C"          # cup rings and worn edges
+  seal: "#B4302A"           # red seal: warnings only
 typography:
-  font-family: "Klee One, serif"
-  tea-name:
-    font-size: 38px
-    font-weight: 600
-  timer:
-    font-size: 72px
-    font-weight: 600
-  note:
-    font-size: 22px
-    font-weight: 400
+  words: "Yuji Boku"              # tea name, "change tea", "Pour", "Steep by steep"
+  numbers: "Nanum Brush Script"   # slider values, timer, and every letter g
+  tea-name: 44px
+  words-small: 22px
+  numbers-small: 26px
+  timer: 72px
 rounded:
   none: 0
 spacing:
@@ -33,52 +25,45 @@ spacing:
 
 ## Overview
 
-A quiet night that slowly turns into day, one steep at a time. Each screen is one calm, painted blue with a single warm glow around the teaware, like the orange door in the dark. While the tea steeps, steam rises with a brushy edge and leaves the screen one step lighter, and a little ink man passes the time. When the steam reaches the top, it's time to pour.
+A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots of quiet empty space around it, like a calligraphy painting of a tea table. The gaiwan paints itself stroke by stroke as if someone is drawing it in front of you. As the session goes on, the paper gets older with every steep; a new tea starts on fresh paper.
 
 ## Colors
 
-- **Steep blues (steep-1 to steep-8):** the full-screen background, one per steep. They go from the door's night teal, through the dusk blue, to the field sky. Steep 1 is the darkest. Each steep moves one step and never skips ahead.
-- **Steam:** the next steep's blue, with a leading edge mixed about 22% toward white so you can see it rising. When the steam reaches the top, the screen has turned into the next blue.
-- **Light (#FF6A1A):** the only warm color. It's used for the glow around the teaware, the running timer and the soft wash that flashes at pour time, and nowhere else: not for text, lines or decoration.
-- **Glow brightness shows the brew check:** bright (perfect), dimmer (good), flickering (issues), out (ruins the tea). Before a tea is picked, the glow is dim. No traffic-light colors.
-- **Ink:** the tea name, the tea list, slider values, "Pour", the note, the silhouettes and the little man. Muted ink is for the first word of the tea name, the note, unpicked teas, "change tea", "finish" and "discard steep".
+- **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
+- **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background.
+- **Ink-muted:** the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
+- **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
+- **Seal (red):** only for warnings, shown as a small square red seal stamped next to the warning's note line (like "100° will burn green tea, so try 80°"). Never for decoration, buttons, the tea name or normal text.
+- No other colors. What replaces the old orange signal (the pour-time alert) is still open and gets designed later.
 
 ## Typography
 
-Klee One everywhere: relaxed letters that look written by a calm hand, nothing like a work presentation. The tea name and timer are in its bold weight. The tea name is stacked on two lines, with the first word in muted ink and the second in full ink. Text is in normal sentence case, never all caps.
-
-There's no tiny text: nothing smaller than the note size (22px). Besides the tea name and the timer, a screen may show the tea list, the three slider values (grams, ml, °C), the words "Pour", "change tea", "finish" or "discard steep", and at most one note line (like "100° will burn green tea, so try 80°"). The steep number isn't written anywhere: the blue shows it. The app is in English.
+Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Nothing smaller than 22px. On laptop (1024px and wider) every size goes up one step.
 
 ## Shapes and texture
 
-- No boxes, cards or rounded corners. Things sit straight on the painted background.
-- A soft brush-stroke texture lies over the whole screen, like the painting.
-- The glow and the steam's edge are rough and brushy, never clean geometric shapes.
-- Teaware is a simple drawing in the painted style. It should match real teaware (a gaiwan or a glass) and read at a glance. The exact drawing gets made during the build.
-- Each of the eight teas has a small ink silhouette of its leaf, next to its name in the tea list.
-- The little man is a small ink figure in the bottom left, in the same painted style. His 19 activities are drawn without logos.
-- Sliders are a thin ink line with a round ink thumb, no track fill or boxes.
-
-## Motion
-
-- Tapping the teaware slides it to the right to make room for the tea list, the way the watch moves aside on the watch site.
-- Picking a tea sends its silhouette flying into the teaware, then the sliders fade in.
-- The steam rises steadily over the whole steep. At pour time a soft orange wash flashes over the screen twice.
-- The little man's activities are slow and meditative, not realistic physics. At pour time he stops and slowly turns toward the teaware.
-- Slow and calm only: no bounces, springs or wobbles.
+- **The paper (B1):** fine grain, faint hairline scratches, and slightly darker worn edges. With each steep: the color yellows, more scratches and small age spots appear, the edges darken a little, and a tea cup ring is added every couple of steeps (five by steep 8).
+- **The gaiwan (Z1):** brush strokes that swell in the middle and thin to a point at both ends, with a dry, slightly ragged edge. A closed lid sitting inside a rim that flares out past it on both sides, a bowl that sinks deeper on the left than the right, a small knob and a small foot. Two thin cuts where the brush lifted: through the lid's right shoulder and the bowl's right side.
+- No boxes, cards, borders, shadows or rounded corners. Everything sits straight on the paper.
+- Sliders are a thin ink line with a small round ink thumb.
 
 ## Icons
 
-None. The glowing teaware, the silhouettes, the little man and the text carry everything.
+None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf silhouettes are drawn in the same tapered brush.
+
+## Motion
+
+- The gaiwan paints itself stroke by stroke, left to right, on the start screen.
+- The paper ages with a slow fade between steeps, never a jump.
+- Slow and calm only: no bounces, springs or wobbles.
+- Saved for later, not on the main screen: "Pour" written as a stream of letters and dots falling from the teaware into a small cup.
 
 ## Do's and don'ts
 
-- Do keep each screen to the fewest things: the tea name, the teaware, the timer when it's running, the little man while steeping, at most one note, and one glow.
-- Don't add small labels, captions or tiny text.
-- Do make the glowing teaware the one main tap target, with the word "Pour" beside it so it's obvious at a glance. "change tea", "finish" and "discard steep" are plain muted words, never buttons.
-- Do let color show progress: the blue and the steam tell you how far along you are.
-- Don't add buttons that look like boxes, pills or outlined rectangles.
-- Don't use a second warm color, red, or any color outside the blues, ink and the one orange.
-- Don't use white, cream or gray backgrounds, or purple and indigo.
-- Don't add decorative gradients, glows or shadows. The steam, the soft glow around the teaware and the pour-time wash are the only exceptions.
-- Don't use emoji or icon sets.
+- Do keep one drawing on the screen and lots of empty paper around it.
+- Do let the paper's age show the steep: nothing writes the steep number.
+- Do keep the strokes unfinished: cuts and dry ends are part of the look.
+- Don't add a second drawing style: no thin even pen lines, no clean geometric shapes.
+- Do save the red seal for warnings, so it means something when it appears.
+- Don't add any other accent color, gradient, glow or shadow; the paper's own wear marks are the only shading.
+- Don't use emoji, icon sets, white or gray backgrounds, or purple and indigo.

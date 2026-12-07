@@ -13,6 +13,21 @@ The screen's colors change from steep to steep, going from night toward day. Eac
 
 **Update (round 3 → 4):** the color change should be gentle. Use only three of the blues: the orange door's teal-blue as the start, the blue dusk (worker) as the middle, and the sky over the field as the final. Fill the steeps in between with transitional blues. The red beacon is dropped as a steep color.
 
+## Calligraphy redesign (2026-12-07)
+
+- `calligraphy_tea_table.webp` — pasted by me. A small tea table drawn in one dark green hand-drawn ink line on kraft paper, with small spaced capitals underneath. What I like: the calligraphy feel, as if someone drew it by hand; one small drawing in the middle and lots of quiet paper around it. The gaiwan should appear as if it's being drawn in front of me. Keep the steam and the colour change from steep to steep.
+
+The tea table is the base for the background and the minimal feel: quiet paper, one small drawing, lots of empty space.
+
+- `sumi_teapot_and_cup.png` — pasted by me. A teapot and a stacked cup in thick black sumi brush on warm white paper, a small red seal and a signature. What I like: the unusual shapes of the cups, the calligraphy style, and text where colour is the one aesthetic accent (like the red seal).
+- `maroon_pouring_teapot.png` — pasted by me. A maroon teapot silhouette pouring, and the stream of tea is written as calligraphy, trailing off into dots, down into a bowl. What I like: the text that flows out of the teapot.
+- `brush_pot_three_cups.png` — pasted by me. A loose, chunky brush drawing of a pot pouring into three round cups. What I like: the unusual shapes of the cups.
+
+- `aged_paper_scratches.webp` — pasted by me. Old light paper with faint hairline scratches and darker, worn edges. For the background elements.
+- `tea_stain_paper.webp` — pasted by me. Kraft paper with brown watercolour tea stains bleeding in from the corners. For the background elements. I also like the idea of cut elements, leaves, or a burnt part of the paper.
+
+**Saved for later (2026-12-07):** the "Pour" written as a stream of letters and dots falling from the teaware into a small cup (from the maroon teapot) — not on the main screen for now; use it somewhere else in the design later.
+
 ## Interface
 
 - `interface-watch-site.webp` and `interface-watch-site-2.webp` — a watch product page. What I like: a big object that moves to the side when you interact, with huge wide lettering next to it. Same idea for my app with a tea glass and the tea type.
