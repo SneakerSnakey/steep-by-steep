@@ -1,5 +1,5 @@
-// Time to pour off: plays twice when the timer reaches 0. Three looks to compare
-// (?alert=enso, wash or pour in the address); the ensō is the default.
+// Time to pour off: plays twice when the timer reaches 0. The ensō brushes around the
+// gaiwan while a soft ink wash darkens the paper, both together.
 import { useMemo } from 'react'
 import { brushOutline, smoothPath } from '@/lib/brush'
 
@@ -28,13 +28,4 @@ export function Enso() {
 
 export function Wash() {
   return <div className="alert-wash pointer-events-none fixed inset-0 z-20 bg-ink" aria-hidden="true" />
-}
-
-// painted in the empty space at the top, where the timer was
-export function BigPour() {
-  return (
-    <div className="pointer-events-none fixed inset-x-0 top-[140px] z-20 flex justify-center lg:top-6" aria-hidden="true">
-      <span className="alert-pour text-ink">Pour</span>
-    </div>
-  )
 }

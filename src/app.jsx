@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { BigPour, Enso, Wash } from '@/components/alert'
+import { Enso, Wash } from '@/components/alert'
 import { Gaiwan } from '@/components/gaiwan'
 import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
@@ -8,10 +8,9 @@ import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { loadSetup, saveSetup } from '@/lib/storage'
 import { initialState, reduce, canPour, isRunning, secondsLeft } from '@/lib/session'
 import { paperAge, paperColor } from '@/lib/age'
-import { alertKind, playBell } from '@/lib/alert'
+import { playBell } from '@/lib/alert'
 import { createAwake } from '@/lib/awake'
 
-const ALERT = alertKind(globalThis.location?.search)
 const ALERT_MS = 3800 // two plays, then it's gone
 
 // Redraws a few times a second while active; always reads the real clock.
@@ -221,7 +220,7 @@ export default function App() {
           style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
         >
           <div className="pointer-events-auto relative flex flex-col items-center gap-2">
-            {alertAt && ALERT === 'enso' && <Enso key={alertAt} />}
+            {alertAt && <Enso key={alertAt} />}
             {/* the start screen's line above the gaiwan, gone once you tap it */}
             <p
               className="t-name fade absolute bottom-full m-0 mb-6 whitespace-nowrap text-ink"
@@ -249,8 +248,7 @@ export default function App() {
           </div>
         </div>
       </section>
-      {alertAt && ALERT === 'wash' && <Wash key={alertAt} />}
-      {alertAt && ALERT === 'pour' && <BigPour key={alertAt} />}
+      {alertAt && <Wash key={alertAt} />}
     </main>
   )
 }

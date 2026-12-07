@@ -30,11 +30,12 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 ## Colors
 
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
-- **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background.
+- **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
 - **Ink-muted:** the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
 - **Seal (red):** only for warnings, shown as a small square red seal stamped next to the warning's note line (like "100° will burn green tea, so try 80°"). Never for decoration, buttons, the tea name or normal text.
-- No other colors. What replaces the old orange signal (the pour-time alert) is still open and gets designed later.
+- **Pour-off alert:** at 0, an ensō (one brush circle) paints itself around the gaiwan and "Pour" while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
+- No other colors.
 
 ## Typography
 
@@ -54,7 +55,9 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 ## Motion
 
 - The gaiwan paints itself stroke by stroke, left to right, on the start screen.
-- The paper ages with a slow fade between steeps, never a jump.
+- The paper ages second by second through each steep, never a jump.
+- While the tea steeps, faint sumi mountains brush themselves across the lower background and fade, a new set every 5 seconds.
+- At 0: the ensō and the ink wash play together, twice, with one soft bell.
 - Slow and calm only: no bounces, springs or wobbles.
 - Saved for later, not on the main screen: "Pour" written as a stream of letters and dots falling from the teaware into a small cup.
 

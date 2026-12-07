@@ -1,15 +1,8 @@
 import { describe, expect, test, vi } from 'vitest'
-import { alertKind, playBell } from './alert'
+import { playBell } from './alert'
 import { createAwake } from './awake'
 
 describe('pour-off alert', () => {
-  test('the ensō plays unless the address asks for another one', () => {
-    expect(alertKind('')).toBe('enso')
-    expect(alertKind('?alert=wash')).toBe('wash')
-    expect(alertKind('?alert=pour')).toBe('pour')
-    expect(alertKind('?alert=orange')).toBe('enso')
-  })
-
   test('the bell is one tone of about 2 seconds', () => {
     const started = []
     const node = () => ({ connect: (n) => n, gain: { value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {} } })

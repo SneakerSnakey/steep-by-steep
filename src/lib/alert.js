@@ -1,12 +1,4 @@
-// Time to pour off: which alert plays, and the bell.
-
-export const ALERTS = ['enso', 'wash', 'pour']
-
-// Pick the alert from the address, like ?alert=wash, so they can be compared. Default: the ensō.
-export function alertKind(search = '') {
-  const k = new URLSearchParams(search).get('alert')
-  return ALERTS.includes(k) ? k : 'enso'
-}
+// Time to pour off: the bell.
 
 // One soft bell tone like a singing bowl, about 2 seconds, made in the browser (no sound file).
 // `ctx` is an AudioContext that was unlocked by a tap (Pour).

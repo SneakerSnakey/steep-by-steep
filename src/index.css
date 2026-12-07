@@ -232,7 +232,7 @@ body {
 }
 .alert-wash {
   opacity: 0;
-  animation: alert-wash 1.5s ease-in-out 2 both;
+  animation: alert-wash 1.8s ease-in-out 2 both;
 }
 @keyframes alert-wash {
   0%,
@@ -243,34 +243,6 @@ body {
     opacity: 0.38;
   }
 }
-.alert-pour {
-  font-family: 'Words', serif;
-  font-size: 128px;
-  line-height: 1;
-  animation: alert-pour 1.8s ease-out 2 both;
-}
-@media (min-width: 1024px) {
-  .alert-pour {
-    font-size: 240px;
-  }
-}
-@keyframes alert-pour {
-  0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 1;
-  }
-  45% {
-    clip-path: inset(0 0 0 0);
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    clip-path: inset(0 0 0 0);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fade,
   .ware {
