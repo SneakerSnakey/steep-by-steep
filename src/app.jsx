@@ -1,17 +1,188 @@
-// Starter shell: the start screen's frame in the DESIGN.md look. No features yet.
-export default function App() {
+import { useEffect, useReducer, useState } from 'react'
+import { Teaware, InkFilters } from '@/components/teaware'
+import { Slider } from '@/components/ui/slider'
+import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
+import { loadSetup, saveSetup } from '@/lib/storage'
+import { initialState, reduce, canPour, isRunning, secondsLeft } from '@/lib/session'
+
+// Redraws a few times a second while active; always reads the real clock.
+function useNow(active) {
+  const [, tick] = useState(0)
+  useEffect(() => {
+    if (!active) return
+    const id = setInterval(() => tick((n) => n + 1), 200)
+    return () => clearInterval(id)
+  }, [active])
+  return Date.now()
+}
+
+function TeaName({ name }) {
+  const [first, ...rest] = name.split(' ')
   return (
-    <main className="relative flex h-full flex-col bg-steep-1 p-edge">
+    <h1 className="t-name m-0">
+      <span className="block text-ink-muted">{first}</span>
+      <span className="block text-ink">{rest.join(' ')}</span>
+    </h1>
+  )
+}
+
+function Leaf({ tea }) {
+  return (
+    <svg viewBox="0 0 32 32" className="size-6 shrink-0" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" aria-hidden="true">
+      {tea.leaf}
+    </svg>
+  )
+}
+
+function SetupSlider({ label, values, value, onChange, format }) {
+  const i = Math.max(0, values.indexOf(value))
+  return (
+    <div>
+      <div className="t-note text-ink">{format(value)}</div>
+      <Slider
+        aria-label={label}
+        min={0}
+        max={values.length - 1}
+        step={1}
+        value={[i]}
+        onValueChange={([j]) => onChange(values[j])}
+      />
+    </div>
+  )
+}
+
+export default function App() {
+  const [state, dispatch] = useReducer(reduce, undefined, () => initialState(loadSetup()))
+  const [, force] = useState(0)
+  const running = isRunning(state, Date.now())
+  const now = useNow(running)
+  const tea = state.teaId ? teaById(state.teaId) : null
+  const steeping = state.steep > 0
+  const left = secondsLeft(state, now)
+
+  // when the countdown reaches 0, redraw once so "Pour" comes back
+  useEffect(() => {
+    if (!state.endsAt) return
+    const ms = state.endsAt - Date.now()
+    if (ms <= 0) return
+    const id = setTimeout(() => force((n) => n + 1), ms + 20)
+    return () => clearTimeout(id)
+  }, [state.endsAt])
+
+  useEffect(() => saveSetup(state.setup), [state.setup])
+
+  const setSetup = (part) => dispatch({ type: 'setSetup', setup: part })
+  const pour = () => dispatch({ type: 'pour', now: Date.now() })
+  const tapWare = () => {
+    if (canPour(state) && !running) pour()
+    else if (!steeping && !state.listOpen) dispatch({ type: 'openList' })
+  }
+
+  const aside = state.listOpen || tea // teaware moved to the right
+  const showPour = canPour(state) && !running
+
+  return (
+    <main className="relative flex h-full flex-col overflow-hidden bg-steep-1 p-edge">
+      <InkFilters />
       <div className="brush" aria-hidden="true" />
 
-      <header className="relative z-10 t-name">
-        <span className="block text-ink-muted">Tea steep</span>
-        <span className="block text-ink">timer</span>
+      {/* top: the tea name, or "Pick your tea" */}
+      <header className="relative z-10 min-h-[86px]">
+        <TeaName name={tea ? tea.name : 'Pick your tea'} />
+        {tea && !steeping && !state.listOpen && (
+          <button className="t-note mt-2 text-ink-muted" onClick={() => dispatch({ type: 'openList' })}>
+            change tea
+          </button>
+        )}
       </header>
 
-      {/* where the teaware, tea list and sliders will go */}
-      <section className="relative z-10 flex flex-1 items-center justify-center">
-        <p className="t-note text-ink-muted">One steep at a time.</p>
+      <section className="relative z-10 flex flex-1 items-center">
+        {/* left: tea list, then sliders, then the timer */}
+        <div className="relative w-[56%] max-w-[420px] self-stretch">
+          <ul
+            className="fade absolute inset-0 m-0 flex list-none flex-col justify-center gap-1 p-0"
+            data-show={state.listOpen}
+            aria-hidden={!state.listOpen}
+          >
+            {TEAS.map((t) => (
+              <li key={t.id}>
+                <button
+                  className={`t-note flex min-h-11 items-center gap-2 whitespace-nowrap text-left ${
+                    t.id === state.teaId ? 'text-ink' : 'text-ink-muted'
+                  }`}
+                  onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
+                  tabIndex={state.listOpen ? 0 : -1}
+                >
+                  <Leaf tea={t} />
+                  {t.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className="fade absolute inset-0 flex flex-col justify-center gap-4 pr-4"
+            data-show={Boolean(tea) && !state.listOpen && !steeping}
+            aria-hidden={!(tea && !state.listOpen && !steeping)}
+          >
+            <SetupSlider
+              label="grams of leaf"
+              values={GRAMS}
+              value={state.setup.grams}
+              onChange={(grams) => setSetup({ grams })}
+              format={(g) => `${g} g`}
+            />
+            <SetupSlider
+              label="teaware ml"
+              values={MLS}
+              value={state.setup.ml}
+              onChange={(ml) => setSetup({ ml })}
+              format={mlLabel}
+            />
+            <SetupSlider
+              label="water °C"
+              values={TEMPS}
+              value={state.setup.temp}
+              onChange={(temp) => setSetup({ temp })}
+              format={(c) => `${c} °C`}
+            />
+          </div>
+
+          <div
+            className="fade fade-late absolute inset-0 flex items-center"
+            data-show={steeping}
+            aria-live="polite"
+          >
+            <span className="t-timer" data-testid="timer">
+              {left}
+            </span>
+          </div>
+        </div>
+
+        {/* the teaware: centre at first, slides right for the list */}
+        <div
+          className="ware pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-center"
+          style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
+        >
+          <div className="pointer-events-auto flex flex-col items-center gap-2">
+            <button
+              className="block w-[min(40vw,260px)]"
+              onClick={tapWare}
+              aria-label={showPour ? 'Pour' : 'teaware'}
+            >
+              <Teaware level={tea ? 'lit' : 'idle'} steeping={running} />
+            </button>
+            <button
+              className="t-note fade text-ink"
+              data-show={showPour}
+              aria-hidden={!showPour}
+              onClick={pour}
+              tabIndex={showPour ? 0 : -1}
+            >
+              Pour
+            </button>
+          </div>
+        </div>
       </section>
     </main>
   )

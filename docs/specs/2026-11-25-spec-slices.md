@@ -2,7 +2,13 @@
 
 Spec: 2026-11-25-spec.md
 
-- [ ] Slice 1: Pick a tea, Pour, and steep after steep
+- [x] Slice 1: Pick a tea, Pour, and steep after steep
+  - Filled in: the timer sits on the left at the sliders' spot, the teaware stays on the right while steeping
+  - Filled in: the teaware glows half-bright once a tea is picked, as a stand-in until the brew check (Slice 3) sets the levels
+  - Filled in: "Pour" and tapping the teaware are ignored while the timer runs; "Pour" comes back at 0
+  - Filled in: the silhouette doesn't fly into the teaware yet; picking a tea fades the sliders in
+  - Filled in: refreshing mid-session lands on the start screen until coming back is built (Slice 4); there's no "finish" yet, so refresh to start over
+  - Filled in: the old prototype's teaware drawing and tea silhouettes are reused as-is
   - Try it: Tap the teaware, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the orange timer counts down 8 s and stops at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
   - Boxes: Start screen, Tea info, Saved setup, Steep time, Timer, Steeping screen (timer only)
   - Checks:
