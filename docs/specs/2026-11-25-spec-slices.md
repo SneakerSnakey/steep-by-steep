@@ -9,6 +9,8 @@ Spec: 2026-11-25-spec.md
   - Filled in: the silhouette doesn't fly into the teaware yet; picking a tea fades the sliders in
   - Filled in: refreshing mid-session lands on the start screen until coming back is built (Slice 4); there's no "finish" yet, so refresh to start over
   - Filled in: the old prototype's teaware drawing and tea silhouettes are reused as-is
+  - Refined: on laptop (1024px and wider) text is a size up (name 56px, timer 110px, other text 30px) and silhouettes are bigger
+  - Refined: the start screen shows "Steep by steep" above the gaiwan; "Pick / your tea" appears only after tapping the gaiwan
   - Try it: Tap the teaware, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the orange timer counts down 8 s and stops at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
   - Boxes: Start screen, Tea info, Saved setup, Steep time, Timer, Steeping screen (timer only)
   - Checks:

@@ -166,7 +166,15 @@ export default function App() {
           className="ware pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-center"
           style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
         >
-          <div className="pointer-events-auto flex flex-col items-center gap-2">
+          <div className="pointer-events-auto relative flex flex-col items-center gap-2">
+            {/* the start screen's line above the gaiwan, gone once you tap it */}
+            <p
+              className="t-name fade absolute bottom-full m-0 mb-6 whitespace-nowrap text-ink"
+              data-show={!aside}
+              aria-hidden={Boolean(aside)}
+            >
+              Steep by steep
+            </p>
             <button
               className="block w-[min(40vw,340px)]"
               onClick={tapWare}
