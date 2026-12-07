@@ -86,9 +86,11 @@ export default function App() {
       <InkFilters />
       <div className="brush" aria-hidden="true" />
 
-      {/* top: the tea name, or "Pick your tea" */}
+      {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
       <header className="relative z-10 min-h-[86px] lg:min-h-[124px]">
-        <TeaName name={tea ? tea.name : 'Pick your tea'} />
+        <div className="fade" data-show={Boolean(tea || state.listOpen)} aria-hidden={!(tea || state.listOpen)}>
+          <TeaName name={tea ? tea.name : 'Pick your tea'} />
+        </div>
         {tea && !steeping && !state.listOpen && (
           <button className="t-note mt-2 text-ink-muted" onClick={() => dispatch({ type: 'openList' })}>
             change tea
