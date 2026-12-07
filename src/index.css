@@ -97,6 +97,19 @@ body {
   line-height: 1.3;
 }
 
+/* laptop and wider: everything a size up, so the screen isn't mostly empty */
+@media (min-width: 1024px) {
+  .t-name {
+    font-size: 56px;
+  }
+  .t-timer {
+    font-size: 110px;
+  }
+  .t-note {
+    font-size: 30px;
+  }
+}
+
 /* soft brush-stroke texture over the whole screen */
 .brush {
   position: fixed;

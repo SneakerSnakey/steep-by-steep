@@ -28,7 +28,7 @@ function TeaName({ name }) {
 
 function Leaf({ tea }) {
   return (
-    <svg viewBox="0 0 32 32" className="size-6 shrink-0" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="size-6 shrink-0 lg:size-10" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" aria-hidden="true">
       {tea.leaf}
     </svg>
   )
@@ -87,7 +87,7 @@ export default function App() {
       <div className="brush" aria-hidden="true" />
 
       {/* top: the tea name, or "Pick your tea" */}
-      <header className="relative z-10 min-h-[86px]">
+      <header className="relative z-10 min-h-[86px] lg:min-h-[124px]">
         <TeaName name={tea ? tea.name : 'Pick your tea'} />
         {tea && !steeping && !state.listOpen && (
           <button className="t-note mt-2 text-ink-muted" onClick={() => dispatch({ type: 'openList' })}>
@@ -107,7 +107,7 @@ export default function App() {
             {TEAS.map((t) => (
               <li key={t.id}>
                 <button
-                  className={`t-note flex min-h-11 items-center gap-2 whitespace-nowrap text-left ${
+                  className={`t-note flex min-h-11 items-center gap-2 whitespace-nowrap lg:min-h-14 lg:gap-4 text-left ${
                     t.id === state.teaId ? 'text-ink' : 'text-ink-muted'
                   }`}
                   onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
@@ -166,7 +166,7 @@ export default function App() {
         >
           <div className="pointer-events-auto flex flex-col items-center gap-2">
             <button
-              className="block w-[min(40vw,260px)]"
+              className="block w-[min(40vw,340px)]"
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'teaware'}
             >
