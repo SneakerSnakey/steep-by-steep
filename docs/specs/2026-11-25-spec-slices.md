@@ -1,0 +1,56 @@
+# Slices: Tea steep timer
+
+Spec: 2026-11-25-spec.md
+
+- [ ] Slice 1: Pick a tea, Pour, and steep after steep
+  - Try it: Tap the teaware, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the orange timer counts down 8 s and stops at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
+  - Boxes: Start screen, Tea info, Saved setup, Steep time, Timer, Steeping screen (timer only)
+  - Checks:
+    - Green tea, 6 g, 100 ml, 95 °C gives 8, 10, 13, 15 s
+    - Shu pu-erh, 6 g, 100 ml, 95 °C gives 15, 20, 25, 29 s, and steep 8 is 49 s
+    - Steep time is never under 3 s; "500 ml or more" counts as 500 ml
+    - Steeps are unlimited, each longer than the last; no rinse (first Pour is steep 1)
+    - Sliders start at 6 g, 150 ml, 90 °C the first time, then come back as last used; they never change each other
+    - Slider ranges: 3–15 g; 60–300 ml in 10 ml steps, then 350, 400, 450, "500 ml or more"; 70–100 °C in 5° steps
+    - No tea is preselected; Pour isn't shown until a tea is picked; "change tea" brings the tea list back
+  - Browser: 390px and 1280px, start screen, tea list, sliders, steeping screen with timer, no clipping, no console errors
+- [ ] Slice 2: Know when to pour off
+  - Try it: Pour and watch the steam rise from the bottom with its lighter edge; at 0 the orange wash flashes twice, the bell plays once, and the screen is one blue lighter. The screen doesn't sleep while you steep.
+  - Boxes: Timer and alert (flash, chime, keeps screen awake), Steeping screen (steam, steep blues)
+  - Checks:
+    - One blue per steep in order; after steep 8 it stays field-sky blue; a 4-steep session ends on steep-4 blue
+    - Steam reaches the top at 0 and leaves the next blue
+    - At 0: flash plays twice, bell plays once, timer stays at 0, nothing counts the overtime
+    - Screen-awake turns on at the first Pour
+    - Silent mode: whether the phone browser plays the bell on silent gets checked by hand on a phone
+  - Browser: 390px and 1280px, steeping screen mid-steep and at 0, no clipping, no console errors
+- [ ] Slice 3: Brew check: the glow tells you if it's right
+  - Try it: Pick green tea and drag water to 100 °C: the glow goes out and the note says "100° will burn green tea, so try 80°". Drag to 80 °C: the glow is bright. Pour still works with the glow out.
+  - Boxes: Brew check, Tea info (ideal °C, leaf range) → Start screen (glow + note)
+  - Checks:
+    - Perfect: within 5° and 4–7 g per 100 ml; Good: within 10° and 3–8 g
+    - Issues: 15° off, or 2–3 g, or 8–10 g; Ruins the tea: 20°+ off, or under 2 g, or over 10 g
+    - The worse of temperature and leaf sets the level
+    - Green tea at 100 °C is "ruins the tea" with the note "100° will burn green tea, so try 80°"
+    - Glow is dim before a tea is picked; Pour always works, even at "ruins the tea"
+  - Browser: 390px and 1280px, start screen at each glow level with its note, no clipping, no console errors
+- [ ] Slice 4: Finish, discard a steep, and come back later
+  - Try it: Pour three times, tap "discard steep": back on steep-2 blue at 0, and the next Pour repeats steep 3's time. Tap "discard steep" mid-countdown: the timer stops and that Pour is taken back. Close the tab and reopen: same tea and blue, ready for the next steep. Tap "finish": start screen, no tea picked.
+  - Boxes: Saved session, Steeping screen (finish, discard steep), Saved session → Steeping screen (resume), Steeping screen → Start screen
+  - Checks:
+    - Discard on steep 4 goes back to steep-3 blue at 0; next Pour is steep 4 with the same time; no flash, no bell
+    - Discard while the timer is running stops it and takes back that Pour
+    - Discard can be done again on the steep before; discard on steep 1 goes to the start screen with tea and sliders still set and "change tea" showing
+    - "finish" shows only when the timer isn't running; "discard steep" shows from the first Pour on
+    - Pour at 18:00, reopen at 19:30: ready for the next steep; reopen at 20:15: start screen
+    - A steep cut off mid-way counts as done; discard moves the 2-hour clock back to the Pour before
+    - No changing settings mid-session: finish, then the next Pour is steep 1
+  - Browser: 390px and 1280px, steeping screen with finish and discard, resumed session, no clipping, no console errors
+- [ ] Slice 5: The little man keeps you company
+  - Try it: Pour and watch him in the bottom left doing one slow activity; at 0 he stops and turns toward the teaware; Pour again for a different activity.
+  - Boxes: Little man, Activity picker, Steeping screen
+  - Checks:
+    - One of the 19 activities each steep, picked at random
+    - Never the same activity twice in a row
+    - At pour time he stops and turns toward the teaware
+  - Browser: 390px and 1280px, steeping screen with the little man mid-activity and turned at 0, no clipping, no console errors
