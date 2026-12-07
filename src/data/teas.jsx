@@ -14,7 +14,7 @@ export const TEAS = [
     leaf: (
       <>
         <path d="M5 27 C 9 15, 18 7, 28 4 C 25 14, 17 23, 5 27 Z" />
-        <path d="M5 27 L 22 10" fill="none" strokeWidth="1" stroke="var(--steep-bg, #1D4A60)" />
+        <path d="M5 27 L 22 10" fill="none" strokeWidth="1" stroke="var(--paper)" />
       </>
     ),
   },
@@ -69,7 +69,7 @@ export const TEAS = [
           d="M10 16 C 12 11, 20 11, 21 16 C 22 20, 15 22, 14 18"
           fill="none"
           strokeWidth="1.4"
-          stroke="var(--steep-bg, #1D4A60)"
+          stroke="var(--paper)"
           strokeLinecap="round"
         />
       </>
@@ -124,7 +124,7 @@ export const TEAS = [
           d="M5 27 L 24 8 M11 21 L 10 14 M11 21 L 18 21 M17 15 L 16 9 M17 15 L 23 15"
           fill="none"
           strokeWidth="1.2"
-          stroke="var(--steep-bg, #1D4A60)"
+          stroke="var(--paper)"
           strokeLinecap="round"
         />
       </>
@@ -145,7 +145,7 @@ export const TEAS = [
           d="M11 13 h0.1 M17 10 h0.1 M22 14 h0.1 M14 19 h0.1 M20 21 h0.1 M10 22 h0.1"
           fill="none"
           strokeWidth="2.2"
-          stroke="var(--steep-bg, #1D4A60)"
+          stroke="var(--paper)"
           strokeLinecap="round"
         />
       </>

@@ -11,7 +11,8 @@ Spec: 2026-11-25-spec.md
   - Filled in: the old prototype's teaware drawing and tea silhouettes are reused as-is
   - Refined: on laptop (1024px and wider) text is a size up (name 56px, timer 110px, other text 30px) and silhouettes are bigger
   - Refined: the start screen shows "Steep by steep" above the gaiwan; "Pick / your tea" appears only after tapping the gaiwan
-  - Try it: Tap the teaware, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the orange timer counts down 8 s and stops at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
+  - Refined: restyled to DESIGN.md: brush ink on kraft paper (grain, scratches, worn edges), the Z1 gaiwan paints itself stroke by stroke, words in Yuji Boku, numbers and every "g" in Nanum Brush Script; the half-bright glow is gone until Slice 3 gets a new look for it
+  - Try it: Tap the gaiwan, pick green tea, set 6 g, 100 ml, 95 °C, tap Pour: the ink timer counts down 8 s and stops at 0. Tap Pour again: 10 s. Refresh: grams, ml and °C come back as you left them.
   - Boxes: Start screen, Tea info, Saved setup, Steep time, Timer, Steeping screen (timer only)
   - Checks:
     - Green tea, 6 g, 100 ml, 95 °C gives 8, 10, 13, 15 s
@@ -23,16 +24,18 @@ Spec: 2026-11-25-spec.md
     - No tea is preselected; Pour isn't shown until a tea is picked; "change tea" brings the tea list back
   - Browser: 390px and 1280px, start screen, tea list, sliders, steeping screen with timer, no clipping, no console errors
 - [ ] Slice 2: Know when to pour off
-  - Try it: Pour and watch the steam rise from the bottom with its lighter edge; at 0 the orange wash flashes twice, the bell plays once, and the screen is one blue lighter. The screen doesn't sleep while you steep.
-  - Boxes: Timer and alert (flash, chime, keeps screen awake), Steeping screen (steam, steep blues)
+  - Try it: Pour and watch the steam rise from the bottom; at 0 the pour-off alert plays (its look is still open: the old orange flash is retired), the bell plays once, and the paper ages one stage. The screen doesn't sleep while you steep.
+  - Boxes: Timer and alert (alert, chime, keeps screen awake), Steeping screen (steam, paper aging)
   - Checks:
-    - One blue per steep in order; after steep 8 it stays field-sky blue; a 4-steep session ends on steep-4 blue
-    - Steam reaches the top at 0 and leaves the next blue
+    - Paper ages one stage per steep: fresh kraft at steep 1 to aged by steep 8 (yellowing, more scratches and age spots, darker edges, a cup ring every couple of steeps, 5 by steep 8), then stays aged
+    - A new tea starts on fresh paper
+    - Steam reaches the top at 0 and the paper fades slowly to the next stage
     - At 0: flash plays twice, bell plays once, timer stays at 0, nothing counts the overtime
     - Screen-awake turns on at the first Pour
     - Silent mode: whether the phone browser plays the bell on silent gets checked by hand on a phone
   - Browser: 390px and 1280px, steeping screen mid-steep and at 0, no clipping, no console errors
 - [ ] Slice 3: Brew check: the glow tells you if it's right
+  - Note: the glow needs a new look in the brush style; warnings use the red seal (small square seal next to the note line)
   - Try it: Pick green tea and drag water to 100 °C: the glow goes out and the note says "100° will burn green tea, so try 80°". Drag to 80 °C: the glow is bright. Pour still works with the glow out.
   - Boxes: Brew check, Tea info (ideal °C, leaf range) → Start screen (glow + note)
   - Checks:
@@ -43,10 +46,10 @@ Spec: 2026-11-25-spec.md
     - Glow is dim before a tea is picked; Pour always works, even at "ruins the tea"
   - Browser: 390px and 1280px, start screen at each glow level with its note, no clipping, no console errors
 - [ ] Slice 4: Finish, discard a steep, and come back later
-  - Try it: Pour three times, tap "discard steep": back on steep-2 blue at 0, and the next Pour repeats steep 3's time. Tap "discard steep" mid-countdown: the timer stops and that Pour is taken back. Close the tab and reopen: same tea and blue, ready for the next steep. Tap "finish": start screen, no tea picked.
+  - Try it: Pour three times, tap "discard steep": back on the steep-2 paper at 0, and the next Pour repeats steep 3's time. Tap "discard steep" mid-countdown: the timer stops and that Pour is taken back. Close the tab and reopen: same tea and paper, ready for the next steep. Tap "finish": start screen, no tea picked.
   - Boxes: Saved session, Steeping screen (finish, discard steep), Saved session → Steeping screen (resume), Steeping screen → Start screen
   - Checks:
-    - Discard on steep 4 goes back to steep-3 blue at 0; next Pour is steep 4 with the same time; no flash, no bell
+    - Discard on steep 4 goes back to the steep-3 paper at 0; next Pour is steep 4 with the same time; no flash, no bell
     - Discard while the timer is running stops it and takes back that Pour
     - Discard can be done again on the steep before; discard on steep 1 goes to the start screen with tea and sliders still set and "change tea" showing
     - "finish" shows only when the timer isn't running; "discard steep" shows from the first Pour on

@@ -22,7 +22,7 @@ function Slider({ className, "aria-label": label, ...props }) {
       <SliderPrimitive.Thumb
         data-slot="slider-thumb"
         aria-label={label}
-        className="block size-5 rounded-full bg-[var(--ink)] outline-none transition-transform duration-300 focus-visible:scale-125 active:scale-110"
+        className="block size-3.5 rounded-full bg-[var(--ink)] outline-none transition-transform duration-300 focus-visible:scale-125 active:scale-110"
       />
     </SliderPrimitive.Root>
   )

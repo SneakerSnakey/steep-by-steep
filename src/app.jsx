@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from 'react'
-import { Teaware, InkFilters } from '@/components/teaware'
+import { Gaiwan } from '@/components/gaiwan'
+import { Paper } from '@/components/paper'
 import { Slider } from '@/components/ui/slider'
 import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { loadSetup, saveSetup } from '@/lib/storage'
@@ -28,7 +29,7 @@ function TeaName({ name }) {
 
 function Leaf({ tea }) {
   return (
-    <svg viewBox="0 0 32 32" className="size-6 shrink-0 lg:size-10" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="size-6 shrink-0 overflow-visible lg:size-10" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" filter="url(#dry-brush)" aria-hidden="true">
       {tea.leaf}
     </svg>
   )
@@ -38,7 +39,7 @@ function SetupSlider({ label, values, value, onChange, format }) {
   const i = Math.max(0, values.indexOf(value))
   return (
     <div>
-      <div className="t-note text-ink">{format(value)}</div>
+      <div className="t-num text-ink">{format(value)}</div>
       <Slider
         aria-label={label}
         min={0}
@@ -82,9 +83,9 @@ export default function App() {
   const showPour = canPour(state) && !running
 
   return (
-    <main className="relative flex h-full flex-col overflow-hidden bg-steep-1 p-edge">
-      <InkFilters />
-      <div className="brush" aria-hidden="true" />
+    <main className="relative flex h-full flex-col overflow-hidden bg-paper p-edge">
+      <Paper />
+      <div className="grain" aria-hidden="true" />
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
       <header className="relative z-10 min-h-[86px] lg:min-h-[124px]">
@@ -92,7 +93,7 @@ export default function App() {
           <TeaName name={tea ? tea.name : 'Pick your tea'} />
         </div>
         {tea && !steeping && !state.listOpen && (
-          <button className="t-note mt-2 text-ink-muted" onClick={() => dispatch({ type: 'openList' })}>
+          <button className="t-word mt-2 text-ink-muted" onClick={() => dispatch({ type: 'openList' })}>
             change tea
           </button>
         )}
@@ -109,7 +110,7 @@ export default function App() {
             {TEAS.map((t) => (
               <li key={t.id}>
                 <button
-                  className={`t-note flex min-h-11 items-center gap-2 whitespace-nowrap lg:min-h-14 lg:gap-4 text-left ${
+                  className={`t-word flex min-h-11 items-center gap-2 whitespace-nowrap lg:min-h-14 lg:gap-4 text-left ${
                     t.id === state.teaId ? 'text-ink' : 'text-ink-muted'
                   }`}
                   onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
@@ -155,7 +156,7 @@ export default function App() {
             data-show={steeping}
             aria-live="polite"
           >
-            <span className="t-timer" data-testid="timer">
+            <span className="t-timer text-ink" data-testid="timer">
               {left}
             </span>
           </div>
@@ -180,10 +181,10 @@ export default function App() {
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'teaware'}
             >
-              <Teaware level={tea ? 'lit' : 'idle'} steeping={running} />
+              <Gaiwan key={aside ? "aside" : "start"} paint={!aside} />
             </button>
             <button
-              className="t-note fade text-ink"
+              className="t-word fade text-[26px] text-ink lg:text-[34px]"
               data-show={showPour}
               aria-hidden={!showPour}
               onClick={pour}
