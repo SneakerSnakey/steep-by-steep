@@ -6,6 +6,7 @@
 @source './components/*.jsx';
 @source './components/ui/*.jsx';
 @source './data/*.jsx';
+@source './lib/*.js';
 
 /* "Words": Yuji Boku, except every letter g comes from Nanum Brush Script (DESIGN.md). */
 @font-face {
@@ -173,6 +174,103 @@ body {
   transition: transform 0.9s var(--slow);
 }
 
+/* the paper aging second by second during a steep (DESIGN.md: slow fade, never a jump) */
+.paper-bg {
+  transition: background-color 1s linear;
+}
+.aging {
+  transition: opacity 1s linear;
+}
+
+/* the mountains while steeping: brushed in left to right, held, then gone, every 5 s */
+.ridges {
+  opacity: 0.17;
+  animation: ridges 5s ease-in-out both;
+}
+@keyframes ridges {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.17;
+  }
+  35% {
+    clip-path: inset(0 0 0 0);
+  }
+  62% {
+    opacity: 0.17;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+/* pour-off alerts: each plays twice */
+.alert-enso {
+  animation: alert-fade 1.8s ease-in-out 2 both;
+}
+.enso-brush {
+  stroke-dasharray: 1 1;
+  animation: enso-brush 1.8s ease-out 2 both;
+}
+@keyframes enso-brush {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes alert-fade {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.alert-wash {
+  opacity: 0;
+  animation: alert-wash 1.5s ease-in-out 2 both;
+}
+@keyframes alert-wash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.38;
+  }
+}
+.alert-pour {
+  font-family: 'Words', serif;
+  font-size: 128px;
+  line-height: 1;
+  animation: alert-pour 1.8s ease-out 2 both;
+}
+@media (min-width: 1024px) {
+  .alert-pour {
+    font-size: 240px;
+  }
+}
+@keyframes alert-pour {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade,
   .ware {
@@ -180,5 +278,8 @@ body {
   }
   .paint {
     animation: none;
+  }
+  .ridges {
+    display: none;
   }
 }

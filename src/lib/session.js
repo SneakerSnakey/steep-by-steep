@@ -3,13 +3,14 @@ import { teaById } from '@/data/teas'
 import { steepSeconds } from './steep'
 
 // listOpen: tea list showing. teaId: picked tea or null. steep: 0 before the first Pour.
-// endsAt: when the running steep reaches 0 (ms), or null at 0 / before Pour.
+// endsAt: when the steep reaches 0 (ms), null before the first Pour. startedAt: when it was poured.
 export const initialState = (setup) => ({
   listOpen: false,
   teaId: null,
   setup,
   steep: 0,
   endsAt: null,
+  startedAt: null,
 })
 
 export const canPour = (s) => s.teaId !== null && !s.listOpen
@@ -27,7 +28,7 @@ export function reduce(s, action) {
       if (!canPour(s) || isRunning(s, action.now)) return s
       const steep = s.steep + 1
       const secs = steepSeconds(teaById(s.teaId), s.setup, steep)
-      return { ...s, steep, endsAt: action.now + secs * 1000 }
+      return { ...s, steep, startedAt: action.now, endsAt: action.now + secs * 1000 }
     }
     default:
       return s

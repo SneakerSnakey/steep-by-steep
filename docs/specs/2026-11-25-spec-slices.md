@@ -26,17 +26,25 @@ Spec: 2026-11-25-spec.md
     - Slider ranges: 3–15 g; 60–300 ml in 10 ml steps, then 350, 400, 450, "500 ml or more"; 70–100 °C in 5° steps
     - No tea is preselected; Pour isn't shown until a tea is picked; "change tea" brings the tea list back
   - Browser: 390px and 1280px, start screen, tea list, sliders, steeping screen with timer, no clipping, no console errors
-- [ ] Slice 2: Know when to pour off
-  - Try it: Pour and watch the steam rise from the bottom; at 0 the pour-off alert plays (its look is still open: the old orange flash is retired), the bell plays once, and the paper ages one stage. The screen doesn't sleep while you steep.
-  - Boxes: Timer and alert (alert, chime, keeps screen awake), Steeping screen (steam, paper aging)
+- [x] Slice 2: Know when to pour off
+  - Filled in: during steep N the paper ages from stage N-1 to stage N, so steep 1 starts fresh and steep 8 starts (and stays) fully aged
+  - Filled in: the bell is a soft singing-bowl tone made in the browser (about 2 s, no sound file); sound and screen-awake switch on at the first Pour tap, as browsers require
+  - Filled in: the ensō circles the gaiwan and "Pour" together; the big "Pour" paints in at the top, where the timer was; the ink wash darkens the screen to about 40% (note: DESIGN.md says ink is never a background, so pick before keeping it)
+  - Filled in: each 5-second set of mountains is new; with reduced motion turned on, the mountains are hidden and the alert still plays
+  - Filled in: cup rings and age spots fade in one by one as the paper ages, in fixed places
+  - Known: on a phone held sideways (landscape) "Pour" falls below the screen; this was already there before Slice 2
+  - Decided while building: in place of rising steam, faint sumi mountains brush themselves across the lower background and fade, a new set every 5 seconds while the tea steeps (a basic version, reworked in Slice 5 with the little man); the paper ages second by second through each steep
+  - Decided while building: three pour-off alerts to compare, picked by the address: ensō circle (default), ink wash over the screen (?alert=wash), big "Pour" painted (?alert=pour)
+  - Try it: Pour and watch the mountains paint in and fade every 5 s while the paper slowly yellows; at 0 the alert plays twice, the bell plays once, and the paper has aged one stage. The screen doesn't sleep while you steep.
+  - Boxes: Timer and alert (alert, chime, keeps screen awake), Steeping screen (mountains, paper aging)
   - Checks:
     - Paper ages one stage per steep: fresh kraft at steep 1 to aged by steep 8 (yellowing, more scratches and age spots, darker edges, a cup ring every couple of steeps, 5 by steep 8), then stays aged
+    - The paper ages second by second during a steep and reaches the next stage right at 0, never jumping back
     - A new tea starts on fresh paper
-    - Steam reaches the top at 0 and the paper fades slowly to the next stage
-    - At 0: flash plays twice, bell plays once, timer stays at 0, nothing counts the overtime
-    - Screen-awake turns on at the first Pour
+    - At 0: the alert plays twice, the bell plays once (about 2 s), the timer number is gone, nothing counts the overtime
+    - Screen-awake turns on at the first Pour, and again after coming back to the tab
     - Silent mode: whether the phone browser plays the bell on silent gets checked by hand on a phone
-  - Browser: 390px and 1280px, steeping screen mid-steep and at 0, no clipping, no console errors
+  - Browser: 390px and 1280px, steeping screen mid-steep and at 0 with each alert, no clipping, no console errors
 - [ ] Slice 3: Brew check: the glow tells you if it's right
   - Note: the glow needs a new look in the brush style; warnings use the red seal (small square seal next to the note line)
   - Try it: Pick green tea and drag water to 100 °C: the glow goes out and the note says "100° will burn green tea, so try 80°". Drag to 80 °C: the glow is bright. Pour still works with the glow out.
@@ -61,7 +69,7 @@ Spec: 2026-11-25-spec.md
     - No changing settings mid-session: finish, then the next Pour is steep 1
   - Browser: 390px and 1280px, steeping screen with finish and discard, resumed session, no clipping, no console errors
 - [ ] Slice 5: The little man keeps you company
-  - Try it: Pour and watch him in the bottom left doing one slow activity; at 0 he stops and turns toward the teaware; Pour again for a different activity.
+  - Try it: Pour and watch him in the bottom left (and rework the background mountains to go with him) doing one slow activity; at 0 he stops and turns toward the teaware; Pour again for a different activity.
   - Boxes: Little man, Activity picker, Steeping screen
   - Checks:
     - One of the 19 activities each steep, picked at random

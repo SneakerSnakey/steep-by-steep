@@ -1,10 +1,18 @@
-import { useEffect, useReducer, useState } from 'react'
+import { useEffect, useReducer, useRef, useState } from 'react'
+import { BigPour, Enso, Wash } from '@/components/alert'
 import { Gaiwan } from '@/components/gaiwan'
+import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
 import { Slider } from '@/components/ui/slider'
 import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { loadSetup, saveSetup } from '@/lib/storage'
 import { initialState, reduce, canPour, isRunning, secondsLeft } from '@/lib/session'
+import { paperAge, paperColor } from '@/lib/age'
+import { alertKind, playBell } from '@/lib/alert'
+import { createAwake } from '@/lib/awake'
+
+const ALERT = alertKind(globalThis.location?.search)
+const ALERT_MS = 3800 // two plays, then it's gone
 
 // Redraws a few times a second while active; always reads the real clock.
 function useNow(active) {
@@ -60,20 +68,43 @@ export default function App() {
   const tea = state.teaId ? teaById(state.teaId) : null
   const steeping = state.steep > 0
   const left = secondsLeft(state, now)
+  const age = paperAge(state, now)
+  const sound = useRef(null)
+  const awake = useRef(null)
+  const [alertAt, setAlertAt] = useState(null) // when the last pour-off alert started
 
-  // when the countdown reaches 0, redraw once so "Pour" comes back
+  // at 0: the alert plays twice and the bell rings once; nothing counts the overtime
   useEffect(() => {
     if (!state.endsAt) return
     const ms = state.endsAt - Date.now()
     if (ms <= 0) return
-    const id = setTimeout(() => force((n) => n + 1), ms + 20)
+    const id = setTimeout(() => {
+      setAlertAt(Date.now())
+      playBell(sound.current)
+    }, ms + 20)
     return () => clearTimeout(id)
   }, [state.endsAt])
+
+  // the alert clears itself after its two plays
+  useEffect(() => {
+    if (!alertAt) return
+    const id = setTimeout(() => setAlertAt(null), ALERT_MS)
+    return () => clearTimeout(id)
+  }, [alertAt])
 
   useEffect(() => saveSetup(state.setup), [state.setup])
 
   const setSetup = (part) => dispatch({ type: 'setSetup', setup: part })
-  const pour = () => dispatch({ type: 'pour', now: Date.now() })
+  const pour = () => {
+    // sound and screen-awake can only be switched on from a tap, so Pour does it
+    const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext
+    if (!sound.current && Ctx) sound.current = new Ctx()
+    sound.current?.resume?.()
+    awake.current ??= createAwake()
+    awake.current.start()
+    setAlertAt(null)
+    dispatch({ type: 'pour', now: Date.now() })
+  }
   const tapWare = () => {
     if (canPour(state) && !running) pour()
     else if (!steeping && !state.listOpen) dispatch({ type: 'openList' })
@@ -85,9 +116,16 @@ export default function App() {
   const showChange = Boolean(tea) && !steeping && !state.listOpen
 
   return (
-    <main className="relative flex h-full flex-col overflow-hidden bg-paper p-edge">
-      <Paper />
+    <main
+      className="paper-bg relative flex h-full flex-col overflow-hidden bg-paper p-edge"
+      style={{ '--paper': paperColor(age) }}
+      data-age={age.toFixed(3)}
+    >
+      <Paper age={age} />
       <div className="grain" aria-hidden="true" />
+      {steeping && (
+        <Mountains cycle={Math.floor((Math.min(now, state.endsAt) - state.startedAt) / CYCLE_MS)} show={running} />
+      )}
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
       <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px]">
@@ -183,6 +221,7 @@ export default function App() {
           style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
         >
           <div className="pointer-events-auto relative flex flex-col items-center gap-2">
+            {alertAt && ALERT === 'enso' && <Enso key={alertAt} />}
             {/* the start screen's line above the gaiwan, gone once you tap it */}
             <p
               className="t-name fade absolute bottom-full m-0 mb-6 whitespace-nowrap text-ink"
@@ -210,6 +249,8 @@ export default function App() {
           </div>
         </div>
       </section>
+      {alertAt && ALERT === 'wash' && <Wash key={alertAt} />}
+      {alertAt && ALERT === 'pour' && <BigPour key={alertAt} />}
     </main>
   )
 }
