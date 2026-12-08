@@ -31,9 +31,9 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
 - **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
-- **Ink-muted:** the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
+- **Ink-muted:** the calligraphy's meaning, the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
-- **Seal (red):** only for the brew check's warning: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. Never for decoration, buttons, the tea name or normal text.
+- **Seal (red):** for the brew check's warning, and for the seal stamp (茶 in paper color on red) that signs the finished calligraphy at 0, as the sign to pour off. The brew check: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. Never for decoration, buttons, the tea name or normal text.
 - **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
 - No other colors.
 
@@ -56,7 +56,8 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 
 - The gaiwan paints itself stroke by stroke, left to right, on the start screen.
 - The paper ages second by second through each steep, never a jump.
-- While the tea steeps, faint sumi mountains brush themselves across the lower background and fade, a new set every 5 seconds.
+- While the tea steeps, faint sumi mountains brush themselves across the lower background with a soft front and fade, a new set every 5 seconds.
+- While the tea steeps, one calligraphy piece writes itself in faint ink (about 30%) on the right, stroke by stroke or character by character, top to bottom and right to left, finishing just before 0. At 0 the seal stamps it and its meaning fades in beside it (under it on laptop) in ink-muted words. Characters come from Yuji Boku.
 - At 0: the pour and the ink wash play together, with one soft bell.
 - Slow and calm only: no bounces, springs or wobbles.
 
@@ -66,6 +67,6 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 - Do let the paper's age show the steep: nothing writes the steep number.
 - Do keep the strokes unfinished: cuts and dry ends are part of the look.
 - Don't add a second drawing style: no thin even pen lines, no clean geometric shapes.
-- Do save the red seal for warnings, so it means something when it appears.
+- Do save the red seal for warnings and the pour-off stamp, so it means something when it appears.
 - Don't add any other accent color, gradient, glow or shadow; the paper's own wear marks are the only shading.
 - Don't use emoji, icon sets, white or gray backgrounds, or purple and indigo.

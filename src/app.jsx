@@ -5,6 +5,9 @@ import { CloseMark } from '@/components/close-mark'
 import { Gaiwan } from '@/components/gaiwan'
 import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
+import { Scroll } from '@/components/scroll'
+import { PIECES } from '@/data/scrolls'
+import { piecesFor, writtenShare } from '@/lib/scrolls'
 import { Slider } from '@/components/ui/slider'
 import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { loadSetup, saveSetup, loadSession, saveSession } from '@/lib/storage'
@@ -136,6 +139,20 @@ export default function App() {
   const check = brewCheck(tea, state.setup)
   const showDiscard = canDiscard(state)
   const showFinish = canFinish(state, now)
+  // this steep's calligraphy, and the last one fading out for a moment after Pour
+  const picks = piecesFor(state.pours)
+  const piece = steeping ? PIECES[picks.at(-1)] : null
+  const pieceKey = piece ? `${state.steep}-${piece.id}` : null
+  const shownPiece = useRef(null)
+  const [leaving, setLeaving] = useState(null) // the piece fading out after Pour, discard or finish
+  useEffect(() => {
+    const prev = shownPiece.current
+    shownPiece.current = piece ? { key: pieceKey, piece } : null
+    if (!prev || prev.key === pieceKey) return
+    setLeaving(prev)
+    const id = setTimeout(() => setLeaving(null), 500)
+    return () => clearTimeout(id)
+  }, [pieceKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <main
@@ -145,6 +162,9 @@ export default function App() {
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
+      {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={1} done={false} leaving />}
+      {/* the seal and meaning wait until the pour-off has played, so they never sit under it */}
+      {piece && <Scroll key={pieceKey} piece={piece} share={writtenShare(state, now)} done={!running && !alertAt} />}
       {steeping && (
         <Mountains cycle={Math.floor((Math.min(now, state.endsAt) - state.startedAt) / CYCLE_MS)} show={running} />
       )}

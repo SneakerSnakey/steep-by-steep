@@ -182,25 +182,82 @@ body {
   transition: opacity 1s linear;
 }
 
-/* the mountains while steeping: brushed in left to right, held, then gone, every 5 s */
+/* the mountains while steeping: brushed in left to right with a soft front, held, then
+   gone, every 5 s; quieter than before so the calligraphy sits above them */
 .ridges {
-  opacity: 0.17;
+  opacity: 0.11;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
   animation: ridges 5s ease-in-out both;
 }
 @keyframes ridges {
   0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0.17;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+    opacity: 0.11;
   }
-  35% {
-    clip-path: inset(0 0 0 0);
+  38% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
   }
   62% {
-    opacity: 0.17;
+    opacity: 0.11;
   }
   100% {
-    clip-path: inset(0 0 0 0);
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
     opacity: 0;
+  }
+}
+
+/* the background calligraphy: faint ink, written stroke by stroke over the steep */
+.scroll {
+  --scroll-h: 190px;
+  --scroll-char: 46px;
+}
+@media (min-width: 1024px) {
+  .scroll {
+    --scroll-h: 46vh;
+    --scroll-char: 64px;
+  }
+}
+/* a piece that comes back (discard) fades in after the old one has faded out */
+.scroll-enter {
+  animation: scroll-enter 0.45s ease 0.45s both;
+}
+@keyframes scroll-enter {
+  from {
+    opacity: 0;
+  }
+}
+.scroll-ink {
+  opacity: 0.3;
+}
+.scroll-brush {
+  transition: stroke-dashoffset 0.25s linear;
+}
+.scroll-char {
+  transition: clip-path 0.25s linear;
+}
+.scroll-leave {
+  animation: scroll-leave 0.45s ease forwards;
+}
+@keyframes scroll-leave {
+  to {
+    opacity: 0;
+  }
+}
+.seal-stamp {
+  font-family: 'Tea Glyphs', serif;
+  font-size: 22px;
+  line-height: 1.3;
+}
+@media (min-width: 1024px) {
+  .seal-stamp {
+    font-size: 34px;
   }
 }
 
@@ -291,5 +348,16 @@ body {
   }
   .ridges {
     display: none;
+  }
+  .scroll-enter,
+  .scroll-leave {
+    animation: none;
+  }
+  .scroll-leave {
+    display: none;
+  }
+  .scroll-brush,
+  .scroll-char {
+    transition: none;
   }
 }

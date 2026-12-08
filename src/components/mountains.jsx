@@ -1,6 +1,5 @@
 // While the tea steeps: faint sumi mountains brush themselves across the lower background
-// and fade away, a new set every 5 seconds. A basic first version (to be reworked with the
-// little man in a later slice).
+// and fade away, a new set every 5 seconds, low and faint under the background calligraphy.
 import { useMemo } from 'react'
 import { brushOutline, smoothPath } from '@/lib/brush'
 
@@ -34,7 +33,7 @@ export function Mountains({ cycle, show }) {
   const set = useMemo(() => rangesFor(cycle), [cycle])
   return (
     <svg
-      className="fade pointer-events-none fixed bottom-0 left-0 h-[46vh] w-full"
+      className="fade pointer-events-none fixed bottom-0 left-0 h-[36vh] w-full"
       data-show={show}
       viewBox="0 0 400 200"
       preserveAspectRatio="xMidYMax slice"
