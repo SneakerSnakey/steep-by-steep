@@ -101,4 +101,6 @@ Spec: 2026-11-25-spec.md
   - Filled in: on Pour, discard or finish the old piece fades out; one that comes back after discard fades in
   - Filled in: with reduced motion the writing still happens but without the fades
   - Refined: no mountains (they stole attention) and no red seal; drawings have no words under them
+  - Refined: on phone the gaiwan settles to the bottom while steeping and the calligraphy fits the space above it at any phone height, so the meaning is never covered; on laptop nothing moves
+  - Refined: drawing strokes grow smoothly from their start (no blob of the next stroke appearing at once)
   - Refined: texts write faster, about one character a second, then stay; their meaning appears centred under the characters after the pour-off, with "Sun Tzu" on its own line

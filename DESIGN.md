@@ -56,6 +56,7 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 
 - The gaiwan paints itself stroke by stroke, left to right, on the start screen.
 - The paper ages second by second through each steep, never a jump.
+- On phone, while the tea steeps, the gaiwan settles to the bottom of the screen like a tea table, and the calligraphy hangs above it, sized to fit the space (slower 0.9 s slide).
 - While the tea steeps, one calligraphy piece writes itself in faint ink (about 30%) on the right. Drawings paint stroke by stroke over the whole steep, finishing just before 0. Texts write one character about every second, top to bottom and right to left, then stay. At 0, after the pour-off, a text's meaning fades in centred under it in ink-muted words; drawings have no words. Characters come from Yuji Boku.
 - At 0: the pour and the ink wash play together, with one soft bell.
 - Slow and calm only: no bounces, springs or wobbles.

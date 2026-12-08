@@ -172,6 +172,14 @@ body {
 /* the gaiwan sliding aside for the tea list and sliders, back to centre for steeping */
 .ware {
   transition: transform 0.9s var(--slow);
+  /* phone, while steeping: the gaiwan settles to the bottom like a tea table, so the
+     calligraphy has the paper above it. Half the layer, less the gaiwan and "Pour". */
+  --steep-drop: calc(50% - 16px - min(56vw, 340px) * 0.4375 - 30px);
+}
+@media (min-width: 1024px) {
+  .ware {
+    --steep-drop: 0px;
+  }
 }
 
 /* the paper aging second by second during a steep (DESIGN.md: slow fade, never a jump) */
@@ -184,14 +192,23 @@ body {
 
 /* the background calligraphy: faint ink, written stroke by stroke over the steep */
 .scroll {
-  --scroll-h: 190px;
-  --scroll-char: 41px;
+  /* phone: from under the timer down to just above the settled gaiwan */
+  top: 160px;
+  bottom: calc(110px + min(56vw, 340px) * 0.875);
+  --scroll-char: 48px;
+  --meaning-room: 96px; /* up to three lines of meaning under a text */
 }
 @media (min-width: 1024px) {
   .scroll {
-    --scroll-h: 46vh;
+    top: 17%;
+    bottom: 20%;
     --scroll-char: 64px;
+    --meaning-room: 170px;
   }
+}
+/* the space the characters or drawing get, after the meaning has taken its lines */
+.scroll-room {
+  container-type: size;
 }
 /* a piece that comes back (discard) fades in after the old one has faded out */
 .scroll-enter {

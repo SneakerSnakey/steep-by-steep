@@ -281,7 +281,7 @@ export default function App() {
         {/* the gaiwan: centre at first, right for the list and sliders, back to centre once you Pour */}
         <div
           className="ware pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-center"
-          style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
+          style={{ transform: aside ? 'translateX(min(28%, 260px))' : steeping ? 'translateY(var(--steep-drop))' : 'none' }}
         >
           <div className="pointer-events-auto relative flex flex-col items-center gap-2">
             {alertAt && <PourStream key={alertAt} />}
