@@ -37,9 +37,9 @@ export const TEAS = [
     id: 'white',
     name: 'white tea',
     short: 'white tea',
-    ideal: 90,
-    first: 20,
-    added: 10,
+    ideal: 80,
+    first: 28,
+    added: 14,
     // silver needle: a fuzzy bud
     leaf: (
       <>

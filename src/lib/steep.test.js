@@ -15,6 +15,11 @@ describe('steep time', () => {
     expect(t[7]).toBe(49)
   })
 
+  test('white tea is ideal at 80 °C: 5 g in 100 ml at 80 °C gives 28, 42, 56 s', () => {
+    expect(teaById('white').ideal).toBe(80)
+    expect(times('white', { grams: 5, ml: 100, temp: 80 }, 3)).toEqual([28, 42, 56])
+  })
+
   test('never under 3 s', () => {
     // lots of leaf in a tiny pot at boiling: would be about 1 s
     expect(steepSeconds(teaById('dark-oolong'), { grams: 15, ml: 60, temp: 100 }, 1)).toBe(3)

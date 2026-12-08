@@ -19,7 +19,7 @@ No source gives an exact rule for how much leaf or temperature should change the
 |---|---|---|---|
 | Green | 80 | 15 s | +5 s |
 | Yellow | 85 | 15 s | +5 s |
-| White | 90 | 20 s | +10 s |
+| White | 80 | 28 s | +14 s |
 | Light oolong | 95 | 15 s | +5 s |
 | Dark oolong | 100 | 10 s | +5 s |
 | Red | 90 | 10 s | +5 s |
@@ -49,7 +49,7 @@ rounded to whole seconds, never under 3 s; no upper limit on steeps
 |---|---|---|---|---|---|
 | Green | 23 | 30 | 38 | 45 | 75 |
 | Yellow | 27 | 35 | 44 | 53 | 89 |
-| White | 42 | 63 | 83 | 104 | 188 |
+| White | 42 | 63 | 84 | 105 | 190 |
 | Light oolong | 37 | 49 | 61 | 74 | 123 |
 | Dark oolong | 29 | 43 | 58 | 72 | 130 |
 | Red | 21 | 31 | 42 | 52 | 94 |
@@ -62,9 +62,13 @@ rounded to whole seconds, never under 3 s; no upper limit on steeps
 |---|---|---|---|---|---|
 | Green | 8 | 10 | 13 | 15 | 26 |
 | Yellow | 9 | 12 | 15 | 18 | 30 |
-| White | 14 | 21 | 28 | 35 | 64 |
+| White | 14 | 21 | 29 | 36 | 64 |
 | Light oolong | 12 | 17 | 21 | 25 | 42 |
 | Dark oolong | 10 | 15 | 20 | 25 | 44 |
 | Red | 7 | 11 | 14 | 18 | 32 |
 | Sheng pu-erh | 8 | 12 | 17 | 21 | 38 |
 | Shu pu-erh | 15 | 20 | 25 | 29 | 49 |
+
+## Changes after tasting
+
+- 2026-12-08: white tea's ideal moved from 90 °C to 80 °C (young white tea and silver needle are usually brewed at 70–80 °C; 90 °C is closer to aged white tea). Base raised to 28 s + 14 s so the times at 80 °C stay what they were.
