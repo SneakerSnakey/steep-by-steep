@@ -174,9 +174,7 @@ export default function App() {
             {TEAS.map((t) => (
               <li key={t.id}>
                 <button
-                  className={`t-word flex min-h-11 items-center gap-2 whitespace-nowrap lg:min-h-14 lg:gap-4 text-left ${
-                    t.id === state.teaId ? 'text-ink' : 'text-ink-muted'
-                  }`}
+                  className="t-word flex min-h-11 items-center gap-2 whitespace-nowrap text-left text-ink-muted lg:min-h-14 lg:gap-4"
                   onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
                   tabIndex={state.listOpen ? 0 : -1}
                 >
