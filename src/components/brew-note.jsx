@@ -1,33 +1,22 @@
-// Brew check signal: a red seal dot that fills a third (good), two thirds (issues) or all
-// the way (ruins the tea), with one line saying what's off and what to try.
+// Brew check signal: 小心 ("be careful") in brush characters next to one line saying
+// what's off and what to try. Light red when good (not critical, but not normal),
+// red at issues (bad, but you can try), a full red seal stamp when it ruins the tea.
 // Nothing shows when the brew is perfect.
 import { useRef } from 'react'
 
-const SHADE = { 1: 0.5, 2: 0.85, 3: 1 } // light red, red, full red
-
-export function SealDot({ fill }) {
+export function Careful({ fill }) {
   const shown = Math.max(fill, 1) // keeps its last look while it fades out
+  if (shown === 3) {
+    return (
+      <span className="careful careful-stamp" data-fill="3" aria-hidden="true">
+        小心
+      </span>
+    )
+  }
   return (
-    <svg viewBox="0 0 40 40" className="mt-0.5 size-[30px] shrink-0 lg:mt-1 lg:size-10" aria-hidden="true">
-      <defs>
-        <clipPath id="seal-dot">
-          <circle cx="20" cy="20" r="17" />
-        </clipPath>
-      </defs>
-      {/* the clip stays still while the red rises inside it */}
-      <g clipPath="url(#seal-dot)">
-        <rect
-          className="seal-fill"
-          x="0"
-          y="0"
-          width="40"
-          height="40"
-          fill="var(--seal)"
-          style={{ transform: `translateY(${(37 - (34 * shown) / 3).toFixed(1)}px)`, opacity: SHADE[shown] }}
-        />
-      </g>
-      <circle cx="20" cy="20" r="17" fill="none" stroke="var(--seal)" strokeWidth={shown === 3 ? 3.4 : 2.2} />
-    </svg>
+    <span className="careful" data-fill={shown} aria-hidden="true">
+      小心
+    </span>
   )
 }
 
@@ -39,13 +28,13 @@ export function BrewNote({ check, show }) {
   const { note, fill, level } = last.current
   return (
     <p
-      className="fade absolute inset-x-0 bottom-0 m-0 flex items-start gap-3 lg:max-w-[600px]"
+      className="fade absolute inset-x-0 bottom-0 m-0 flex items-start gap-3 lg:max-w-[640px]"
       data-show={visible}
       data-level={visible ? level : undefined}
       aria-hidden={!visible}
       aria-live="polite"
     >
-      <SealDot fill={fill} />
+      <Careful fill={fill} />
       <span className="t-word text-ink">
         {/* numbers in the numbers font (DESIGN.md), so 100 never reads as 700 */}
         {(note ?? "").split(/(\d+)/).map((part, i) => (i % 2 ? <span key={i} className="num-in-words">{part}</span> : part))}

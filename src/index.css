@@ -212,9 +212,30 @@ body {
   line-height: 1;
 }
 
-/* the brew check's red dot filling up */
-.seal-fill {
-  transition: transform 0.6s var(--slow), opacity 0.6s var(--slow);
+/* the brew check's 小心 ("be careful"): light red, red, then a red seal stamp */
+.careful {
+  flex-shrink: 0;
+  font-family: 'Tea Glyphs', serif;
+  font-size: 26px;
+  line-height: 30px;
+  color: var(--seal);
+  transition: opacity 0.6s var(--slow);
+}
+.careful[data-fill='1'] {
+  opacity: 0.5;
+}
+.careful-stamp {
+  padding: 0 4px;
+  color: var(--paper);
+  background: var(--seal);
+  transform: rotate(-3deg);
+  filter: url(#dry-brush);
+}
+@media (min-width: 1024px) {
+  .careful {
+    font-size: 40px;
+    line-height: 50px;
+  }
 }
 
 /* the gaiwan tips toward the bowl while it pours, then settles back */

@@ -47,12 +47,15 @@ Spec: 2026-11-25-spec.md
     - Screen-awake turns on at the first Pour, and again after coming back to the tab
     - Silent mode: whether the phone browser plays the bell on silent gets checked by hand on a phone
   - Browser: 390px and 1280px, steeping screen mid-steep and at 0 with each alert, no clipping, no console errors
-- [x] Slice 3: Brew check: the red dot tells you if it's right
+- [x] Slice 3: Brew check: the red 小心 tells you if it's right
   - Filled in: the dot and its note sit along the bottom of the setup screen, so the sliders never move when they appear; on laptop the sliders sit a little higher to make room
   - Filled in: notes say what's off and what to try, worded by level: "a touch hot/cool … 80° is best" (good), "too hot/cool … so try 80°" (issues), "will burn / won't open up … so try 80°" (ruins); for leaf, "a little strong/light", "too much/little leaf", "will make … bitter / will taste like water", with "so try N g" at 5 g per 100 ml
   - Filled in: when temperature and leaf are equally off, the note names both fixes ("100° and 3 g are both off for green tea, so try 80° and 15 g"); at the slider's limit it says "try more/less water"
   - Filled in: numbers inside the note use Nanum Brush Script, so 100° never reads as 700°
   - Filled in: no dot before a tea is picked, while the tea list is open, or while steeping
+  - Refined: the red dot became 小心 ("be careful") in brush characters: light red (good), red (issues), a red seal stamp with paper-colored characters (ruins the tea)
+  - Refined: the tea list shows every tea in the same muted ink; after "change tea" the last tea is no longer bold
+  - Refined: on phone the gaiwan really resizes beside the sliders (it used to shrink only visually, and its invisible tap area covered the sliders' right end, so a slider at or near max couldn't be dragged)
   - Decided while building: the glow became a red seal dot that fills up: nothing when perfect, light red a third full for good (not critical, but not normal), red two thirds full for issues (bad, but you can try), full strong red for ruins the tea; one note line next to it says what's off and what to try, for all three red levels
   - Try it: Pick green tea, set 6 g and 100 ml, drag water to 100 °C: a full red dot and "100° will burn green tea, so try 80°". Drag to 90 °C: a light third-full dot. Drag to 80 °C: no dot. Pour still works at 100 °C.
   - Boxes: Brew check, Tea info (ideal °C, leaf range) → Start screen (red dot + note)
