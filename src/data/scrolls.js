@@ -1,7 +1,7 @@
 // The background calligraphy: 20 pieces, one written slowly behind each steep.
 // Drawings are brush strokes in a 100 x 130 box, in painting order: [points, max width].
 // Texts are columns of brush characters, read top to bottom, right to left.
-import { smoothPath, samplePath } from '@/lib/brush'
+import { smoothPath } from '@/lib/brush'
 
 // a loop like a petal ring or the moon: an almost closed circle, the brush lifts before it meets
 const ring = (cx, cy, r, from = -100, sweep = 330) =>
@@ -104,20 +104,12 @@ const TEXTS = [
   ['chazen', ['茶禅一味'], 'tea and Zen, one taste'],
   ['nichinichi', ['日日是好日'], 'every day is a good day'],
   ['koun', ['行雲流水'], 'clouds drift, water flows'],
-  ['chihi', ['知彼知己', '百戦不殆'], 'know them,\nknow yourself\n(Sun\u00a0Tzu)'],
-  ['kido', ['兵者詭道也'], 'all war\nis deception\n(Sun\u00a0Tzu)'],
-  ['fuurin', ['其疾如風', '其徐如林'], 'swift as wind,\nstill as forest\n(Sun\u00a0Tzu)'],
-  ['fusen', ['不戦而屈人之兵'], 'win without\nfighting\n(Sun\u00a0Tzu)'],
-  ['mizu', ['水無常形'], 'water has\nno fixed shape\n(Sun\u00a0Tzu)'],
+  ['chihi', ['知彼知己', '百戦不殆'], 'know them, know yourself\nSun\u00a0Tzu'],
+  ['kido', ['兵者詭道也'], 'all war is deception\nSun\u00a0Tzu'],
+  ['fuurin', ['其疾如風', '其徐如林'], 'swift as wind,\nstill as forest\nSun\u00a0Tzu'],
+  ['fusen', ['不戦而屈人之兵'], 'win without fighting\nSun\u00a0Tzu'],
+  ['mizu', ['水無常形'], 'water has no fixed shape\nSun\u00a0Tzu'],
 ]
-
-// where the seal goes on a drawing: just left of and below its lowest-left ink
-const sealSpot = (strokes) => {
-  const pts = strokes.flatMap(([p]) => samplePath(smoothPath(p), 24))
-  const left = Math.min(...pts.map(([x]) => x))
-  const low = Math.max(...pts.map(([, y]) => y))
-  return [Math.max(0, left - 2), Math.min(130, low + 4)]
-}
 
 export const PIECES = [
   ...DRAWINGS.map(([id, meaning, strokes]) => ({
@@ -125,7 +117,6 @@ export const PIECES = [
     kind: 'drawing',
     meaning,
     strokes: strokes.map(([pts, w]) => ({ d: smoothPath(pts), w })),
-    seal: sealSpot(strokes),
   })),
   ...TEXTS.map(([id, columns, meaning]) => ({ id, kind: 'text', columns, meaning })),
 ]

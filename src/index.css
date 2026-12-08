@@ -182,41 +182,10 @@ body {
   transition: opacity 1s linear;
 }
 
-/* the mountains while steeping: brushed in left to right with a soft front, held, then
-   gone, every 5 s; quieter than before so the calligraphy sits above them */
-.ridges {
-  opacity: 0.11;
-  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-  -webkit-mask-size: 300% 100%;
-  mask-size: 300% 100%;
-  mask-repeat: no-repeat;
-  animation: ridges 5s ease-in-out both;
-}
-@keyframes ridges {
-  0% {
-    -webkit-mask-position: 100% 0;
-    mask-position: 100% 0;
-    opacity: 0.11;
-  }
-  38% {
-    -webkit-mask-position: 0% 0;
-    mask-position: 0% 0;
-  }
-  62% {
-    opacity: 0.11;
-  }
-  100% {
-    -webkit-mask-position: 0% 0;
-    mask-position: 0% 0;
-    opacity: 0;
-  }
-}
-
 /* the background calligraphy: faint ink, written stroke by stroke over the steep */
 .scroll {
   --scroll-h: 190px;
-  --scroll-char: 46px;
+  --scroll-char: 41px;
 }
 @media (min-width: 1024px) {
   .scroll {
@@ -248,16 +217,6 @@ body {
 @keyframes scroll-leave {
   to {
     opacity: 0;
-  }
-}
-.seal-stamp {
-  font-family: 'Tea Glyphs', serif;
-  font-size: 22px;
-  line-height: 1.3;
-}
-@media (min-width: 1024px) {
-  .seal-stamp {
-    font-size: 34px;
   }
 }
 
@@ -345,9 +304,6 @@ body {
   }
   .paint {
     animation: none;
-  }
-  .ridges {
-    display: none;
   }
   .scroll-enter,
   .scroll-leave {

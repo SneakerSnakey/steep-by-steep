@@ -24,13 +24,16 @@ export function piecesFor(pours, count = PIECES.length) {
   return out
 }
 
-// How far the writing has got, 0..1: it takes the whole steep and is finished just before 0
+// How far the writing has got, 0..1. Drawings take the whole steep and are finished just
+// before 0; texts write one character every CHAR_MS (faster in a short steep), then stay.
 export const WRITE_SHARE = 0.94
-export function writtenShare(s, now) {
+export const CHAR_MS = 1100
+export function writtenShare(s, now, piece) {
   if (s.steep === 0 || s.endsAt === null) return 0
   if (now >= s.endsAt) return 1
-  const p = (now - s.startedAt) / (s.endsAt - s.startedAt) / WRITE_SHARE
-  return Math.min(1, Math.max(0, p))
+  const whole = (s.endsAt - s.startedAt) * WRITE_SHARE
+  const ms = piece?.kind === 'text' ? Math.min(whole, unitsOf(piece) * CHAR_MS) : whole
+  return Math.min(1, Math.max(0, (now - s.startedAt) / ms))
 }
 
 // each stroke or character in turn: how much of it is written, 0..1

@@ -1,5 +1,5 @@
 // The background calligraphy: one piece per steep, written slowly in faint ink over the
-// whole steep. At 0 it's finished: a red seal stamps it and its meaning shows underneath.
+// steep. A text's meaning shows under it once the steep reaches 0.
 import { useMemo } from 'react'
 import { brushOutline } from '@/lib/brush'
 import { unitShares, unitsOf } from '@/lib/scrolls'
@@ -61,33 +61,23 @@ function Text({ piece, shares }) {
 
 export function Scroll({ piece, share, done, leaving = false }) {
   const shares = unitShares(unitsOf(piece), share)
+  const text = piece.kind === 'text'
   return (
     <div
-      className={`scroll ${leaving ? '' : 'scroll-enter'} pointer-events-none absolute right-6 top-[168px] z-0 flex flex-row-reverse items-start gap-3 lg:flex-col lg:items-end lg:gap-0 lg:right-[7%] lg:top-[17%] ${leaving ? 'scroll-leave' : ''}`}
+      className={`scroll ${leaving ? 'scroll-leave' : 'scroll-enter'} pointer-events-none absolute right-6 top-[160px] z-0 flex flex-col items-center lg:right-[7%] lg:top-[17%]`}
       aria-hidden={leaving}
       data-piece={piece.id}
       data-written={share.toFixed(2)}
     >
-      <div className="relative">
-        <div className={`scroll-ink flex justify-end ${piece.kind === 'drawing' ? 'h-(--scroll-h)' : ''}`}>
-          {piece.kind === 'drawing' ? <Drawing piece={piece} shares={shares} /> : <Text piece={piece} shares={shares} />}
-        </div>
-        {/* the red seal: stamped when the steep reaches 0, by the drawing's lowest-left ink or beside the text */}
-        <span
-          className="careful-stamp seal-stamp fade absolute"
-          data-show={done && !leaving}
-          style={
-            piece.kind === 'drawing'
-              ? { left: `calc(var(--scroll-h) * ${(piece.seal[0] / 130).toFixed(3)})`, top: `${((piece.seal[1] / 130) * 100).toFixed(1)}%`, transform: 'translate(-100%, -100%) rotate(-3deg)' }
-              : { right: '100%', bottom: 0, marginRight: '0.4em' }
-          }
-        >
-          茶
-        </span>
+      <div className={`scroll-ink flex justify-center ${text ? '' : 'h-(--scroll-h)'}`}>
+        {text ? <Text piece={piece} shares={shares} /> : <Drawing piece={piece} shares={shares} />}
       </div>
-      <p className="t-word fade m-0 max-w-[170px] whitespace-pre-line text-right text-ink-muted lg:mt-3 lg:w-max lg:max-w-[340px]" data-show={done && !leaving}>
-        {piece.meaning}
-      </p>
+      {/* a text's meaning, centred under its characters once it's finished; drawings speak for themselves */}
+      {text && (
+        <p className="scroll-meaning fade m-0 mt-3 w-max max-w-[210px] whitespace-pre-line text-center text-ink-muted lg:mt-4 lg:max-w-[340px]" data-show={done && !leaving}>
+          {piece.meaning}
+        </p>
+      )}
     </div>
   )
 }

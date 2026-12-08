@@ -3,7 +3,6 @@ import { PourStream, POUR_MS, Wash } from '@/components/alert'
 import { BrewNote } from '@/components/brew-note'
 import { CloseMark } from '@/components/close-mark'
 import { Gaiwan } from '@/components/gaiwan'
-import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
 import { Scroll } from '@/components/scroll'
 import { PIECES } from '@/data/scrolls'
@@ -163,11 +162,8 @@ export default function App() {
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
       {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={1} done={false} leaving />}
-      {/* the seal and meaning wait until the pour-off has played, so they never sit under it */}
-      {piece && <Scroll key={pieceKey} piece={piece} share={writtenShare(state, now)} done={!running && !alertAt} />}
-      {steeping && (
-        <Mountains cycle={Math.floor((Math.min(now, state.endsAt) - state.startedAt) / CYCLE_MS)} show={running} />
-      )}
+      {/* a text's meaning waits until the pour-off has played, so it never sits under it */}
+      {piece && <Scroll key={pieceKey} piece={piece} share={writtenShare(state, now, piece)} done={!running && !alertAt} />}
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
       <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px]">

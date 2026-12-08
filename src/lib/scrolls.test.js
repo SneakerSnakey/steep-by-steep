@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'vitest'
 import { PIECES } from '@/data/scrolls'
-import { piecesFor, writtenShare, unitShares, unitsOf, WRITE_SHARE } from './scrolls'
+import { piecesFor, writtenShare, unitShares, unitsOf, WRITE_SHARE, CHAR_MS } from './scrolls'
 import { initialState, reduce, resume, toSaved } from './session'
 
 const SETUP = { grams: 6, ml: 100, temp: 95 }
 const pours = (times) => times.map((t) => ({ startedAt: t, endsAt: t + 10_000 }))
 
 describe('background calligraphy', () => {
-  test('20 pieces: drawings and texts, each with its meaning in words', () => {
+  test('20 pieces: 10 drawings and 10 texts, each text with its meaning in words', () => {
     expect(PIECES).toHaveLength(20)
     expect(new Set(PIECES.map((p) => p.id)).size).toBe(20)
     expect(PIECES.filter((p) => p.kind === 'drawing').length).toBe(10)
@@ -48,13 +48,25 @@ describe('background calligraphy', () => {
     expect(piecesFor(s.pours)).toEqual(first)
   })
 
-  test('it writes itself over the whole steep and is finished just before 0', () => {
+  test('a drawing writes itself over the whole steep and is finished just before 0', () => {
+    const drawing = PIECES.find((p) => p.kind === 'drawing')
     const s = { steep: 1, startedAt: 0, endsAt: 10_000 }
-    expect(writtenShare(s, 0)).toBe(0)
-    expect(writtenShare(s, 4_700)).toBeCloseTo(0.5, 2)
-    expect(writtenShare(s, 10_000 * WRITE_SHARE)).toBe(1)
-    expect(writtenShare(s, 12_000)).toBe(1) // at 0: complete, the seal stamps it
-    expect(writtenShare({ steep: 0, startedAt: null, endsAt: null }, 5)).toBe(0)
+    expect(writtenShare(s, 0, drawing)).toBe(0)
+    expect(writtenShare(s, 4_700, drawing)).toBeCloseTo(0.5, 2)
+    expect(writtenShare(s, 10_000 * WRITE_SHARE, drawing)).toBe(1)
+    expect(writtenShare(s, 12_000, drawing)).toBe(1) // at 0: complete
+    expect(writtenShare({ steep: 0, startedAt: null, endsAt: null }, 5, drawing)).toBe(0)
+  })
+
+  test('characters write faster: about one a second, then the text stays finished', () => {
+    const text = PIECES.find((p) => p.id === 'ichigo') // 4 characters
+    const long = { steep: 3, startedAt: 0, endsAt: 60_000 }
+    expect(writtenShare(long, 2 * CHAR_MS, text)).toBeCloseTo(0.5, 2)
+    expect(writtenShare(long, 4 * CHAR_MS, text)).toBe(1)
+    expect(writtenShare(long, 30_000, text)).toBe(1)
+    // a short steep still finishes before 0
+    const short = { steep: 1, startedAt: 0, endsAt: 3_000 }
+    expect(writtenShare(short, 3_000 * WRITE_SHARE, text)).toBe(1)
   })
 
   test('strokes and characters are written one after another', () => {

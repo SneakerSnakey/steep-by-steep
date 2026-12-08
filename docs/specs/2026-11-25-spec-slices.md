@@ -87,19 +87,18 @@ Spec: 2026-11-25-spec.md
   - Filled in: discarding steep 1 and then closing the app opens the start screen with no tea (nothing is saved before the first Pour)
   - Filled in: a session that passes 2 hours while the app stays open stays on screen until you reopen
 - [x] Slice 5: Calligraphy keeps you company
-  - Try it: Pour and watch one piece of calligraphy (a brushed drawing or a short text) write itself slowly in faint ink on the right, above quieter mountains; at 0 a red seal stamps it and its meaning shows; Pour again for a different piece.
+  - Try it: Pour and watch one piece of calligraphy (a brushed drawing or a short text) write itself in faint ink on the right; at 0 a text shows its meaning under it; Pour again for a different piece.
   - Boxes: Calligraphy, Piece picker, Steeping screen
   - Checks:
     - One of the 20 pieces each steep, picked at random
     - Never the same piece twice in a row
     - The same piece after a reload or coming back; discard brings back the piece before
-    - It writes over the whole steep, finished just before 0; at 0 the seal stamps it and its meaning shows
+    - A drawing writes over the whole steep, finished just before 0; a text writes about one character a second; at 0 a text's meaning shows
   - Browser: 390px and 1280px, steeping screen mid-writing and finished at 0, all 20 pieces, no clipping, no console errors
   - Decided while building: the little man became background calligraphy (Yehor, 2026-12-08): 10 drawings and 10 texts, including five lines from The Art of War
-  - Filled in: the calligraphy sits on the right in faint ink (30%), under the timer on phone and in the upper right on laptop; characters are capped at 46px on phone and 64px on laptop
-  - Filled in: drawings paint stroke by stroke; texts write character by character, top to bottom, right to left; it's finished at 94% of the steep
-  - Filled in: at 0 the pour-off plays first; the 茶 seal and the meaning fade in after it, so they never sit under the stream. The meaning sits left of the piece on phone and under it on laptop
+  - Filled in: the calligraphy sits on the right in faint ink (30%), under the timer on phone and in the upper right on laptop; characters are capped at 41px on phone and 64px on laptop
   - Filled in: the piece is picked from the Pour's time, so it's the same after a reload or coming back without saving anything new
   - Filled in: on Pour, discard or finish the old piece fades out; one that comes back after discard fades in
-  - Filled in: the mountains are lower (36% of the screen height, was 46%) and fainter, and brush in with a soft front (no more hard edge)
   - Filled in: with reduced motion the writing still happens but without the fades
+  - Refined: no mountains (they stole attention) and no red seal; drawings have no words under them
+  - Refined: texts write faster, about one character a second, then stay; their meaning appears centred under the characters after the pour-off, with "Sun Tzu" on its own line
