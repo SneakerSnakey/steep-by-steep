@@ -33,6 +33,7 @@ Spec: 2026-11-25-spec.md
   - Refined: the ensō became a pour: the gaiwan tips toward a small brushed tea bowl and pours a stream of brush characters (茶 香 清 和 静 水, Yuji Boku cut down to a 4.6 KB file) and ink drops into it, about 3.5 s, then everything clears
   - Filled in: each 5-second set of mountains is new; with reduced motion turned on, the mountains are hidden and the alert still plays
   - Filled in: cup rings and age spots fade in one by one as the paper ages, in fixed places
+  - Refined: on phone the gaiwan is bigger in the middle (56% of the screen width, was 40%) and scales back to its old size beside the tea list and sliders; the tea bowl sits a little closer so the pour stays on screen
   - Known: on a phone held sideways (landscape) "Pour" falls below the screen; this was already there before Slice 2
   - Decided while building: in place of rising steam, faint sumi mountains brush themselves across the lower background and fade, a new set every 5 seconds while the tea steeps (a basic version, reworked in Slice 5 with the little man); the paper ages second by second through each steep
   - Decided while building: three pour-off alerts were tried (ensō, ink wash, big painted "Pour")

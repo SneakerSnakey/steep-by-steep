@@ -212,6 +212,15 @@ body {
 .tilt[data-pouring='true'] {
   transform: rotate(14deg);
 }
+/* on phones the gaiwan is big in the middle and smaller beside the tea list and sliders */
+.tilt[data-aside='true'] {
+  transform: scale(0.7);
+}
+@media (min-width: 1024px) {
+  .tilt[data-aside='true'] {
+    transform: none;
+  }
+}
 /* the poured characters: Yuji Boku's brush kanji, cut down to just these six */
 @font-face {
   font-family: 'Tea Glyphs';
