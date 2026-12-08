@@ -142,16 +142,21 @@ export default function App() {
   const picks = piecesFor(state.pours)
   const piece = steeping ? PIECES[picks.at(-1)] : null
   const pieceKey = piece ? `${state.steep}-${piece.id}` : null
+  const share = piece ? writtenShare(state, now, piece) : 0
   const shownPiece = useRef(null)
   const [leaving, setLeaving] = useState(null) // the piece fading out after Pour, discard or finish
   useEffect(() => {
     const prev = shownPiece.current
-    shownPiece.current = piece ? { key: pieceKey, piece } : null
+    shownPiece.current = piece ? { key: pieceKey, piece, share } : null
     if (!prev || prev.key === pieceKey) return
     setLeaving(prev)
     const id = setTimeout(() => setLeaving(null), 500)
     return () => clearTimeout(id)
   }, [pieceKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  // remember how far the piece got, so a discarded steep fades out half-written and never shows its ending
+  useEffect(() => {
+    if (shownPiece.current) shownPiece.current.share = share
+  })
 
   return (
     <main
@@ -161,9 +166,9 @@ export default function App() {
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
-      {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={1} done={false} leaving />}
+      {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={leaving.share} done={false} leaving />}
       {/* a text's meaning waits until the pour-off has played, so it never sits under it */}
-      {piece && <Scroll key={pieceKey} piece={piece} share={writtenShare(state, now, piece)} done={!running && !alertAt} />}
+      {piece && <Scroll key={pieceKey} piece={piece} share={share} done={!running && !alertAt} />}
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
       <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px]">
