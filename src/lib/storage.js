@@ -29,3 +29,23 @@ export function saveSetup(setup, storage = store()) {
     /* storage blocked: the app still works, it just won't remember */
   }
 }
+
+// Saved session: the tea, setup and every Pour, kept 2 hours after the last Pour.
+export const SESSION_KEY = 'tea-steep.session'
+
+export function loadSession(storage = store()) {
+  try {
+    return JSON.parse(storage?.getItem(SESSION_KEY) ?? 'null')
+  } catch {
+    return null
+  }
+}
+
+export function saveSession(saved, storage = store()) {
+  try {
+    if (saved) storage?.setItem(SESSION_KEY, JSON.stringify(saved))
+    else storage?.removeItem(SESSION_KEY)
+  } catch {
+    /* storage blocked: the session just won't come back after closing */
+  }
+}

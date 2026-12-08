@@ -66,7 +66,7 @@ Spec: 2026-11-25-spec.md
     - Green tea at 100 °C is "ruins the tea" with the note "100° will burn green tea, so try 80°"
     - No dot before a tea is picked; Pour always works, even at "ruins the tea"
   - Browser: 390px and 1280px, setup screen at each level with its dot and note, no clipping, no console errors
-- [ ] Slice 4: Finish, discard a steep, and come back later
+- [x] Slice 4: Finish, discard a steep, and come back later
   - Try it: Pour three times, tap "discard steep": back on the steep-2 paper at 0, and the next Pour repeats steep 3's time. Tap "discard steep" mid-countdown: the timer stops and that Pour is taken back. Close the tab and reopen: same tea and paper, ready for the next steep. Tap "finish": start screen, no tea picked.
   - Boxes: Saved session, Steeping screen (finish, discard steep), Saved session → Steeping screen (resume), Steeping screen → Start screen
   - Checks:
@@ -78,6 +78,11 @@ Spec: 2026-11-25-spec.md
     - A steep cut off mid-way counts as done; discard moves the 2-hour clock back to the Pour before
     - No changing settings mid-session: finish, then the next Pour is steep 1
   - Browser: 390px and 1280px, steeping screen with finish and discard, resumed session, no clipping, no console errors
+  - Filled in: "discard steep" and "finish" sit side by side in the "change tea" spot under the tea name, discard first, both muted; "finish" fades out while the timer runs
+  - Filled in: a double tap on "discard steep" takes back one steep, not two (taps within about a second count once)
+  - Filled in: discarding steep 1 or tapping "finish" clears the saved session and lets the screen sleep again
+  - Filled in: discarding steep 1 and then closing the app opens the start screen with no tea (nothing is saved before the first Pour)
+  - Filled in: a session that passes 2 hours while the app stays open stays on screen until you reopen
 - [ ] Slice 5: The little man keeps you company
   - Try it: Pour and watch him in the bottom left (and rework the background mountains to go with him) doing one slow activity; at 0 he stops and turns toward the teaware; Pour again for a different activity.
   - Boxes: Little man, Activity picker, Steeping screen

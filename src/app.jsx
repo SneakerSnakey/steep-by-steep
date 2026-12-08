@@ -6,8 +6,8 @@ import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
 import { Slider } from '@/components/ui/slider'
 import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
-import { loadSetup, saveSetup } from '@/lib/storage'
-import { initialState, reduce, canPour, isRunning, secondsLeft } from '@/lib/session'
+import { loadSetup, saveSetup, loadSession, saveSession } from '@/lib/storage'
+import { reduce, canPour, canDiscard, canFinish, isRunning, secondsLeft, resume, toSaved } from '@/lib/session'
 import { paperAge, paperColor } from '@/lib/age'
 import { brewCheck } from '@/lib/brew'
 import { playBell } from '@/lib/alert'
@@ -61,7 +61,7 @@ function SetupSlider({ label, values, value, onChange, format }) {
 }
 
 export default function App() {
-  const [state, dispatch] = useReducer(reduce, undefined, () => initialState(loadSetup()))
+  const [state, dispatch] = useReducer(reduce, undefined, () => resume(loadSetup(), loadSession(), Date.now()))
   const [, force] = useState(0)
   const running = isRunning(state, Date.now())
   const now = useNow(running)
@@ -72,6 +72,7 @@ export default function App() {
   const sound = useRef(null)
   const awake = useRef(null)
   const [alertAt, setAlertAt] = useState(null) // when the last pour-off alert started
+  const lastDiscard = useRef(0)
 
   // at 0: the alert plays twice and the bell rings once; nothing counts the overtime
   useEffect(() => {
@@ -93,6 +94,12 @@ export default function App() {
   }, [alertAt])
 
   useEffect(() => saveSetup(state.setup), [state.setup])
+  // the session is kept for coming back; nothing is kept before the first Pour
+  useEffect(() => saveSession(toSaved(state)), [state.teaId, state.pours, state.setup])
+  // the screen may sleep again once the session ends (finish, or discarding steep 1)
+  useEffect(() => {
+    if (state.steep === 0) awake.current?.stop()
+  }, [state.steep])
 
   const setSetup = (part) => dispatch({ type: 'setSetup', setup: part })
   const pour = () => {
@@ -105,6 +112,17 @@ export default function App() {
     setAlertAt(null)
     dispatch({ type: 'pour', now: Date.now() })
   }
+  const discard = () => {
+    // a double tap takes back one steep, not two: the words take a moment to settle
+    if (Date.now() - lastDiscard.current < 900) return
+    lastDiscard.current = Date.now()
+    setAlertAt(null)
+    dispatch({ type: 'discard' })
+  }
+  const finish = () => {
+    setAlertAt(null)
+    dispatch({ type: 'finish', now: Date.now() })
+  }
   const tapWare = () => {
     if (canPour(state) && !running) pour()
     else if (!steeping && !state.listOpen) dispatch({ type: 'openList' })
@@ -115,6 +133,8 @@ export default function App() {
   const showPour = canPour(state) && !running
   const showChange = Boolean(tea) && !steeping && !state.listOpen
   const check = brewCheck(tea, state.setup)
+  const showDiscard = canDiscard(state)
+  const showFinish = canFinish(state, now)
 
   return (
     <main
@@ -139,16 +159,38 @@ export default function App() {
             {tea && <TeaName name={tea.name} />}
           </div>
         </div>
-        {/* always takes its space, so nothing below moves when it shows or hides */}
-        <button
-          className="t-word fade mt-2 text-ink-muted"
-          data-show={showChange}
-          aria-hidden={!showChange}
-          tabIndex={showChange ? 0 : -1}
-          onClick={() => dispatch({ type: 'openList' })}
-        >
-          change tea
-        </button>
+        {/* always takes its space, so nothing below moves when the words under the name change */}
+        <div className="mt-2 grid">
+          <button
+            className="t-word fade col-start-1 row-start-1 justify-self-start text-ink-muted"
+            data-show={showChange}
+            aria-hidden={!showChange}
+            tabIndex={showChange ? 0 : -1}
+            onClick={() => dispatch({ type: 'openList' })}
+          >
+            change tea
+          </button>
+          <div className="col-start-1 row-start-1 flex gap-6 lg:gap-10">
+            <button
+              className="t-word fade text-ink-muted"
+              data-show={showDiscard}
+              aria-hidden={!showDiscard}
+              tabIndex={showDiscard ? 0 : -1}
+              onClick={discard}
+            >
+              discard steep
+            </button>
+            <button
+              className="t-word fade text-ink-muted"
+              data-show={showFinish}
+              aria-hidden={!showFinish}
+              tabIndex={showFinish ? 0 : -1}
+              onClick={finish}
+            >
+              finish
+            </button>
+          </div>
+        </div>
       </header>
 
       {/* the timer: top centre, shown only while it counts down */}

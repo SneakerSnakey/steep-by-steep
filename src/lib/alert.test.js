@@ -54,6 +54,22 @@ describe('screen stays awake', () => {
     expect(f.request).toHaveBeenCalledTimes(2)
   })
 
+  test('lets the screen sleep again when the session ends, and stops asking', async () => {
+    const f = fakes()
+    const release = vi.fn()
+    f.request.mockImplementation(async () => ({ release }))
+    const awake = createAwake(f.nav, f.doc)
+    awake.start()
+    await Promise.resolve()
+    await Promise.resolve()
+    awake.stop()
+    expect(release).toHaveBeenCalled()
+    f.back()
+    expect(f.request).toHaveBeenCalledTimes(1)
+    awake.start() // a new session asks again
+    expect(f.request).toHaveBeenCalledTimes(2)
+  })
+
   test('a browser without it still works', () => {
     const awake = createAwake({}, { visibilityState: 'visible', addEventListener() {} })
     expect(() => awake.start()).not.toThrow()

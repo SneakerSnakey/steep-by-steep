@@ -1,17 +1,26 @@
 // What the screen is doing: picking, set up, or steeping. Pure, so it can be tested.
-import { teaById } from '@/data/teas'
+import { teaById, GRAMS, MLS, TEMPS } from '@/data/teas'
 import { steepSeconds } from './steep'
 
 // listOpen: tea list showing. teaId: picked tea or null. steep: 0 before the first Pour.
-// endsAt: when the steep reaches 0 (ms), null before the first Pour. startedAt: when it was poured.
+// pours: every Pour of this session, oldest first, as { startedAt, endsAt } (ms), so
+// "discard steep" can take them back one at a time.
+// startedAt / endsAt: the last Pour's, or null before the first Pour.
 export const initialState = (setup) => ({
   listOpen: false,
   teaId: null,
   setup,
   steep: 0,
+  pours: [],
   endsAt: null,
   startedAt: null,
 })
+
+// steep number and last Pour times all follow from the list of pours
+const withPours = (s, pours) => {
+  const last = pours.at(-1)
+  return { ...s, pours, steep: pours.length, startedAt: last?.startedAt ?? null, endsAt: last?.endsAt ?? null }
+}
 
 export const canPour = (s) => s.teaId !== null && !s.listOpen
 
@@ -26,10 +35,16 @@ export function reduce(s, action) {
       return s.steep === 0 ? { ...s, setup: { ...s.setup, ...action.setup } } : s
     case 'pour': {
       if (!canPour(s) || isRunning(s, action.now)) return s
-      const steep = s.steep + 1
-      const secs = steepSeconds(teaById(s.teaId), s.setup, steep)
-      return { ...s, steep, startedAt: action.now, endsAt: action.now + secs * 1000 }
+      const secs = steepSeconds(teaById(s.teaId), s.setup, s.steep + 1)
+      return withPours(s, [...s.pours, { startedAt: action.now, endsAt: action.now + secs * 1000 }])
     }
+    case 'discard':
+      // takes back the last Pour, even mid-countdown. Back past steep 1 is the
+      // start of the session: tea and sliders still set.
+      return s.steep === 0 ? s : withPours(s, s.pours.slice(0, -1))
+    case 'finish':
+      // ends the session: start screen, no tea picked, sliders as they were
+      return canFinish(s, action.now) ? initialState(s.setup) : s
     default:
       return s
   }
@@ -39,3 +54,28 @@ export const isRunning = (s, now) => s.endsAt !== null && now < s.endsAt
 
 // Seconds left on the timer, rounded up, never below 0.
 export const secondsLeft = (s, now) => (s.endsAt === null ? 0 : Math.max(0, Math.ceil((s.endsAt - now) / 1000)))
+
+// "finish" only when the timer isn't running; "discard steep" from the first Pour on
+export const canFinish = (s, now) => s.steep > 0 && !isRunning(s, now)
+export const canDiscard = (s) => s.steep > 0
+
+// Coming back: a saved session is picked up within 2 hours of its last Pour.
+export const KEEP_MS = 2 * 60 * 60 * 1000
+
+const validSetup = (s) => s && GRAMS.includes(s.grams) && MLS.includes(s.ml) && TEMPS.includes(s.temp)
+const validPour = (p) => p && Number.isFinite(p.startedAt) && Number.isFinite(p.endsAt)
+
+export function resume(setup, saved, now) {
+  const fresh = initialState(setup)
+  if (!saved || !teaById(saved.teaId) || !Array.isArray(saved.pours) || saved.pours.length === 0) return fresh
+  if (!saved.pours.every(validPour)) return fresh
+  const last = saved.pours.at(-1)
+  if (!(now - last.startedAt < KEEP_MS)) return fresh
+  // a steep cut off mid-way counts as done: it ends now, with no alert
+  const pours = saved.pours.map((p, i) => (i === saved.pours.length - 1 ? { ...p, endsAt: Math.min(p.endsAt, now) } : p))
+  // the session's own setup: steep times stay right even if the sliders were saved differently since
+  return withPours({ ...fresh, teaId: saved.teaId, setup: validSetup(saved.setup) ? saved.setup : setup }, pours)
+}
+
+// what gets saved: the tea, the setup and every Pour; nothing before the first Pour
+export const toSaved = (s) => (s.steep > 0 ? { teaId: s.teaId, setup: s.setup, pours: s.pours } : null)
