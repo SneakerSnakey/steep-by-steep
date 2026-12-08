@@ -8,6 +8,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>Tea steep timer</title>
+    <!-- plain paper until the app and its brush fonts are ready, so nothing flickers on opening -->
+    <style>
+      html, body { margin: 0; background: #c9b79a; }
+      #root { opacity: 0; transition: opacity 0.45s ease; }
+      #root.ready { opacity: 1; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
