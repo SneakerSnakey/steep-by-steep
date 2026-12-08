@@ -34,7 +34,7 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 - **Ink-muted:** the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
 - **Seal (red):** only for warnings, shown as a small square red seal stamped next to the warning's note line (like "100° will burn green tea, so try 80°"). Never for decoration, buttons, the tea name or normal text.
-- **Pour-off alert:** at 0, an ensō (one brush circle) paints itself around the gaiwan and "Pour" while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
+- **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
 - No other colors.
 
 ## Typography
@@ -57,9 +57,8 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 - The gaiwan paints itself stroke by stroke, left to right, on the start screen.
 - The paper ages second by second through each steep, never a jump.
 - While the tea steeps, faint sumi mountains brush themselves across the lower background and fade, a new set every 5 seconds.
-- At 0: the ensō and the ink wash play together, twice, with one soft bell.
+- At 0: the pour and the ink wash play together, with one soft bell.
 - Slow and calm only: no bounces, springs or wobbles.
-- Saved for later, not on the main screen: "Pour" written as a stream of letters and dots falling from the teaware into a small cup.
 
 ## Do's and don'ts
 

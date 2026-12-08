@@ -205,30 +205,21 @@ body {
 }
 
 /* pour-off alerts: each plays twice */
-.alert-enso {
-  animation: alert-fade 1.8s ease-in-out 2 both;
+/* the gaiwan tips toward the bowl while it pours, then settles back */
+.tilt {
+  transition: transform 0.7s var(--slow);
 }
-.enso-brush {
-  stroke-dasharray: 1 1;
-  animation: enso-brush 1.8s ease-out 2 both;
+.tilt[data-pouring='true'] {
+  transform: rotate(14deg);
 }
-@keyframes enso-brush {
-  0% {
-    stroke-dashoffset: 1;
-  }
-  45%,
-  100% {
-    stroke-dashoffset: 0;
-  }
+/* the poured characters: Yuji Boku's brush kanji, cut down to just these six */
+@font-face {
+  font-family: 'Tea Glyphs';
+  src: url('./fonts/tea-glyphs.woff') format('woff');
+  font-display: block;
 }
-@keyframes alert-fade {
-  0%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
+.tea-glyph {
+  font-family: 'Tea Glyphs', 'Words', serif;
 }
 .alert-wash {
   opacity: 0;

@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { Enso, Wash } from '@/components/alert'
+import { PourStream, POUR_MS, Wash } from '@/components/alert'
 import { Gaiwan } from '@/components/gaiwan'
 import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
@@ -11,7 +11,6 @@ import { paperAge, paperColor } from '@/lib/age'
 import { playBell } from '@/lib/alert'
 import { createAwake } from '@/lib/awake'
 
-const ALERT_MS = 3800 // two plays, then it's gone
 
 // Redraws a few times a second while active; always reads the real clock.
 function useNow(active) {
@@ -87,7 +86,7 @@ export default function App() {
   // the alert clears itself after its two plays
   useEffect(() => {
     if (!alertAt) return
-    const id = setTimeout(() => setAlertAt(null), ALERT_MS)
+    const id = setTimeout(() => setAlertAt(null), POUR_MS)
     return () => clearTimeout(id)
   }, [alertAt])
 
@@ -220,7 +219,7 @@ export default function App() {
           style={{ transform: aside ? 'translateX(min(28%, 260px))' : 'none' }}
         >
           <div className="pointer-events-auto relative flex flex-col items-center gap-2">
-            {alertAt && <Enso key={alertAt} />}
+            {alertAt && <PourStream key={alertAt} />}
             {/* the start screen's line above the gaiwan, gone once you tap it */}
             <p
               className="t-name fade absolute bottom-full m-0 mb-6 whitespace-nowrap text-ink"
@@ -230,7 +229,8 @@ export default function App() {
               Steep by steep
             </p>
             <button
-              className="block w-[min(40vw,340px)] lg:w-[min(36vw,440px)]"
+              className="tilt block w-[min(40vw,340px)] lg:w-[min(36vw,440px)]"
+              data-pouring={Boolean(alertAt)}
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'teaware'}
             >

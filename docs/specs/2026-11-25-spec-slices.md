@@ -29,14 +29,14 @@ Spec: 2026-11-25-spec.md
 - [x] Slice 2: Know when to pour off
   - Filled in: during steep N the paper ages from stage N-1 to stage N, so steep 1 starts fresh and steep 8 starts (and stays) fully aged
   - Filled in: the bell is a soft singing-bowl tone made in the browser (about 2 s, no sound file); sound and screen-awake switch on at the first Pour tap, as browsers require
-  - Filled in: the ensō circles the gaiwan and "Pour" together
-  - Refined: kept the ensō and the ink wash, playing together at 0 (twice, in step); the big painted "Pour" and the ?alert= switch are gone; DESIGN.md now allows the brief ink wash
+  - Refined: kept the ink wash (twice) at 0; the big painted "Pour" and the ?alert= switch are gone; DESIGN.md now allows the brief ink wash
+  - Refined: the ensō became a pour: the gaiwan tips toward a small brushed tea bowl and pours a stream of brush characters (茶 香 清 和 静 水, Yuji Boku cut down to a 4.6 KB file) and ink drops into it, about 3.5 s, then everything clears
   - Filled in: each 5-second set of mountains is new; with reduced motion turned on, the mountains are hidden and the alert still plays
   - Filled in: cup rings and age spots fade in one by one as the paper ages, in fixed places
   - Known: on a phone held sideways (landscape) "Pour" falls below the screen; this was already there before Slice 2
   - Decided while building: in place of rising steam, faint sumi mountains brush themselves across the lower background and fade, a new set every 5 seconds while the tea steeps (a basic version, reworked in Slice 5 with the little man); the paper ages second by second through each steep
   - Decided while building: three pour-off alerts were tried (ensō, ink wash, big painted "Pour")
-  - Try it: Pour and watch the mountains paint in and fade every 5 s while the paper slowly yellows; at 0 the ensō and ink wash play twice, the bell plays once, and the paper has aged one stage. The screen doesn't sleep while you steep.
+  - Try it: Pour and watch the mountains paint in and fade every 5 s while the paper slowly yellows; at 0 the gaiwan pours a stream of brush characters into a tea bowl while the ink wash plays twice, the bell plays once, and the paper has aged one stage. The screen doesn't sleep while you steep.
   - Boxes: Timer and alert (alert, chime, keeps screen awake), Steeping screen (mountains, paper aging)
   - Checks:
     - Paper ages one stage per steep: fresh kraft at steep 1 to aged by steep 8 (yellowing, more scratches and age spots, darker edges, a cup ring every couple of steeps, 5 by steep 8), then stays aged
