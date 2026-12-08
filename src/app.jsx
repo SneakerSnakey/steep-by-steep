@@ -259,14 +259,14 @@ export default function App() {
               format={(g) => `${g} g`}
             />
             <SetupSlider
-              label="teaware ml"
+              label="teaware size"
               values={MLS}
               value={state.setup.ml}
               onChange={(ml) => setSetup({ ml })}
               format={mlLabel}
             />
             <SetupSlider
-              label="water °C"
+              label="water temperature"
               values={TEMPS}
               value={state.setup.temp}
               onChange={(temp) => setSetup({ temp })}
@@ -298,7 +298,7 @@ export default function App() {
               data-pouring={Boolean(alertAt)}
               data-aside={Boolean(aside)}
               onClick={tapWare}
-              aria-label={showPour ? 'Pour' : 'teaware'}
+              aria-label={showPour ? 'Pour' : 'gaiwan'}
             >
               <Gaiwan key={started ? "later" : "start"} paint={!started} />
             </button>
