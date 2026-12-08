@@ -1,4 +1,4 @@
-# Tea steep timer
+# Steep by steep
 
 Pick your Chinese tea, tap once, and know when to pour: a steep timer worked out from the tea, grams, teaware ml and water temperature. Runs in the browser.
 
@@ -11,11 +11,21 @@ Pick your Chinese tea, tap once, and know when to pour: a steep timer worked out
 - Product terms and goals: `CONTEXT.md`
 - Visual design (colors, fonts, spacing): `DESIGN.md`
 - Stack choices: `docs/stack.md`
-- Active build spec: `docs/specs/`
+- Finished specs are history, not instructions: `docs/specs/archive/`. A new feature's spec goes in `docs/specs/`.
 - Steep formula values: `docs/research/steep_formula.md`
 - Earlier prototype, reference only (not the app): `docs/references/old_build/`
+
+## Key files
+- Both screens, plus when the app saves and when the alert plays: `src/app.jsx`
+- Session rules (pour, discard, finish, coming back within 2 h): `src/lib/session.js`
+- Everything saved to browser storage goes through `src/lib/storage.js`
+- Steep time formula: `src/lib/steep.js`; brew check levels and note wording: `src/lib/brew.js`
+- The 8 teas and their base times: `src/data/teas.jsx`
+- Calligraphy: pieces in `src/data/scrolls.js`, picking and writing pace in `src/lib/scrolls.js`, drawing in `src/components/scroll.jsx`
+- Paper aging: `src/lib/age.js` and `src/components/paper.jsx`; pour-off: `src/components/alert.jsx`
 
 ## Working habits
 - Check screens in Playwright at phone (390px) and laptop (1280px) widths, with zero console errors.
 - Save a git checkpoint after each completed slice or refining change.
 - Add an `@source` line in `src/index.css` for each new folder under `src/`.
+- `src/fonts/tea-glyphs.woff` holds only the characters the app writes today. A new text or character means cutting it again from Yuji Boku (`python3 -m fontTools.subset`).

@@ -1,5 +1,5 @@
 ---
-name: Tea steep timer
+name: Steep by steep
 colors:
   paper-fresh: "#C9B79A"    # steep 1 of every new tea
   paper-aged: "#B69C75"     # steep 8 and after
@@ -21,7 +21,7 @@ spacing:
   edge: 24px
 ---
 
-# Tea steep timer design
+# Steep by steep design
 
 ## Overview
 
