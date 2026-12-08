@@ -9,3 +9,6 @@ dist/
 .shots/
 test-results/
 playwright-report/
+.reel/
+my-refinement-reel.mp4
+my-refinement-reel.jpg
