@@ -233,7 +233,7 @@ export default function App() {
               Steep by steep
             </p>
             <button
-              className="tilt block w-[min(56vw,340px)] lg:w-[min(36vw,440px)]"
+              className="tilt block"
               data-pouring={Boolean(alertAt)}
               data-aside={Boolean(aside)}
               onClick={tapWare}

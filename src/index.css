@@ -219,18 +219,23 @@ body {
 
 /* the gaiwan tips toward the bowl while it pours, then settles back */
 .tilt {
-  transition: transform 0.7s var(--slow);
+  transition: transform 0.7s var(--slow), width 0.9s var(--slow);
 }
 .tilt[data-pouring='true'] {
   transform: rotate(14deg);
 }
 /* on phones the gaiwan is big in the middle and smaller beside the tea list and sliders */
+/* its real size changes (not just how it looks), so its tap area never covers the sliders */
+.tilt {
+  width: min(56vw, 340px);
+}
 .tilt[data-aside='true'] {
-  transform: scale(0.7);
+  width: min(40vw, 340px);
 }
 @media (min-width: 1024px) {
+  .tilt,
   .tilt[data-aside='true'] {
-    transform: none;
+    width: min(36vw, 440px);
   }
 }
 /* the poured characters: Yuji Boku's brush kanji, cut down to just these six */
