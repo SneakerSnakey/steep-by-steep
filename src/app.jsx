@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { PourStream, POUR_MS, Wash } from '@/components/alert'
 import { BrewNote } from '@/components/brew-note'
+import { CloseMark } from '@/components/close-mark'
 import { Gaiwan } from '@/components/gaiwan'
 import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
@@ -170,28 +171,30 @@ export default function App() {
           >
             change tea
           </button>
-          <div className="col-start-1 row-start-1 flex gap-6 lg:gap-10">
-            <button
-              className="t-word fade text-ink-muted"
-              data-show={showDiscard}
-              aria-hidden={!showDiscard}
-              tabIndex={showDiscard ? 0 : -1}
-              onClick={discard}
-            >
-              discard steep
-            </button>
-            <button
-              className="t-word fade text-ink-muted"
-              data-show={showFinish}
-              aria-hidden={!showFinish}
-              tabIndex={showFinish ? 0 : -1}
-              onClick={finish}
-            >
-              finish
-            </button>
-          </div>
+          <button
+            className="t-word fade col-start-1 row-start-1 justify-self-start text-ink-muted"
+            data-show={showDiscard}
+            aria-hidden={!showDiscard}
+            tabIndex={showDiscard ? 0 : -1}
+            onClick={discard}
+          >
+            discard steep
+          </button>
         </div>
       </header>
+
+      {/* finish: a brushed ✕ in the top right corner, only when the timer isn't running */}
+      <button
+        className="fade absolute right-2.5 top-3 z-20 flex size-12 items-center justify-center text-ink-muted lg:right-6 lg:top-6 lg:size-16"
+        data-show={showFinish}
+        aria-hidden={!showFinish}
+        tabIndex={showFinish ? 0 : -1}
+        aria-label="finish"
+        title="finish"
+        onClick={finish}
+      >
+        <CloseMark />
+      </button>
 
       {/* the timer: top centre, shown only while it counts down */}
       <div

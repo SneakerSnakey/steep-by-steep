@@ -78,7 +78,8 @@ Spec: 2026-11-25-spec.md
     - A steep cut off mid-way counts as done; discard moves the 2-hour clock back to the Pour before
     - No changing settings mid-session: finish, then the next Pour is steep 1
   - Browser: 390px and 1280px, steeping screen with finish and discard, resumed session, no clipping, no console errors
-  - Filled in: "discard steep" and "finish" sit side by side in the "change tea" spot under the tea name, discard first, both muted; "finish" fades out while the timer runs
+  - Filled in: "discard steep" sits in the "change tea" spot under the tea name, muted
+  - Refined: "finish" is a muted brushed ✕ in the top-right corner (was a word next to "discard steep", too close); it fades out while the timer runs
   - Filled in: a double tap on "discard steep" takes back one steep, not two (taps within about a second count once)
   - Filled in: discarding steep 1 or tapping "finish" clears the saved session and lets the screen sleep again
   - Filled in: discarding steep 1 and then closing the app opens the start screen with no tea (nothing is saved before the first Pour)
