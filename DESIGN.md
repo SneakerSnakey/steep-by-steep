@@ -33,7 +33,7 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 - **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
 - **Ink-muted:** the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
-- **Seal (red):** only for warnings, shown as a small square red seal stamped next to the warning's note line (like "100° will burn green tea, so try 80°"). Never for decoration, buttons, the tea name or normal text.
+- **Seal (red):** only for the brew check's warning: a round red seal dot next to its note line (like "100° will burn green tea, so try 80°"). It fills up with the problem: a third full in half-strength red (good: not critical, but not normal), two thirds full (issues: bad, but you can try), full and strong (ruins the tea). No dot when the brew is perfect. Never for decoration, buttons, the tea name or normal text.
 - **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
 - No other colors.
 
@@ -65,7 +65,7 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 - Do keep one drawing on the screen and lots of empty paper around it.
 - Do let the paper's age show the steep: nothing writes the steep number.
 - Do keep the strokes unfinished: cuts and dry ends are part of the look.
-- Don't add a second drawing style: no thin even pen lines, no clean geometric shapes.
+- Don't add a second drawing style: no thin even pen lines, no clean geometric shapes (the round red seal dot is the one exception, like a stamp).
 - Do save the red seal for warnings, so it means something when it appears.
 - Don't add any other accent color, gradient, glow or shadow; the paper's own wear marks are the only shading.
 - Don't use emoji, icon sets, white or gray backgrounds, or purple and indigo.

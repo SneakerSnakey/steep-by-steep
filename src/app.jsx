@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { PourStream, POUR_MS, Wash } from '@/components/alert'
+import { BrewNote } from '@/components/brew-note'
 import { Gaiwan } from '@/components/gaiwan'
 import { Mountains, CYCLE_MS } from '@/components/mountains'
 import { Paper } from '@/components/paper'
@@ -8,6 +9,7 @@ import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { loadSetup, saveSetup } from '@/lib/storage'
 import { initialState, reduce, canPour, isRunning, secondsLeft } from '@/lib/session'
 import { paperAge, paperColor } from '@/lib/age'
+import { brewCheck } from '@/lib/brew'
 import { playBell } from '@/lib/alert'
 import { createAwake } from '@/lib/awake'
 
@@ -112,6 +114,7 @@ export default function App() {
   const started = Boolean(tea) || state.listOpen // past the start screen
   const showPour = canPour(state) && !running
   const showChange = Boolean(tea) && !steeping && !state.listOpen
+  const check = brewCheck(tea, state.setup)
 
   return (
     <main
@@ -185,7 +188,7 @@ export default function App() {
           </ul>
 
           <div
-            className="fade absolute inset-0 flex flex-col justify-center gap-4 pr-4"
+            className="fade absolute inset-0 flex flex-col justify-center gap-4 pr-4 lg:pb-[70px]"
             data-show={Boolean(tea) && !state.listOpen && !steeping}
             aria-hidden={!(tea && !state.listOpen && !steeping)}
           >
@@ -212,6 +215,9 @@ export default function App() {
             />
           </div>
         </div>
+
+        {/* the brew check: a red dot and one line, along the bottom, only while setting up */}
+        <BrewNote check={check} show={showChange} />
 
         {/* the gaiwan: centre at first, right for the list and sliders, back to centre once you Pour */}
         <div

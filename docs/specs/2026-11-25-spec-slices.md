@@ -47,17 +47,22 @@ Spec: 2026-11-25-spec.md
     - Screen-awake turns on at the first Pour, and again after coming back to the tab
     - Silent mode: whether the phone browser plays the bell on silent gets checked by hand on a phone
   - Browser: 390px and 1280px, steeping screen mid-steep and at 0 with each alert, no clipping, no console errors
-- [ ] Slice 3: Brew check: the glow tells you if it's right
-  - Note: the glow needs a new look in the brush style; warnings use the red seal (small square seal next to the note line)
-  - Try it: Pick green tea and drag water to 100 °C: the glow goes out and the note says "100° will burn green tea, so try 80°". Drag to 80 °C: the glow is bright. Pour still works with the glow out.
-  - Boxes: Brew check, Tea info (ideal °C, leaf range) → Start screen (glow + note)
+- [x] Slice 3: Brew check: the red dot tells you if it's right
+  - Filled in: the dot and its note sit along the bottom of the setup screen, so the sliders never move when they appear; on laptop the sliders sit a little higher to make room
+  - Filled in: notes say what's off and what to try, worded by level: "a touch hot/cool … 80° is best" (good), "too hot/cool … so try 80°" (issues), "will burn / won't open up … so try 80°" (ruins); for leaf, "a little strong/light", "too much/little leaf", "will make … bitter / will taste like water", with "so try N g" at 5 g per 100 ml
+  - Filled in: when temperature and leaf are equally off, the note names both fixes ("100° and 3 g are both off for green tea, so try 80° and 15 g"); at the slider's limit it says "try more/less water"
+  - Filled in: numbers inside the note use Nanum Brush Script, so 100° never reads as 700°
+  - Filled in: no dot before a tea is picked, while the tea list is open, or while steeping
+  - Decided while building: the glow became a red seal dot that fills up: nothing when perfect, light red a third full for good (not critical, but not normal), red two thirds full for issues (bad, but you can try), full strong red for ruins the tea; one note line next to it says what's off and what to try, for all three red levels
+  - Try it: Pick green tea, set 6 g and 100 ml, drag water to 100 °C: a full red dot and "100° will burn green tea, so try 80°". Drag to 90 °C: a light third-full dot. Drag to 80 °C: no dot. Pour still works at 100 °C.
+  - Boxes: Brew check, Tea info (ideal °C, leaf range) → Start screen (red dot + note)
   - Checks:
     - Perfect: within 5° and 4–7 g per 100 ml; Good: within 10° and 3–8 g
     - Issues: 15° off, or 2–3 g, or 8–10 g; Ruins the tea: 20°+ off, or under 2 g, or over 10 g
     - The worse of temperature and leaf sets the level
     - Green tea at 100 °C is "ruins the tea" with the note "100° will burn green tea, so try 80°"
-    - Glow is dim before a tea is picked; Pour always works, even at "ruins the tea"
-  - Browser: 390px and 1280px, start screen at each glow level with its note, no clipping, no console errors
+    - No dot before a tea is picked; Pour always works, even at "ruins the tea"
+  - Browser: 390px and 1280px, setup screen at each level with its dot and note, no clipping, no console errors
 - [ ] Slice 4: Finish, discard a steep, and come back later
   - Try it: Pour three times, tap "discard steep": back on the steep-2 paper at 0, and the next Pour repeats steep 3's time. Tap "discard steep" mid-countdown: the timer stops and that Pour is taken back. Close the tab and reopen: same tea and paper, ready for the next steep. Tap "finish": start screen, no tea picked.
   - Boxes: Saved session, Steeping screen (finish, discard steep), Saved session → Steeping screen (resume), Steeping screen → Start screen

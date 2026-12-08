@@ -205,6 +205,18 @@ body {
 }
 
 /* pour-off alerts: each plays twice */
+/* numbers inside a line of words */
+.num-in-words {
+  font-family: 'Nanum Brush Script', cursive;
+  font-size: 1.18em;
+  line-height: 1;
+}
+
+/* the brew check's red dot filling up */
+.seal-fill {
+  transition: transform 0.6s var(--slow), opacity 0.6s var(--slow);
+}
+
 /* the gaiwan tips toward the bowl while it pours, then settles back */
 .tilt {
   transition: transform 0.7s var(--slow);
