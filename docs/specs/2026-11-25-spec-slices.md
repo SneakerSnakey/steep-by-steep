@@ -79,6 +79,7 @@ Spec: 2026-11-25-spec.md
     - No changing settings mid-session: finish, then the next Pour is steep 1
   - Browser: 390px and 1280px, steeping screen with finish and discard, resumed session, no clipping, no console errors
   - Filled in: "discard steep" sits in the "change tea" spot under the tea name, muted
+  - Refined: leaving the tab or reloading mid-steep keeps the countdown going (it used to jump to 0); a steep that ran out while you were away counts as done
   - Refined: "finish" is a muted brushed ✕ in the top-right corner (was a word next to "discard steep", too close); it fades out while the timer runs
   - Filled in: a double tap on "discard steep" takes back one steep, not two (taps within about a second count once)
   - Filled in: discarding steep 1 or tapping "finish" clears the saved session and lets the screen sleep again

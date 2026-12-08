@@ -71,8 +71,9 @@ export function resume(setup, saved, now) {
   if (!saved.pours.every(validPour)) return fresh
   const last = saved.pours.at(-1)
   if (!(now - last.startedAt < KEEP_MS)) return fresh
-  // a steep cut off mid-way counts as done: it ends now, with no alert
-  const pours = saved.pours.map((p, i) => (i === saved.pours.length - 1 ? { ...p, endsAt: Math.min(p.endsAt, now) } : p))
+  // a steep still running when you come back keeps counting down (the page may simply
+  // have been reloaded); one that ran out while you were away counts as done
+  const pours = saved.pours
   // the session's own setup: steep times stay right even if the sliders were saved differently since
   return withPours({ ...fresh, teaId: saved.teaId, setup: validSetup(saved.setup) ? saved.setup : setup }, pours)
 }

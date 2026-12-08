@@ -126,12 +126,20 @@ describe('coming back', () => {
     expect(s.steep).toBe(0)
   })
 
-  test('a steep cut off mid-way counts as done: reopened at 0, no alert left to fire', () => {
-    const now = at(18, 0) + 2000 // closed 2 s into steep 3
+  test('a steep still running when you come back keeps counting down', () => {
+    const now = at(18, 0) + 2000 // reopened 2 s into steep 3
     const s = resume(SETUP, toSaved(session()), now)
     expect(s.steep).toBe(3)
-    expect(s.endsAt).toBe(now)
+    expect(isRunning(s, now)).toBe(true)
+    expect(s.endsAt).toBe(session().endsAt)
+  })
+
+  test('a steep that ran out while you were away counts as done: reopened at 0, ready for the next', () => {
+    const now = at(18, 5)
+    const s = resume(SETUP, toSaved(session()), now)
     expect(isRunning(s, now)).toBe(false)
+    expect(secondsLeft(s, now)).toBe(0)
+    expect(reduce(s, { type: 'pour', now }).steep).toBe(4)
   })
 
   test('discard moves the 2-hour clock back to the Pour before', () => {
