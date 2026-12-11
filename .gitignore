@@ -15,3 +15,8 @@ my-refinement-reel.jpg
 .tour/
 build/
 .wrangler/
+
+# notes from earlier exercises, not part of the app
+poroshenko.*
+zelensky.*
+x-chromosome-genes.*
