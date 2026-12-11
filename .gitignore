@@ -13,3 +13,5 @@ playwright-report/
 my-refinement-reel.mp4
 my-refinement-reel.jpg
 .tour/
+build/
+.wrangler/
