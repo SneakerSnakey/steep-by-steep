@@ -27,13 +27,16 @@ const SPOT_LIST = (() => {
   return Array.from({ length: SPOTS }, () => ({ x: 6 + r() * 88, y: 8 + r() * 86, s: 0.6 + r() * 1.6, o: 0.18 + r() * 0.16 }))
 })()
 
-// cup rings: where a wet cup was put down, in the order they appear [x %, y %, size vmin, turn]
+// cup rings: where a wet cup was put down, in the order they appear
+// [x %, y %, size vmin, turn, laptop x %, laptop y %]. They sit only on empty paper, clear of
+// the gaiwan, its pour-off bowl, the calligraphy and the words (a ring by the gaiwan reads as
+// part of it); .shots/rings.mjs checks this at phone, tablet and laptop sizes.
 const RING_SPOTS = [
-  [74, 78, 15, 0.8],
-  [14, 62, 13, 2.4],
-  [66, 16, 12, 4.1],
-  [22, 88, 14, 5.2],
-  [84, 44, 11, 1.3],
+  [14, 28, 12, 0.8, 10, 45],
+  [9, 58, 13, 2.4, 8, 82],
+  [5, 77, 11, 4.1, 62, 9],
+  [24, 46, 14, 5.2, 22, 62],
+  [7, 95, 11, 1.3, 33, 10],
 ]
 const ringPath = (seed) => {
   const r = rng(seed)
@@ -98,14 +101,16 @@ export function Paper({ age = 0 }) {
             }}
           />
         ))}
-        {RING_SPOTS.map(([x, y, size, turn], i) => (
+        {RING_SPOTS.map(([x, y, size, turn, lx, ly], i) => (
           <svg
             key={i}
             viewBox="0 0 100 100"
-            className="aging absolute overflow-visible"
+            className="aging absolute top-[var(--ry)] left-[var(--rx)] overflow-visible lg:top-[var(--ly)] lg:left-[var(--lx)]"
             style={{
-              left: `${x}%`,
-              top: `${y}%`,
+              '--rx': `${x}%`,
+              '--ry': `${y}%`,
+              '--lx': `${lx}%`,
+              '--ly': `${ly}%`,
               width: `${size}vmin`,
               height: `${size}vmin`,
               transform: `translate(-50%, -50%) rotate(${turn}rad)`,

@@ -43,7 +43,7 @@ Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Scr
 
 ## Shapes and texture
 
-- **The paper (B1):** fine grain, faint hairline scratches, and slightly darker worn edges. With each steep: the color yellows, more scratches and small age spots appear, the edges darken a little, and a tea cup ring is added every couple of steeps (five by steep 8).
+- **The paper (B1):** fine grain, faint hairline scratches, and slightly darker worn edges. With each steep: the color yellows, more scratches and small age spots appear, the edges darken a little, and a tea cup ring is added every couple of steeps (five by steep 8). Cup rings sit only on empty paper, never touching the gaiwan, its pour-off bowl, the calligraphy or the words: a ring next to the gaiwan reads as part of it.
 - **The gaiwan (Z1):** brush strokes that swell in the middle and thin to a point at both ends, with a dry, slightly ragged edge. A closed lid sitting inside a rim that flares out past it on both sides, a bowl that sinks deeper on the left than the right, a small knob and a small foot. Two thin cuts where the brush lifted: through the lid's right shoulder and the bowl's right side.
 - No boxes, cards, borders, shadows or rounded corners. Everything sits straight on the paper.
 - Sliders are a thin ink line with a small round ink thumb.
