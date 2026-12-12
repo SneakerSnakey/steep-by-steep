@@ -160,7 +160,7 @@ export default function App() {
 
   return (
     <main
-      className="paper-bg relative flex h-full flex-col overflow-hidden bg-paper p-edge"
+      className="paper-bg relative flex h-full flex-col overflow-hidden bg-paper p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
       style={{ '--paper': paperColor(age) }}
       data-age={age.toFixed(3)}
     >
@@ -206,7 +206,7 @@ export default function App() {
 
       {/* finish: a brushed ✕ in the top right corner, only when the timer isn't running */}
       <button
-        className="fade absolute right-2.5 top-3 z-20 flex size-12 items-center justify-center text-ink-muted lg:right-6 lg:top-6 lg:size-16"
+        className="fade absolute right-2.5 top-[calc(12px+env(safe-area-inset-top))] z-20 flex size-12 items-center justify-center text-ink-muted lg:right-6 lg:top-6 lg:size-16"
         data-show={showFinish}
         aria-hidden={!showFinish}
         tabIndex={showFinish ? 0 : -1}
@@ -219,7 +219,7 @@ export default function App() {
 
       {/* the timer: top centre, shown only while it counts down */}
       <div
-        className="fade pointer-events-none absolute left-1/2 top-[156px] z-10 -translate-x-1/2 lg:top-6"
+        className="fade pointer-events-none absolute left-1/2 top-[calc(156px+env(safe-area-inset-top))] z-10 -translate-x-1/2 lg:top-6"
         data-show={running}
         aria-hidden={!running}
         aria-live="polite"

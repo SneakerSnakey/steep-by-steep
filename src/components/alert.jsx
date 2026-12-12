@@ -87,5 +87,5 @@ export function PourStream() {
 }
 
 export function Wash() {
-  return <div className="alert-wash pointer-events-none fixed inset-0 z-20 bg-ink" aria-hidden="true" />
+  return <div className="alert-wash pointer-events-none absolute inset-0 z-20 bg-ink" aria-hidden="true" />
 }

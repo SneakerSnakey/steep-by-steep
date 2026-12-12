@@ -68,6 +68,8 @@ html,
 body,
 #root {
   height: 100%;
+  /* opened from the iPhone home screen, 100% stops a status bar short of the bottom; dvh is the whole screen */
+  height: 100dvh;
   margin: 0;
   overscroll-behavior: none;
 }
@@ -122,7 +124,7 @@ body {
 
 /* the paper's fine grain, over the whole screen */
 .grain {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");

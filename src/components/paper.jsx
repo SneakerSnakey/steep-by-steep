@@ -55,7 +55,7 @@ export function Paper({ age = 0 }) {
   const rings = useMemo(() => RING_SPOTS.map((_, i) => ringPath(71 + i * 13)), [])
   return (
     <>
-      <svg className="pointer-events-none fixed inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
         <defs>
           <filter id="dry-brush" x="-10%" y="-10%" width="120%" height="120%">
             <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="w" />
@@ -86,7 +86,7 @@ export function Paper({ age = 0 }) {
           />
         ))}
       </svg>
-      <div className="pointer-events-none fixed inset-0" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {SPOT_LIST.map((s, i) => (
           <span
             key={i}
