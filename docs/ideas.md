@@ -10,3 +10,7 @@ From the first spec's possible future scope (2026-11-25):
 - More teas and specific varieties beyond the eight types (e.g. GABA).
 - A short note asking you to turn your volume up so you hear the bell at pour time.
 - Keep tuning the formula's base values by tasting (white tea moved to 80° on 2026-12-08).
+
+Added 2026-12-12:
+
+- Bring back the animation of tea (water) pouring into the gaiwan when a steep starts.
