@@ -68,3 +68,26 @@ describe('start screen and steeping', () => {
     expect(s.teaId).toBe('green')
   })
 })
+
+describe('browser Back', () => {
+  test('setup goes back to the tea list, with the tea still remembered for Pour later', () => {
+    const s = run([{ type: 'openList' }, { type: 'pickTea', teaId: 'green' }, { type: 'back' }])
+    expect(s.listOpen).toBe(true)
+  })
+
+  test('the tea list goes back to the start screen, with no tea picked', () => {
+    const s = run([{ type: 'openList' }, { type: 'pickTea', teaId: 'green' }, { type: 'back' }, { type: 'back' }])
+    expect(s.listOpen).toBe(false)
+    expect(s.teaId).toBeNull()
+  })
+
+  test('on the start screen it changes nothing', () => {
+    const s = initialState({ grams: 6, ml: 100, temp: 95 })
+    expect(reduce(s, { type: 'back' })).toBe(s)
+  })
+
+  test('mid-session it changes nothing, so the session is never lost', () => {
+    const s = run([{ type: 'pickTea', teaId: 'green' }, { type: 'pour', now: 1000 }])
+    expect(reduce(s, { type: 'back' })).toBe(s)
+  })
+})

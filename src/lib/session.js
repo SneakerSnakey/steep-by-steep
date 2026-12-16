@@ -42,6 +42,13 @@ export function reduce(s, action) {
       // takes back the last Pour, even mid-countdown. Back past steep 1 is the
       // start of the session: tea and sliders still set.
       return s.steep === 0 ? s : withPours(s, s.pours.slice(0, -1))
+    case 'back':
+      // the browser's Back button: setup → tea list → start screen. Mid-session it does
+      // nothing, so Back never throws away a session or leaves the site.
+      if (s.steep > 0) return s
+      if (s.listOpen) return { ...s, listOpen: false, teaId: null }
+      if (s.teaId) return { ...s, listOpen: true }
+      return s
     case 'finish':
       // ends the session: start screen, no tea picked, sliders as they were
       return canFinish(s, action.now) ? initialState(s.setup) : s

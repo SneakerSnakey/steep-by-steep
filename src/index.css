@@ -23,6 +23,9 @@
   font-display: swap;
 }
 
+/* a laptop window that's short (a browser on a small laptop): laptop layout, one size step down */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 759px));
+
 /* Look from DESIGN.md */
 :root {
   --paper-fresh: #c9b79a;
@@ -120,6 +123,38 @@ body {
   .t-timer {
     font-size: 200px;
   }
+}
+
+/* short laptop windows: everything fits without overlapping */
+@media (min-width: 1024px) and (max-height: 759px) {
+  .t-name {
+    font-size: 56px;
+  }
+  .t-word {
+    font-size: 30px;
+  }
+  .t-num {
+    font-size: 34px;
+  }
+}
+
+/* actions ("change tea", "discard steep", "tap to brew"): full ink with a brushed stroke
+   under the words, a look plain text never uses, so a tappable word reads as one */
+.act {
+  position: relative;
+  color: var(--ink);
+}
+.act::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -4%;
+  bottom: -0.02em;
+  height: 0.2em;
+  background: var(--ink);
+  opacity: 0.75;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'><path d='M0 4.1 C18 2.6 45 2.2 70 2.6 C85 2.8 95 3.2 100 3.4 C92 4.6 70 5.2 45 5.1 C25 5 10 4.8 0 4.1Z'/></svg>") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'><path d='M0 4.1 C18 2.6 45 2.2 70 2.6 C85 2.8 95 3.2 100 3.4 C92 4.6 70 5.2 45 5.1 C25 5 10 4.8 0 4.1Z'/></svg>") center / 100% 100% no-repeat;
 }
 
 /* the paper's fine grain, over the whole screen */

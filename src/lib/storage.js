@@ -49,3 +49,22 @@ export function saveSession(saved, storage = store()) {
     /* storage blocked: the session just won't come back after closing */
   }
 }
+
+// The start screen's "tap to brew" hint: shown until the gaiwan has been tapped once.
+export const TAPPED_KEY = 'tea-steep.tapped'
+
+export function loadTapped(storage = store()) {
+  try {
+    return storage?.getItem(TAPPED_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function saveTapped(storage = store()) {
+  try {
+    storage?.setItem(TAPPED_KEY, '1')
+  } catch {
+    /* storage blocked: the hint just keeps showing */
+  }
+}

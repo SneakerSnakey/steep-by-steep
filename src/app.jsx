@@ -9,7 +9,7 @@ import { PIECES } from '@/data/scrolls'
 import { piecesFor, writtenShare } from '@/lib/scrolls'
 import { Slider } from '@/components/ui/slider'
 import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
-import { loadSetup, saveSetup, loadSession, saveSession } from '@/lib/storage'
+import { loadSetup, saveSetup, loadSession, saveSession, loadTapped, saveTapped } from '@/lib/storage'
 import { reduce, canPour, canDiscard, canFinish, isRunning, secondsLeft, resume, toSaved } from '@/lib/session'
 import { paperAge, paperColor } from '@/lib/age'
 import { brewCheck } from '@/lib/brew'
@@ -76,6 +76,18 @@ export default function App() {
   const awake = useRef(null)
   const [alertAt, setAlertAt] = useState(null) // when the last pour-off alert started
   const lastDiscard = useRef(0)
+  // the start screen's "tap to brew": once the gaiwan has painted, until the first ever tap
+  const [tapped, setTapped] = useState(loadTapped)
+  const [hintReady, setHintReady] = useState(false)
+  useEffect(() => {
+    const id = setTimeout(() => setHintReady(true), 2400)
+    return () => clearTimeout(id)
+  }, [])
+  useEffect(() => {
+    if (!state.listOpen || tapped) return
+    saveTapped()
+    setTapped(true)
+  }, [state.listOpen, tapped])
 
   // at 0: the alert plays twice and the bell rings once; nothing counts the overtime
   useEffect(() => {
@@ -131,9 +143,35 @@ export default function App() {
     else if (!steeping && !state.listOpen) dispatch({ type: 'openList' })
   }
 
+  // the browser's Back button steps back one screen instead of leaving the site: while
+  // you're past the start screen, one extra history entry sits on top to catch it
+  const screen = steeping ? 'steep' : state.listOpen ? 'list' : state.teaId ? 'setup' : 'start'
+  const guard = useRef(false)
+  const [backs, setBacks] = useState(0)
+  useEffect(() => {
+    const onBack = () => {
+      guard.current = false
+      dispatch({ type: 'back' })
+      setBacks((n) => n + 1)
+    }
+    addEventListener('popstate', onBack)
+    return () => removeEventListener('popstate', onBack)
+  }, [])
+  useEffect(() => {
+    if (screen !== 'start' && !guard.current) {
+      history.pushState({ steep: true }, '')
+      guard.current = true
+    } else if (screen === 'start' && guard.current) {
+      // back on the start screen from inside the app (finish): drop the extra entry
+      guard.current = false
+      history.back()
+    }
+  }, [screen, backs])
+
   const aside = state.listOpen || (Boolean(tea) && !steeping) // gaiwan on the right while choosing
   const started = Boolean(tea) || state.listOpen // past the start screen
   const showPour = canPour(state) && !running
+  const showHint = !started && !tapped && hintReady
   const showChange = Boolean(tea) && !steeping && !state.listOpen
   const check = brewCheck(tea, state.setup)
   const showDiscard = canDiscard(state)
@@ -171,7 +209,7 @@ export default function App() {
       {piece && <Scroll key={pieceKey} piece={piece} share={share} done={!running && !alertAt} />}
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
-      <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px]">
+      <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px] short:h-[170px]">
         {/* two titles in the same spot, so one fades out before the other fades in */}
         <div className="grid">
           <div className="fade col-start-1 row-start-1" data-show={state.listOpen} aria-hidden={!state.listOpen}>
@@ -184,7 +222,7 @@ export default function App() {
         {/* always takes its space, so nothing below moves when the words under the name change */}
         <div className="mt-2 grid">
           <button
-            className="t-word fade col-start-1 row-start-1 justify-self-start text-ink-muted"
+            className="t-word act fade col-start-1 row-start-1 justify-self-start"
             data-show={showChange}
             aria-hidden={!showChange}
             tabIndex={showChange ? 0 : -1}
@@ -193,7 +231,7 @@ export default function App() {
             change tea
           </button>
           <button
-            className="t-word fade col-start-1 row-start-1 justify-self-start text-ink-muted"
+            className="t-word act fade col-start-1 row-start-1 justify-self-start"
             data-show={showDiscard}
             aria-hidden={!showDiscard}
             tabIndex={showDiscard ? 0 : -1}
@@ -240,7 +278,7 @@ export default function App() {
             {TEAS.map((t) => (
               <li key={t.id}>
                 <button
-                  className="t-word flex min-h-11 items-center gap-2 whitespace-nowrap text-left text-ink-muted lg:min-h-14 lg:gap-4"
+                  className="t-word flex min-h-11 items-center gap-2 whitespace-nowrap text-left text-ink-muted lg:min-h-14 lg:gap-4 short:min-h-11"
                   onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
                   tabIndex={state.listOpen ? 0 : -1}
                 >
@@ -252,7 +290,7 @@ export default function App() {
           </ul>
 
           <div
-            className="fade absolute inset-0 flex flex-col justify-center gap-4 pr-4 lg:pb-[70px]"
+            className="fade absolute inset-0 flex flex-col justify-center gap-4 pr-4 lg:pb-[70px] short:gap-1 short:pb-[96px]"
             data-show={Boolean(tea) && !state.listOpen && !steeping}
             aria-hidden={!(tea && !state.listOpen && !steeping)}
           >
@@ -307,15 +345,27 @@ export default function App() {
             >
               <Gaiwan key={started ? "later" : "start"} paint={!started} />
             </button>
-            <button
-              className="t-word fade text-[26px] text-ink lg:text-[44px]"
-              data-show={showPour}
-              aria-hidden={!showPour}
-              onClick={pour}
-              tabIndex={showPour ? 0 : -1}
-            >
-              Pour
-            </button>
+            {/* Pour, or on the start screen "tap to brew", in the same spot under the gaiwan */}
+            <div className="grid justify-items-center">
+              <button
+                className="t-word fade col-start-1 row-start-1 text-[26px] text-ink lg:text-[44px]"
+                data-show={showPour}
+                aria-hidden={!showPour}
+                onClick={pour}
+                tabIndex={showPour ? 0 : -1}
+              >
+                Pour
+              </button>
+              <button
+                className="t-word act fade col-start-1 row-start-1 self-center whitespace-nowrap"
+                data-show={showHint}
+                aria-hidden={!showHint}
+                onClick={tapWare}
+                tabIndex={showHint ? 0 : -1}
+              >
+                tap to brew
+              </button>
+            </div>
           </div>
         </div>
       </section>

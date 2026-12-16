@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { loadSetup, saveSetup, SETUP_KEY } from './storage'
+import { loadSetup, saveSetup, SETUP_KEY, loadTapped, saveTapped } from './storage'
 import { GRAMS, MLS, TEMPS } from '@/data/teas'
 
 const fakeStorage = () => {
@@ -47,5 +47,20 @@ describe('slider ranges', () => {
   })
   test('°C 70–100 in 5s', () => {
     expect(TEMPS).toEqual([70, 75, 80, 85, 90, 95, 100])
+  })
+})
+
+describe('tap hint', () => {
+  test('shows until the gaiwan has been tapped once, then never again', () => {
+    const st = fakeStorage()
+    expect(loadTapped(st)).toBe(false)
+    saveTapped(st)
+    expect(loadTapped(st)).toBe(true)
+  })
+
+  test('blocked storage still works: the hint just keeps showing', () => {
+    const broken = { getItem: () => { throw new Error('blocked') }, setItem: () => { throw new Error('blocked') } }
+    expect(loadTapped(broken)).toBe(false)
+    expect(() => saveTapped(broken)).not.toThrow()
   })
 })

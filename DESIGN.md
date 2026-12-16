@@ -31,7 +31,8 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
 - **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
-- **Ink-muted:** a calligraphy text's meaning, the first word of the tea name, "change tea", "finish", "discard steep" and unpicked teas.
+- **Ink-muted:** a calligraphy text's meaning, the first word of the tea name, "finish" and unpicked teas.
+- **Actions:** "change tea", "discard steep" and "tap to brew" are full ink with a short tapered brush stroke under the words. Plain text never gets that stroke, so a tappable word always reads as one.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
 - **Seal (red):** only for the brew check's warning: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. Never for decoration, buttons, the tea name or normal text.
 - **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
@@ -39,7 +40,7 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 
 ## Typography
 
-Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Nothing smaller than 22px. On laptop (1024px and wider) sizes go up: tea name 72, words 38, numbers 44, timer 200.
+Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Nothing smaller than 22px. On laptop (1024px and wider) sizes go up: tea name 72, words 38, numbers 44, timer 200. A laptop window under 760px tall goes one step down (tea name 56, words 30, numbers 34) so the setup never overlaps.
 
 ## Shapes and texture
 
