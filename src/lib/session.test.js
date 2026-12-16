@@ -93,11 +93,8 @@ describe('browser Back', () => {
     expect(back.teaId).toBe('green')
   })
 
-  test('between steeps it works like the ✕: the session ends, start screen', () => {
+  test('between steeps it does nothing', () => {
     const s = run([{ type: 'pickTea', teaId: 'green' }, { type: 'pour', now: 0 }])
-    const back = reduce(s, { type: 'back', now: 60_000 })
-    expect(back.steep).toBe(0)
-    expect(back.teaId).toBeNull()
-    expect(back.listOpen).toBe(false)
+    expect(reduce(s, { type: 'back', now: 60_000 })).toBe(s)
   })
 })

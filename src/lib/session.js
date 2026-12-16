@@ -45,8 +45,8 @@ export function reduce(s, action) {
     case 'back':
       // the browser's Back button: setup → tea list → start screen. Mid-session it never
       // leaves the site: while a steep runs it works like "discard steep", between steeps
-      // like the ✕ (finish).
-      if (s.steep > 0) return isRunning(s, action.now) ? reduce(s, { type: 'discard' }) : reduce(s, { type: 'finish', now: action.now })
+      // it does nothing.
+      if (s.steep > 0) return isRunning(s, action.now) ? reduce(s, { type: 'discard' }) : s
       if (s.listOpen) return { ...s, listOpen: false, teaId: null }
       if (s.teaId) return { ...s, listOpen: true }
       return s
