@@ -31,3 +31,11 @@ The tea table is the base for the background and the minimal feel: quiet paper, 
 ## Interface
 
 - `interface-watch-site.webp` and `interface-watch-site-2.webp` — a watch product page. What I like: a big object that moves to the side when you interact, with huge wide lettering next to it. Same idea for my app with a tea glass and the tea type.
+
+## Actions under the tea name (2026-12-16)
+
+Testers couldn't tell "change tea" and "discard steep" from the tea name. The main goal: an action must look different from the tea type, in our own calligraphy style.
+
+- `power_kanji_red_word.png`: pasted by me. One big black brush kanji (力) on aged paper, with "POWER" in small spaced red letters under it. What I like: the red word, so the action is red.
+- `money_kanji_circle.png`: pasted by me. A black brush kanji (金) inside a soft sage circle, with "[ MONEY ]" in brackets under it. What I like: the circle, so the action sits in a circle.
+- My third idea, no picture: the action on a small extra piece of paper laid over the main paper.

@@ -5,11 +5,12 @@ colors:
   paper-aged: "#B69C75"     # steep 8 and after
   ink: "#1B1714"            # sumi black
   ink-muted: "#1B171488"    # ink at about half strength
+  slip: "#DDD0B6"           # the lighter paper slip every button sits on
   wear: "#6E4F28"           # scratches and age spots
   stain: "#7A4A1C"          # cup rings and worn edges
   seal: "#B4302A"           # red seal: warnings only
 typography:
-  words: "Yuji Boku"              # tea name, "change tea", "Pour", "Steep by steep"
+  words: "Yuji Boku"              # tea name, button words, "Steep by steep"
   numbers: "Nanum Brush Script"   # slider values, timer, and every letter g
   tea-name: 44px
   words-small: 22px
@@ -30,9 +31,9 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 ## Colors
 
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
-- **Ink:** the gaiwan, the tea name's second word, slider values, the timer, "Pour" and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
-- **Ink-muted:** a calligraphy text's meaning, the first word of the tea name, "finish" and unpicked teas.
-- **Actions:** "change tea", "discard steep" and "tap to brew" are full ink with a short tapered brush stroke under the words. Plain text never gets that stroke, so a tappable word always reads as one.
+- **Ink:** the gaiwan, slider values, the timer, every button's word or ✕ on its slip, and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
+- **Ink-muted:** both words of the tea name, a calligraphy text's meaning and unpicked teas. The tea name stays quiet so the buttons lead.
+- **Slip:** only for buttons. Each button sits on a slip: a small torn piece of lighter paper laid on the main paper, with ragged edges and a slight tilt. Never for the tea name, notes or any text you can't tap.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
 - **Seal (red):** only for the brew check's warning: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. Never for decoration, buttons, the tea name or normal text.
 - **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
@@ -46,12 +47,17 @@ Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Scr
 
 - **The paper (B1):** fine grain, faint hairline scratches, and slightly darker worn edges. With each steep: the color yellows, more scratches and small age spots appear, the edges darken a little, and a tea cup ring is added every couple of steeps (five by steep 8). Cup rings sit only on empty paper, never touching the gaiwan, its pour-off bowl, the calligraphy or the words: a ring next to the gaiwan reads as part of it.
 - **The gaiwan (Z1):** brush strokes that swell in the middle and thin to a point at both ends, with a dry, slightly ragged edge. A closed lid sitting inside a rim that flares out past it on both sides, a bowl that sinks deeper on the left than the right, a small knob and a small foot. Two thin cuts where the brush lifted: through the lid's right shoulder and the bowl's right side.
-- No boxes, cards, borders, shadows or rounded corners. Everything sits straight on the paper.
+- **Buttons (slips):** every button is its word, or the brushed ✕, in ink on a slip.
+  - "change tea" (setting up) and "discard steep" (steeping) sit under the tea name, on a slip that runs off the left edge of the screen, tilted about 1.5° so it rises slightly to the right.
+  - "finish" is a small brushed ✕ on a slip that runs off the right edge, top right, tilted the other way. It shows only between steeps.
+  - "Pour" and "tap to brew" sit on a slip under the gaiwan, centred.
+  - The tea list stays as words with leaves, with no slips: it's a list to pick from.
+- No boxes, cards, borders, shadows or rounded corners. Everything else sits straight on the paper, and a slip is paper on paper, not a box.
 - Sliders are a thin ink line with a small round ink thumb.
 
 ## Icons
 
-None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf silhouettes are drawn in the same tapered brush.
+None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf silhouettes and the finish ✕ are drawn in the same tapered brush.
 
 ## Motion
 
@@ -64,6 +70,8 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 
 ## Do's and don'ts
 
+- Do put every button on a slip, and nothing else: a slip always means "tap me".
+- Don't make the tea name compete with the buttons: it stays in half ink, top left.
 - Do keep one drawing on the screen and lots of empty paper around it.
 - Do let the paper's age show the steep: nothing writes the steep number.
 - Do keep the strokes unfinished: cuts and dry ends are part of the look.
