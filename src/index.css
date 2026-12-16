@@ -142,7 +142,7 @@ body {
    laid on the main paper. Nothing you can't tap ever gets a slip. */
 .slip {
   /* a fixed step lighter than the paper under it, so it ages with the paper steep by steep */
-  background: color-mix(in srgb, var(--paper), #fff 35%);
+  background: color-mix(in srgb, var(--paper), #fff 15%);
   color: var(--ink);
   padding: 0.14em 0.6em 0.2em;
   clip-path: polygon(0 8%, 6% 0, 30% 5%, 55% 0, 80% 6%, 100% 0, 98% 50%, 100% 100%, 70% 94%, 45% 100%, 20% 95%, 2% 100%, 3% 55%);
@@ -165,7 +165,7 @@ body {
 }
 /* slider amounts: the number heavier, the unit smaller and quieter */
 .num-bold {
-  -webkit-text-stroke: 0.6px currentColor;
+  -webkit-text-stroke: 0.035em currentColor;
 }
 .unit {
   margin-left: 0.3em;
