@@ -28,12 +28,14 @@ function useNow(active) {
   return Date.now()
 }
 
-function TeaName({ name }) {
+// the tea name stays quiet in half ink; the tea list's title "Pick your tea" is bold, full ink
+function TeaName({ name, bold = false }) {
   const [first, ...rest] = name.split(' ')
+  const tone = bold ? 'num-bold text-ink' : 'text-ink-muted'
   return (
     <h1 className="t-name m-0">
-      <span className="block text-ink-muted">{first}</span>
-      <span className="block text-ink-muted">{rest.join(' ')}</span>
+      <span className={`block ${tone}`}>{first}</span>
+      <span className={`block ${tone}`}>{rest.join(' ')}</span>
     </h1>
   )
 }
@@ -224,7 +226,7 @@ export default function App() {
         {/* two titles in the same spot, so one fades out before the other fades in */}
         <div className="grid">
           <div className="fade col-start-1 row-start-1" data-show={state.listOpen} aria-hidden={!state.listOpen}>
-            <TeaName name="Pick your tea" />
+            <TeaName name="Pick your tea" bold />
           </div>
           <div className="fade col-start-1 row-start-1" data-show={Boolean(tea) && !state.listOpen} aria-hidden={!tea || state.listOpen}>
             {tea && <TeaName name={tea.name} />}

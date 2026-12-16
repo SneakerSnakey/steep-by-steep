@@ -168,8 +168,9 @@ body {
   transform: rotate(-1deg);
 }
 /* slider amounts: the number heavier, the unit smaller and quieter */
+/* bold: slider amounts, and the "Pick your tea" title (scaled with its size) */
 .num-bold {
-  -webkit-text-stroke: 0.6px currentColor;
+  -webkit-text-stroke: max(0.6px, 0.025em) currentColor;
 }
 .unit {
   margin-left: 0.3em;

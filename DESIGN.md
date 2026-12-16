@@ -31,8 +31,8 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 ## Colors
 
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
-- **Ink:** the gaiwan, slider values, the timer, every button's word or ✕ on its slip, and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
-- **Ink-muted:** both words of the tea name, a calligraphy text's meaning and unpicked teas. The tea name stays quiet so the buttons lead.
+- **Ink:** the gaiwan, the "Pick your tea" title, the tea list's leaves, slider values, the timer, every button's word or ✕ on its slip, and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
+- **Ink-muted:** both words of the tea name, the tea names in the tea list and a calligraphy text's meaning. The tea name stays quiet so the buttons lead.
 - **Slip:** only for buttons. Always the paper's own color mixed with 10% stain (#C2AC8D on fresh paper), with the same fine grain as the paper and worn, darker edges like the paper's own, so slips age with the paper steep by steep. Each button sits on a slip: a small torn piece of slightly darker paper laid on the main paper, with ragged edges and a slight tilt. Never for the tea name, notes or any text you can't tap.
 - **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges) and the slips' tint and worn edges. Never for text or the drawing.
 - **Seal (red):** only for the brew check's warning: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. The note's words are ink at about 70% and its numbers full ink, so the values stand out. Never for decoration, buttons, the tea name or normal text.
@@ -41,7 +41,7 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 
 ## Typography
 
-Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Nothing smaller than 22px. On laptop (1024px and wider) sizes go up: tea name 72, words 38, numbers 44, timer 200. A laptop window under 760px tall goes one step down (tea name 56, words 30, numbers 34) so the setup never overlaps.
+Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Script for every number, because Yuji Boku's "1" looks like a "7"; it also replaces every letter "g" inside Yuji Boku text. Normal sentence case, never all caps. Bold (a slightly heavier stroke) only for the "Pick your tea" title and the slider amounts; everything else is regular. Nothing smaller than 22px. On laptop (1024px and wider) sizes go up: tea name 72, words 38, numbers 44, timer 200. A laptop window under 760px tall goes one step down (tea name 56, words 30, numbers 34) so the setup never overlaps.
 
 ## Shapes and texture
 
