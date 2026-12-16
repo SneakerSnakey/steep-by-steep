@@ -33,7 +33,7 @@ function TeaName({ name }) {
   return (
     <h1 className="t-name m-0">
       <span className="block text-ink-muted">{first}</span>
-      <span className="block text-ink">{rest.join(' ')}</span>
+      <span className="block text-ink-muted">{rest.join(' ')}</span>
     </h1>
   )
 }
@@ -46,11 +46,22 @@ function Leaf({ tea }) {
   )
 }
 
+// the amount in bold, the unit smaller and quieter after a gap, so "6 g" never reads as "69"
+function SliderValue({ text }) {
+  const [, num, unit] = text.match(/^(\d+)\s*(.*)$/) ?? [null, text, '']
+  return (
+    <div className="t-num text-ink">
+      <span className="num-bold">{num}</span>
+      {unit && <span className="unit">{unit}</span>}
+    </div>
+  )
+}
+
 function SetupSlider({ label, values, value, onChange, format }) {
   const i = Math.max(0, values.indexOf(value))
   return (
     <div>
-      <div className="t-num text-ink">{format(value)}</div>
+      <SliderValue text={format(value)} />
       <Slider
         aria-label={label}
         min={0}
@@ -209,7 +220,7 @@ export default function App() {
       {piece && <Scroll key={pieceKey} piece={piece} share={share} done={!running && !alertAt} />}
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
-      <header className="relative z-10 h-[132px] shrink-0 lg:h-[214px] short:h-[170px]">
+      <header className="relative z-10 h-[140px] shrink-0 lg:h-[226px] short:h-[180px]">
         {/* two titles in the same spot, so one fades out before the other fades in */}
         <div className="grid">
           <div className="fade col-start-1 row-start-1" data-show={state.listOpen} aria-hidden={!state.listOpen}>
@@ -220,9 +231,9 @@ export default function App() {
           </div>
         </div>
         {/* always takes its space, so nothing below moves when the words under the name change */}
-        <div className="mt-2 grid">
+        <div className="mt-1.5 grid">
           <button
-            className="t-word act fade col-start-1 row-start-1 justify-self-start"
+            className="t-word slip slip-left fade col-start-1 row-start-1 justify-self-start"
             data-show={showChange}
             aria-hidden={!showChange}
             tabIndex={showChange ? 0 : -1}
@@ -231,7 +242,7 @@ export default function App() {
             change tea
           </button>
           <button
-            className="t-word act fade col-start-1 row-start-1 justify-self-start"
+            className="t-word slip slip-left fade col-start-1 row-start-1 justify-self-start"
             data-show={showDiscard}
             aria-hidden={!showDiscard}
             tabIndex={showDiscard ? 0 : -1}
@@ -242,9 +253,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* finish: a brushed ✕ in the top right corner, only when the timer isn't running */}
+      {/* finish: a brushed ✕ on a slip off the right edge, only when the timer isn't running */}
       <button
-        className="fade absolute right-2.5 top-[calc(12px+env(safe-area-inset-top))] z-20 flex size-12 items-center justify-center text-ink-muted lg:right-6 lg:top-6 lg:size-16"
+        className="slip slip-right fade absolute right-0 top-[calc(16px+env(safe-area-inset-top))] z-20 flex h-12 items-center lg:top-7 lg:h-16"
         data-show={showFinish}
         aria-hidden={!showFinish}
         tabIndex={showFinish ? 0 : -1}
@@ -257,7 +268,7 @@ export default function App() {
 
       {/* the timer: top centre, shown only while it counts down */}
       <div
-        className="fade pointer-events-none absolute left-1/2 top-[calc(156px+env(safe-area-inset-top))] z-10 -translate-x-1/2 lg:top-6"
+        className="fade pointer-events-none absolute left-1/2 top-[calc(168px+env(safe-area-inset-top))] z-10 -translate-x-1/2 lg:top-6"
         data-show={running}
         aria-hidden={!running}
         aria-live="polite"
@@ -348,7 +359,7 @@ export default function App() {
             {/* Pour, or on the start screen "tap to brew", in the same spot under the gaiwan */}
             <div className="grid justify-items-center">
               <button
-                className="t-word fade col-start-1 row-start-1 text-[26px] text-ink lg:text-[44px]"
+                className="t-word slip slip-mid fade col-start-1 row-start-1 text-[26px] lg:text-[44px]"
                 data-show={showPour}
                 aria-hidden={!showPour}
                 onClick={pour}
@@ -357,7 +368,7 @@ export default function App() {
                 Pour
               </button>
               <button
-                className="t-word act fade col-start-1 row-start-1 self-center whitespace-nowrap"
+                className="t-word slip slip-mid fade col-start-1 row-start-1 self-center whitespace-nowrap"
                 data-show={showHint}
                 aria-hidden={!showHint}
                 onClick={tapWare}
