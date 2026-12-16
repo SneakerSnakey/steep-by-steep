@@ -35,9 +35,9 @@ export function BrewNote({ check, show }) {
       aria-live="polite"
     >
       <Careful fill={fill} />
-      <span className="t-word text-ink">
+      <span className="t-word text-[#1b1714b3]">
         {/* numbers in the numbers font (DESIGN.md), so 100 never reads as 700 */}
-        {(note ?? "").split(/(\d+)/).map((part, i) => (i % 2 ? <span key={i} className="num-in-words num-bold">{part}</span> : part))}
+        {(note ?? "").split(/(\d+)/).map((part, i) => (i % 2 ? <span key={i} className="num-in-words text-ink">{part}</span> : part))}
       </span>
     </p>
   )
