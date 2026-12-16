@@ -141,8 +141,10 @@ body {
 /* buttons (DESIGN.md): each one sits on a slip, a small torn piece of lighter paper
    laid on the main paper. Nothing you can't tap ever gets a slip. */
 .slip {
-  /* a fixed step lighter than the paper under it, so it ages with the paper steep by steep */
-  background-color: color-mix(in srgb, var(--paper), #fff 10%);
+  /* a shade darker than the paper under it (mixed with stain), so it ages with the paper steep by steep */
+  background-color: color-mix(in srgb, var(--paper), var(--stain) 10%);
+  /* worn, darker edges, like the paper's own */
+  box-shadow: inset 0 0 0.45em rgb(110 79 40 / 0.45);
   /* the same fine grain as the paper, so the slip reads as paper too */
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   color: var(--ink);

@@ -5,7 +5,7 @@ colors:
   paper-aged: "#B69C75"     # steep 8 and after
   ink: "#1B1714"            # sumi black
   ink-muted: "#1B171488"    # ink at about half strength
-  slip: "#CEBEA4"           # buttons: the paper under it mixed with 10% white, with the same grain, so it ages with the paper
+  slip: "#C2AC8D"           # buttons: the paper under it mixed with 10% stain, worn darker edges
   wear: "#6E4F28"           # scratches and age spots
   stain: "#7A4A1C"          # cup rings and worn edges
   seal: "#B4302A"           # red seal: warnings only
@@ -33,8 +33,8 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
 - **Ink:** the gaiwan, slider values, the timer, every button's word or ✕ on its slip, and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
 - **Ink-muted:** both words of the tea name, a calligraphy text's meaning and unpicked teas. The tea name stays quiet so the buttons lead.
-- **Slip:** only for buttons. Always the paper's own color mixed with 10% white (#CEBEA4 on fresh paper), with the same fine grain as the paper, so slips yellow with the paper steep by steep. Each button sits on a slip: a small torn piece of lighter paper laid on the main paper, with ragged edges and a slight tilt. Never for the tea name, notes or any text you can't tap.
-- **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges). Never for text or the drawing.
+- **Slip:** only for buttons. Always the paper's own color mixed with 10% stain (#C2AC8D on fresh paper), with the same fine grain as the paper and worn, darker edges like the paper's own, so slips age with the paper steep by steep. Each button sits on a slip: a small torn piece of slightly darker paper laid on the main paper, with ragged edges and a slight tilt. Never for the tea name, notes or any text you can't tap.
+- **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges) and the slips' tint and worn edges. Never for text or the drawing.
 - **Seal (red):** only for the brew check's warning: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. The note's words are ink at about 70% and its numbers full ink, so the values stand out. Never for decoration, buttons, the tea name or normal text.
 - **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
 - No other colors.
@@ -52,7 +52,7 @@ Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Scr
   - "finish" is a small brushed ✕ on a slip that runs off the right edge, top right, tilted the other way. It shows only between steeps.
   - "Pour" and "tap to brew" sit on a slip under the gaiwan, centred.
   - The tea list stays as words with leaves, with no slips: it's a list to pick from.
-- No boxes, cards, borders, shadows or rounded corners. Everything else sits straight on the paper, and a slip is paper on paper, not a box.
+- No boxes, cards, borders, drop shadows or rounded corners. Everything else sits straight on the paper, and a slip is paper on paper, not a box.
 - Sliders are a thin ink line with a small round ink thumb.
 
 ## Icons
@@ -77,5 +77,5 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 - Do keep the strokes unfinished: cuts and dry ends are part of the look.
 - Don't add a second drawing style: no thin even pen lines, no clean geometric shapes.
 - Do save the red seal for warnings, so it means something when it appears.
-- Don't add any other accent color, gradient, glow or shadow; the paper's own wear marks are the only shading.
+- Don't add any other accent color, gradient, glow or shadow; the wear marks and worn edges of the paper and its slips are the only shading.
 - Don't use emoji, icon sets, white or gray backgrounds, or purple and indigo.
