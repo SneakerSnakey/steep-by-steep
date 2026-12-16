@@ -164,7 +164,8 @@ export default function App() {
   useEffect(() => {
     const onBack = () => {
       guard.current = false
-      dispatch({ type: 'back' })
+      setAlertAt(null)
+      dispatch({ type: 'back', now: Date.now() })
       setBacks((n) => n + 1)
     }
     addEventListener('popstate', onBack)

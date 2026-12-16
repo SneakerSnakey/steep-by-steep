@@ -86,8 +86,18 @@ describe('browser Back', () => {
     expect(reduce(s, { type: 'back' })).toBe(s)
   })
 
-  test('mid-session it changes nothing, so the session is never lost', () => {
-    const s = run([{ type: 'pickTea', teaId: 'green' }, { type: 'pour', now: 1000 }])
-    expect(reduce(s, { type: 'back' })).toBe(s)
+  test('while a steep runs it works like "discard steep"', () => {
+    const s = run([{ type: 'pickTea', teaId: 'green' }, { type: 'pour', now: 0 }, { type: 'pour', now: 60_000 }])
+    const back = reduce(s, { type: 'back', now: 61_000 })
+    expect(back.steep).toBe(1)
+    expect(back.teaId).toBe('green')
+  })
+
+  test('between steeps it works like the ✕: the session ends, start screen', () => {
+    const s = run([{ type: 'pickTea', teaId: 'green' }, { type: 'pour', now: 0 }])
+    const back = reduce(s, { type: 'back', now: 60_000 })
+    expect(back.steep).toBe(0)
+    expect(back.teaId).toBeNull()
+    expect(back.listOpen).toBe(false)
   })
 })

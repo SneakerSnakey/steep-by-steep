@@ -43,9 +43,10 @@ export function reduce(s, action) {
       // start of the session: tea and sliders still set.
       return s.steep === 0 ? s : withPours(s, s.pours.slice(0, -1))
     case 'back':
-      // the browser's Back button: setup → tea list → start screen. Mid-session it does
-      // nothing, so Back never throws away a session or leaves the site.
-      if (s.steep > 0) return s
+      // the browser's Back button: setup → tea list → start screen. Mid-session it never
+      // leaves the site: while a steep runs it works like "discard steep", between steeps
+      // like the ✕ (finish).
+      if (s.steep > 0) return isRunning(s, action.now) ? reduce(s, { type: 'discard' }) : reduce(s, { type: 'finish', now: action.now })
       if (s.listOpen) return { ...s, listOpen: false, teaId: null }
       if (s.teaId) return { ...s, listOpen: true }
       return s
