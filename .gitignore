@@ -20,3 +20,7 @@ build/
 poroshenko.*
 zelensky.*
 x-chromosome-genes.*
+
+# share card: the drawn page and full-size picture are made by tools/share-card/make.mjs
+tools/share-card/card.html
+tools/share-card/card-full.png
