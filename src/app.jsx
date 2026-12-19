@@ -33,10 +33,10 @@ function TeaName({ name, bold = false }) {
   const [first, ...rest] = name.split(' ')
   const tone = bold ? 'num-bold text-ink' : 'text-ink-muted'
   return (
-    <h1 className="t-name m-0">
+    <h2 className="t-name m-0 font-normal">
       <span className={`block ${tone}`}>{first}</span>
       <span className={`block ${tone}`}>{rest.join(' ')}</span>
-    </h1>
+    </h2>
   )
 }
 
@@ -342,14 +342,15 @@ export default function App() {
         >
           <div className="pointer-events-auto relative flex flex-col items-center gap-2">
             {alertAt && <PourStream key={alertAt} />}
-            {/* the start screen's line above the gaiwan, gone once you tap it */}
-            <p
-              className="t-name fade absolute bottom-full m-0 mb-6 whitespace-nowrap text-ink"
+            {/* the start screen's name and what the app is, above the gaiwan, gone once you tap it */}
+            <div
+              className="fade absolute bottom-full mb-6 flex flex-col items-center whitespace-nowrap"
               data-show={!started}
               aria-hidden={started}
             >
-              Steep by steep
-            </p>
+              <h1 className="t-name m-0 font-normal text-ink">Steep by steep</h1>
+              <p className="t-word m-0 text-[22px] text-ink-muted lg:text-[28px]">a steep timer for Chinese tea</p>
+            </div>
             <button
               className="tilt block"
               data-pouring={Boolean(alertAt)}
