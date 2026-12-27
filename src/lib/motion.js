@@ -53,3 +53,40 @@ export function wareLook(stage, setup, progress, sincePour, sincePick = Infinity
 
 // how far the ink has spread from the gaiwan, as a share of the screen's diagonal
 export const inkSpread = (progress) => 0.03 + 0.8 * Math.pow(progress, 0.75)
+
+// The tea banner (DESIGN.md, Motion): a dark bar slides in from the left, waits, and lets the
+// rolled cloth fall open. bar: 0 is off the left edge, 1 is in place. fall: how much of the list is
+// unrolled. tip: the torn point below it. stretch, sway: the cloth swinging after the drop.
+export const BANNER_IN_MS = 3300
+export const BANNER_OUT_MS = 900
+export const BANNER_AWAY = { bar: 0, fall: 0, tip: 0, stretch: 1, sway: 0 }
+export const BANNER_HUNG = { bar: 1, fall: 1, tip: 1, stretch: 1, sway: 0 }
+const span = (t, a, b) => clamp((t - a) / (b - a))
+
+// from: how the banner looked when it was told to open or close, so a quick tap never makes it jump
+export function bannerOpening(ms, from = BANNER_AWAY) {
+  if (ms >= BANNER_IN_MS) return BANNER_HUNG
+  const s = Math.max(0, ms - 1280) / 1000
+  const fade = Math.exp(-2.6 * s) * (1 - span(ms, 2600, BANNER_IN_MS))
+  return {
+    bar: Math.max(from.bar, 1 - Math.pow(1 - span(ms, 0, 600), 3)),
+    fall: Math.max(from.fall, Math.pow(span(ms, 850, 1280), 2)),
+    tip: Math.max(from.tip, span(ms, 1260, 1380)),
+    stretch: 1 + 0.045 * Math.sin(s * 11) * fade,
+    sway: 1.6 * Math.sin(s * 5.5) * fade,
+  }
+}
+
+export function bannerClosing(ms, from = BANNER_HUNG) {
+  if (ms >= BANNER_OUT_MS) return BANNER_AWAY
+  const roll = span(ms, 60, 620)
+  const rolled = roll < 0.5 ? 2 * roll * roll : 1 - 2 * (1 - roll) * (1 - roll)
+  const rest = 1 - span(ms, 0, 120)
+  return {
+    bar: from.bar * (1 - Math.pow(span(ms, 600, BANNER_OUT_MS), 2)),
+    fall: from.fall * (1 - rolled),
+    tip: from.tip * rest,
+    stretch: 1 + (from.stretch - 1) * rest,
+    sway: from.sway * rest,
+  }
+}

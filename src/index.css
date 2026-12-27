@@ -269,51 +269,26 @@ body {
     translate: 0 var(--from);
   }
 }
-/* the tea list: a hanging scroll. --open unrolls it: the sheet shows down to the lower rod,
-   which carries what's still rolled up. */
-@property --open {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
+/* the tea list: a cloth banner. Its motion is in src/components/tea-scroll.jsx */
 .tea-scroll {
-  --open: 0;
-  opacity: 0;
   pointer-events: none;
-  transition:
-    --open 0.65s var(--slow) 0.12s,
-    opacity 0.25s linear 0.7s;
 }
 .tea-scroll[data-open='true'] {
-  --open: 1;
-  opacity: 1;
   pointer-events: auto;
-  transition:
-    --open 0.95s var(--slow) 0.4s,
-    opacity 0.3s linear 0.2s;
 }
-/* the banner comes out from the middle of its rod; the loops close over it at the very end */
-.tea-hang {
-  clip-path: inset(calc(min(20px, (1 - var(--open)) * 500px) - 6px) -40px -40px -40px);
+/* the cloth still rolled up, in brush ink */
+.tea-roll {
+  border: solid var(--ink);
+  border-width: 2.5px 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--paper), var(--stain) 38%),
+    color-mix(in srgb, var(--paper), var(--stain) 12%) 38%,
+    color-mix(in srgb, var(--paper), #3d2412 72%)
+  );
+  filter: url(#dry-brush);
 }
 .tea-cloth {
   padding: 44px 13px clamp(36px, 9svh, 76px) 12px;
-  transform: translateY(calc((var(--open) - 1) * 104%));
-  transform-origin: 50% 0;
-}
-.tea-scroll[data-open='true'] .tea-cloth {
-  animation: tea-sway 1.9s ease-in-out 0.95s;
-}
-@keyframes tea-sway {
-  25% {
-    transform: translateY(calc((var(--open) - 1) * 104%)) skewX(0.9deg);
-  }
-  55% {
-    transform: translateY(calc((var(--open) - 1) * 104%)) skewX(-0.5deg);
-  }
-  80% {
-    transform: translateY(calc((var(--open) - 1) * 104%)) skewX(0.2deg);
-  }
 }
 .tea-weave {
   background-color: color-mix(in srgb, var(--paper), var(--stain) 6%);
@@ -552,16 +527,13 @@ body {
   .ware,
   .tilt,
   .tea-level,
-  .lid,
-  .tea-scroll,
-  .tea-scroll[data-open='true'] {
+  .lid {
     transition: none;
   }
   .fade[data-show='false'] {
     translate: var(--fade-x, 0) 0;
     filter: none;
   }
-  .tea-scroll[data-open='true'] .tea-cloth,
   .paint,
   .tick,
   .roll-up,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { approach, flightPoint, inkSpread, leafLandsAt, leavesLanded, steepProgress, wareLook } from './motion'
+import { approach, BANNER_AWAY, BANNER_HUNG, bannerClosing, bannerOpening, flightPoint, inkSpread, leafLandsAt, leavesLanded, steepProgress, wareLook } from './motion'
 
 const setup = { grams: 6, ml: 150, temp: 90 }
 const steep = { steep: 1, startedAt: 1000, endsAt: 11000 }
@@ -46,5 +46,27 @@ describe('motion', () => {
   it('settles at the same speed at any frame rate', () => {
     const once = approach(0, 1, 4, 0.1)
     expect(approach(approach(0, 1, 4, 0.05), 1, 4, 0.05)).toBeCloseTo(once)
+  })
+})
+
+describe('the tea banner', () => {
+  it('slides its bar in, waits, then drops open and settles', () => {
+    expect(bannerOpening(0)).toMatchObject({ bar: 0, fall: 0, tip: 0 })
+    expect(bannerOpening(700)).toMatchObject({ bar: 1, fall: 0, tip: 0 })
+    expect(bannerOpening(1400)).toMatchObject({ bar: 1, fall: 1, tip: 1 })
+    expect(bannerOpening(9000)).toEqual(BANNER_HUNG)
+  })
+
+  it('rolls up before its bar leaves', () => {
+    expect(bannerClosing(0)).toEqual(BANNER_HUNG)
+    expect(bannerClosing(620)).toMatchObject({ fall: 0, tip: 0 })
+    expect(bannerClosing(620).bar).toBeGreaterThan(0.9)
+    expect(bannerClosing(9000)).toEqual(BANNER_AWAY)
+  })
+
+  it('carries on from where it was when tapped halfway', () => {
+    const half = bannerOpening(1100)
+    expect(bannerClosing(0, half)).toEqual(half)
+    expect(bannerOpening(0, half)).toMatchObject({ bar: half.bar, fall: half.fall })
   })
 })
