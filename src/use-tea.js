@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom'
 import { teaById } from '@/data/teas'
 import { pieceById } from '@/data/scrolls'
 import { writtenShare } from '@/lib/scrolls'
-import { loadSetup, saveSetup, loadSession, saveSession, loadTapped, saveTapped, loadQuiet, saveQuiet } from '@/lib/storage'
+import { loadSetup, saveSetup, loadSession, saveSession, loadQuiet, saveQuiet } from '@/lib/storage'
 import { reduce, canPour, canDiscard, canFinish, isRunning, secondsLeft, resume, toSaved } from '@/lib/session'
 import { steepSeconds } from '@/lib/steep'
 import { brewCheck } from '@/lib/brew'
@@ -55,13 +55,6 @@ export function useTea() {
   useEffect(() => {
     if (state.listOpen) sound.prepare()
   }, [state.listOpen, sound])
-  // the start screen's "tap to brew": until the first ever tap
-  const [tapped, setTapped] = useState(loadTapped)
-  useEffect(() => {
-    if (!state.listOpen || tapped) return
-    saveTapped()
-    setTapped(true)
-  }, [state.listOpen, tapped])
 
   // at 0: it pours off and the bell rings once; nothing counts the overtime
   useEffect(() => {
@@ -175,7 +168,7 @@ export function useTea() {
   const piece = steeping ? pieceById(state.pours.at(-1).piece) : null
 
   return {
-    state, now, tea, steeping, running, screen, stage, lid, piece, anywhere, tapped,
+    state, now, tea, steeping, running, screen, stage, lid, piece, anywhere,
     left: secondsLeft(state, now),
     next: tea ? steepSeconds(tea, state.setup, state.steep + 1) : null, // the coming steep's seconds
     check: brewCheck(tea, state.setup),

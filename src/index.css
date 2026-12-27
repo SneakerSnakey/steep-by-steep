@@ -195,33 +195,57 @@ body {
     font-size: 34px;
   }
 }
-/* choosing the style, at the bottom of the start screen */
+/* choosing the style, on the start screen: the same size, place and type in every style */
 .looks {
   position: absolute;
   z-index: 20;
   left: 0;
   right: 0;
-  bottom: calc(var(--edge) + env(safe-area-inset-bottom));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  height: 72px;
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 18px;
+  pointer-events: none;
 }
-.looks .t-word {
-  font-size: 22px;
-  min-height: 40px;
-  padding: 0.14em 0.6em 0.2em;
+.looks button {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.looks[data-show='true'] button {
+  pointer-events: auto;
+}
+.looks i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink), transparent 72%);
 }
 .looks [aria-pressed='true'] {
   cursor: default;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.looks [aria-pressed='true'] i {
+  inset: 5px;
+}
+.looks-name {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 16px/20px 'Hanken', system-ui, sans-serif;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 @media (min-width: 1024px) {
+  /* bottom right, clear of the gaiwan */
   .looks {
     left: auto;
-    right: var(--edge);
-  }
-  .looks .t-word {
-    font-size: 28px;
+    right: max(56px, calc(50% - 584px));
   }
 }
 /* a new style opens as a growing circle from the tapped word */

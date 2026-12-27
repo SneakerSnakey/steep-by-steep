@@ -14,7 +14,7 @@ createRoot(root).render(
 // show the app once its style's fonts are in, so words don't jump from a stand-in font;
 // a slow connection gets the app after 2.5 s anyway
 const ff = document.fonts
-const FONTS = { ink: ['Words', '"Nanum Brush Script"'], water: ['Hanken'], night: ['Hanken', 'Newsreader'] }
+const FONTS = { ink: ['Words', '"Nanum Brush Script"', 'Hanken'], water: ['Hanken'], night: ['Hanken', 'Newsreader'] }
 const fonts = ff
   ? Promise.all([
       ...(FONTS[document.documentElement.dataset.look] ?? FONTS.ink).map((f) => ff.load(`40px ${f}`, 'ag0123456789')),

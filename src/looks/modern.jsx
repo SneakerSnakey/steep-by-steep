@@ -95,15 +95,13 @@ export function Modern({ app, look, onLook }) {
 
         <section {...view('start')}>
           <h1>
-            Steep
-            <br />
+            Steep <br />
             by steep
           </h1>
           <p>A steep timer for Chinese tea</p>
           <button className="cta" onClick={app.openList}>
-            <span>Choose a tea</span>
+            <span>tap to brew</span>
           </button>
-          <LookPicker look={look} onLook={onLook} show />
         </section>
 
         <section {...view('list')}>
@@ -155,7 +153,7 @@ export function Modern({ app, look, onLook }) {
 
         <section {...view('rest')}>
           <button className="cta" onClick={app.pour}>
-            <span>Pour again</span>
+            <span>Pour</span>
             <b>{next ?? 0} s</b>
           </button>
           <div className="pair">
@@ -175,6 +173,7 @@ export function Modern({ app, look, onLook }) {
           {alertAt && <PourOff key={alertAt} at={alertAt} />}
         </div>
       </div>
+      <LookPicker look={look} onLook={onLook} show={screen === 'start'} />
       {flight && <TeaFlight key={flight.at} at={flight.at} tea={tea} grams={flight.grams} from={flight.from} ware={pot} />}
     </main>
   )

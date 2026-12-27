@@ -91,11 +91,6 @@ html[data-look='night'] body { background: #0c1110; }
 .modern .list button { display: flex; align-items: center; width: 100%; text-align: left; }
 .modern .meta { margin-left: auto; font-variant-numeric: tabular-nums; }
 
-/* choosing the style */
-.modern .looks { position: static; display: flex; gap: 2px; margin-top: 14px; padding: 3px; border-radius: 24px; background: color-mix(in srgb, var(--ink), transparent 90%); translate: none; }
-.modern .looks-word { min-height: 42px; padding: 0 15px; border-radius: 21px; font-size: 16px; font-weight: 500; transition: background-color .3s; }
-.modern .looks-word[aria-pressed='true'] { background: color-mix(in srgb, var(--ink), transparent 84%); }
-
 /* the calligraphy */
 .modern .scroll { left: auto; right: 20px; width: 46%; top: calc(86px + var(--st)); bottom: calc(var(--gw) * .875 + 130px + var(--sb)); --scroll-char: 54px; --meaning-room: 92px; }
 .modern .scroll-ink { opacity: .92; }
@@ -103,13 +98,17 @@ html[data-look='night'] body { background: #0c1110; }
 .modern[data-screen='rest'] .scroll { transition: bottom .9s var(--ease); }
 
 /* ---------- where things are: phone */
-.modern[data-screen='start'] { --gw: min(60vw, 280px, 34dvh); --gy: calc(var(--h) * .35); }
+/* the start screen's gaiwan and button stand exactly where the calligraphy style has them,
+   so only the look changes when you switch */
+.modern { --sgw: min(56vw, 340px); --smid: calc(var(--h) / 2 + 41.75px + (var(--st) - var(--sb)) / 2); --sgy: calc(var(--smid) - var(--sgw) * .4375); --scta: 32px; }
+.modern[data-screen='start'] { --gw: var(--sgw); --gy: var(--sgy); }
 .modern[data-screen='list'] { --gw: min(40vw, 160px); --gy: calc(var(--h) - 110px); }
 .modern[data-screen='setup'] { --gw: min(46vw, 190px, 20dvh); --gy: calc(74px + var(--st)); }
 .modern[data-screen='steep'] { --gw: min(60vw, 270px, 32dvh); --gy: calc(var(--h) - var(--gw) * .875 - 92px - var(--sb)); }
 .modern[data-screen='rest'] { --gw: min(56vw, 250px, 30dvh); --gy: calc(var(--h) - var(--gw) * .875 - 164px - var(--sb)); }
 .modern .start { top: 0; bottom: calc(20px + var(--sb)); display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: calc(min(12dvh, 92px) + var(--st)); }
-.modern .start .cta { margin-top: auto; }
+.modern .start { pointer-events: none; }
+.modern .start .cta { pointer-events: auto; position: absolute; left: 0; right: 0; width: max-content; height: 52px; margin: auto; padding: 0 28px; top: calc(var(--sgy) + var(--sgw) * .875 + var(--scta) - 26px); }
 .modern .list { top: calc(66px + var(--st)); }
 .modern .setup { bottom: calc(24px + var(--sb)); }
 .modern .steep { top: calc(78px + var(--st)); bottom: calc(18px + var(--sb)); }
@@ -156,6 +155,10 @@ html[data-look='night'] body { background: #0c1110; }
 .modern[data-c='night'] .cta::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: radial-gradient(circle at 42% 36%, #fff3d6, color-mix(in oklab, var(--tea), #ffc56e 62%) 62%, color-mix(in oklab, var(--tea), #e58c33 40%)); box-shadow: 0 0 44px color-mix(in oklab, var(--tea), #ffab45 55%); animation: night-breathe 3.4s ease-in-out infinite alternate; }
 @keyframes night-breathe { from { scale: .94; filter: brightness(.92); } }
 .modern[data-c='night'] .cta span { max-width: 80px; }
+/* on the start screen the button is the same shape in water and night */
+.modern[data-c] .start .cta { width: max-content; height: 52px; padding: 0 28px; font: 500 18px/1.2 'Hanken', sans-serif; }
+.modern[data-c='night'] .start .cta::before { border-radius: 26px; }
+.modern[data-c='night'] .start .cta span { max-width: none; white-space: nowrap; }
 .modern[data-c='night'] .cta b { opacity: .85; }
 .modern[data-c='night'] .list ul { margin-top: 12px; }
 .modern[data-c='night'] .list button { min-height: clamp(44px, 7.6dvh, 62px); gap: 12px; font: 300 clamp(25px, 3.9dvh, 34px)/1.2 'Newsreader', serif; letter-spacing: -.025em; }
@@ -189,9 +192,7 @@ html[data-look='night'] body { background: #0c1110; }
 @media (min-width: 900px) {
   .modern header { left: 40px; right: 40px; top: 26px; }
   .modern .view { left: 40px; right: 40px; }
-  .modern[data-screen='start'] { --gw: min(380px, 40dvh); --gy: calc(var(--h) * .36); }
   .modern[data-c][data-screen='list'], .modern[data-c][data-screen='setup'] { --gw: min(400px, 50dvh); --gx: 270px; --gy: calc(var(--h) * .5 - var(--gw) * .42); }
-  .modern .start { padding-top: 10dvh; }
   .modern .setup, .modern .list { right: auto; width: 470px; top: 50%; bottom: auto; translate: 0 -50%; }
   .modern[data-c='water'] .setup h2 { text-align: left; }
   .modern[data-c='water'] h2 { font-size: 46px; }
@@ -212,6 +213,14 @@ html[data-look='night'] body { background: #0c1110; }
   .modern[data-c='night'][data-screen='steep'] { --gw: calc(var(--ring) * .55); --gy: calc(var(--h) * .5 - var(--ring) * .04); }
   .modern[data-c='night'] .timer { left: 50%; top: 50%; bottom: auto; translate: -50% -50%; }
   .modern[data-c='night'][data-screen='rest'] { --gw: min(360px, 42dvh); --gy: calc(var(--h) * .5 - var(--gw) * .62); }
+}
+@media (min-width: 1024px) {
+  .modern { --sgw: 440px; --smid: calc(var(--h) / 2 + 68px); --scta: 48px; }
+  .modern .start { padding-top: calc(var(--sgy) - 140px); }
+  .modern .start h1 br { display: none; }
+}
+@media (min-width: 1024px) and (max-height: 759px) {
+  .modern { --smid: calc(var(--h) / 2 + 54.7px); --scta: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .modern *, .modern *::before { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; }

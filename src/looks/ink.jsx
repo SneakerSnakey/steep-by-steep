@@ -69,7 +69,7 @@ function PourWord({ seconds }) {
 }
 
 export function Ink({ app, look, onLook }) {
-  const { state, now, tea, steeping, running, stage, lid, piece, share, anywhere, tapped, left, next, check, showPour, showDiscard, showFinish } = app
+  const { state, now, tea, steeping, running, stage, lid, piece, share, anywhere, left, next, check, showPour, showDiscard, showFinish } = app
   const { alertAt, pouredAt, pickedAt, flight, quiet, screen } = app
   const age = paperAge(state, now)
   const ware = useRef(null)
@@ -77,7 +77,7 @@ export function Ink({ app, look, onLook }) {
   const [ringAt, setRingAt] = useState(null) // the last tap on the gaiwan that opened the tea list
   const [hintReady, setHintReady] = useState(false) // once the gaiwan has painted
   useEffect(() => {
-    const id = setTimeout(() => setHintReady(true), 2400)
+    const id = setTimeout(() => setHintReady(true), 1200)
     return () => clearTimeout(id)
   }, [])
   // the gaiwan can be tapped only when that does something
@@ -95,7 +95,7 @@ export function Ink({ app, look, onLook }) {
 
   const aside = state.listOpen || (Boolean(tea) && !steeping) // gaiwan on the right while choosing
   const started = Boolean(tea) || state.listOpen // past the start screen
-  const showHint = !started && !tapped && hintReady
+  const showHint = !started && hintReady
   const showChange = Boolean(tea) && !steeping && !state.listOpen
   // this steep's calligraphy, and the last one fading out for a moment after Pour
   const pieceKey = piece ? `${state.steep}-${piece.id}` : null
@@ -296,8 +296,8 @@ export function Ink({ app, look, onLook }) {
           </div>
         </div>
       </section>
-      <LookPicker look={look} onLook={onLook} show={screen === 'start'} />
       </div>
+      <LookPicker look={look} onLook={onLook} show={screen === 'start'} />
       {flight && <TeaFlight key={flight.at} at={flight.at} tea={tea} grams={flight.grams} from={flight.from} name={name} ware={ware} />}
       {alertAt && <Wash key={alertAt} />}
     </main>
