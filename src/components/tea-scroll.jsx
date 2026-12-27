@@ -1,8 +1,8 @@
-// The tea list (DESIGN.md): a Chinese hanging scroll that unrolls with the eight teas on it,
-// and rolls up again once one is picked.
-import { useRef } from 'react'
+// The tea list (DESIGN.md): a torn cloth banner looped over an ink rod. It drops from the rod
+// with the eight teas on it, and is pulled back up once one is picked.
+import { useLayoutEffect, useRef, useState } from 'react'
 import { TEAS } from '@/data/teas'
-import { brushOutline } from '@/lib/brush'
+import { clothPath } from '@/lib/cloth'
 
 export function Leaf({ tea, className, ...rest }) {
   return (
@@ -12,15 +12,12 @@ export function Leaf({ tea, className, ...rest }) {
   )
 }
 
-const CORD = [brushOutline('M4 25 C 30 17, 72 9, 100 3', 2.4), brushOutline('M196 25 C 170 17, 128 9, 100 3', 2.4)]
-
-// a wooden rod in brush ink, a knob at each end
-function Rod({ className }) {
+// the rod in brush ink, a knob at each end
+function Rod() {
   return (
-    <svg viewBox="0 0 200 20" preserveAspectRatio="none" className={`absolute -left-[10px] h-4 w-[calc(100%+20px)] overflow-visible lg:h-6 ${className}`} fill="var(--ink)" filter="url(#dry-brush)" aria-hidden="true">
-      <path d="M7 5 C 60 3.500, 140 4.500, 193 4.500 L 193 15.500 C 140 16.500, 60 15, 7 15.500 Z" />
-      <path d="M0 3 C 2 0.500, 5 1, 6 3 L 6 17 C 5 19.500, 1.500 19, 0 17 Z" />
-      <path d="M200 3 C 198 0.500, 195 1, 194 3 L 194 17 C 195 19.500, 198.500 19, 200 17 Z" />
+    <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -left-1.5 top-1.5 h-4 w-[calc(100%+12px)] overflow-visible lg:-left-4 lg:h-6 lg:w-[calc(100%+32px)]" fill="var(--ink)" filter="url(#dry-brush)" aria-hidden="true">
+      <path d="M5 5.500 C 60 4.500, 140 6, 195 5.500 L 195 14.500 C 140 15.500, 60 14, 5 14.500 Z" />
+      <path d="M0 1 L 5 0 L 5 20 L 0 19 Z M200 1 L 195 0 L 195 20 L 200 19 Z" />
     </svg>
   )
 }
@@ -37,50 +34,63 @@ function Moon({ tea, gone }) {
   )
 }
 
-// picked: the tea now on its way to the gaiwan; its ink has left the scroll and only its moon stays.
+// picked: the tea now on its way to the gaiwan; its ink has left the cloth and only its moon stays.
 // onPick also gets where its leaf and words were, so they can fly from exactly there.
 export function TeaScroll({ open, picked, onPick }) {
-  const root = useRef(null)
+  const cloth = useRef(null)
+  const list = useRef(null)
+  const [shape, setShape] = useState('')
+  // the cloth is cut to the size of the list, so its tears look the same on every screen
+  useLayoutEffect(() => {
+    const cut = () => {
+      const el = list.current
+      setShape(clothPath({ w: cloth.current.offsetWidth, h: cloth.current.offsetHeight, top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight, side: el.offsetLeft - 3 }))
+    }
+    const watch = new ResizeObserver(cut)
+    watch.observe(cloth.current)
+    cut()
+    return () => watch.disconnect()
+  }, [])
   const pick = (tea, e) => {
     const box = (el) => el.getBoundingClientRect()
     onPick(tea, { leaf: box(e.currentTarget.querySelector('[data-from]')), words: [...e.currentTarget.querySelectorAll('[data-word]')].map(box) })
   }
   const gone = (t) => (picked === t.id ? { visibility: 'hidden' } : undefined)
   return (
-    <div ref={root} className="tea-scroll absolute inset-0 flex items-center" data-open={open} aria-hidden={!open}>
-      <div className="relative -ml-3 lg:ml-1">
-        <svg viewBox="0 0 200 28" preserveAspectRatio="none" className="absolute bottom-full left-[20%] h-5 w-[60%] overflow-visible lg:h-8" fill="var(--ink)" aria-hidden="true">
-          {CORD.map((d) => (
-            <path key={d} d={d} />
-          ))}
-        </svg>
-        <div className="tea-sheet">
-          <ul className="tea-sheet-paper m-0 flex list-none flex-col py-0 pl-1 pr-1.5 lg:px-6">
-            {TEAS.map((t) => (
-              <li key={t.id}>
-                <button
-                  className="tea-row t-word flex w-full items-center gap-1.5 whitespace-nowrap text-left text-ink lg:gap-4"
-                  onClick={(e) => pick(t, e)}
-                  tabIndex={open ? 0 : -1}
-                >
-                  <Moon tea={t} gone={gone(t)} />
-                  <span style={gone(t)}>
-                    {t.name.split(' ').map((w, i) => (
-                      <span key={w}>
-                        {i > 0 && ' '}
-                        <span data-word className="inline-block leading-[1.08]">
-                          {w}
+    <div className="tea-scroll absolute inset-0 flex items-center" data-open={open} aria-hidden={!open}>
+      <div className="relative -ml-4 lg:ml-1">
+        <Rod />
+        <div className="tea-hang">
+          <div ref={cloth} className="tea-cloth relative">
+            <div className="tea-weave absolute inset-0" style={{ clipPath: shape && `path(evenodd, "${shape}")` }} />
+            <svg className="absolute inset-0 size-full overflow-visible" aria-hidden="true" data-testid="cloth">
+              <path d={shape} fill="none" fillRule="evenodd" stroke="var(--ink)" strokeWidth="2.6" strokeLinejoin="round" filter="url(#dry-brush)" />
+            </svg>
+            <ul ref={list} className="relative m-0 flex list-none flex-col p-0">
+              {TEAS.map((t) => (
+                <li key={t.id}>
+                  <button
+                    className="tea-row t-word flex w-full items-center gap-1.5 whitespace-nowrap text-left text-ink lg:gap-4"
+                    onClick={(e) => pick(t, e)}
+                    tabIndex={open ? 0 : -1}
+                  >
+                    <Moon tea={t} gone={gone(t)} />
+                    <span style={gone(t)}>
+                      {t.name.split(' ').map((w, i) => (
+                        <span key={w}>
+                          {i > 0 && ' '}
+                          <span data-word className="inline-block leading-[1.08]">
+                            {w}
+                          </span>
                         </span>
-                      </span>
-                    ))}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
+                      ))}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <Rod className="-top-2 lg:-top-3" />
-        <Rod className="tea-rod" />
       </div>
     </div>
   )
