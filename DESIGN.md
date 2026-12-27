@@ -69,7 +69,7 @@ Ink and water move; paper doesn't. Everything glides from one place to the next,
 - A tap on it spreads one thin ring of ink across the paper as the tea list opens.
 - Words come in from slightly below and out of a soft blur, like ink settling.
 - The tea list: the scroll unrolls downward from its top rod.
-- Picking a tea: its ink leaves the scroll. The two words of its name glide to the top left and become the tea name. Its leaf turns into as many leaves as the grams, which fly one by one over the rim into the open gaiwan. Meanwhile the scroll rolls up, and the water rises once the last leaf is in.
+- Picking a tea: its ink leaves the scroll. The two words of its name glide to the top left and become the tea name. Its leaf turns into as many leaves as the grams, which fly one by one over the rim into the open gaiwan. Every leaf that lands stays: it lies where it fell, then drifts in the water, and never fades or swaps places. Meanwhile the scroll rolls up, and the water rises once the last leaf is in.
 - Setting up: the slider's stroke follows the finger and bends a little, then settles. Leaves drop in, the water rises or falls and the steam thickens as the values change. The leaves inside are the picked tea's own shape. A changed amount rolls up or down.
 - Pour: the lid slides aside and the water falls in one brush stroke, then the lid closes. The timer counts from the tap and appears once the water is in.
 - **Ink in water** is the countdown: while the tea steeps, ink spreads slowly from the gaiwan and has filled the whole screen at 0. It stays light enough to read every word on it. Meanwhile the leaves drift and the tea darkens.

@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { brushOutline, smoothPath } from '@/lib/brush'
 import { TEAS } from '@/data/teas'
-import { approach, clamp, steepProgress, stillMotion, wareLook, LEAF_SIZE, POUR_IN_MS } from '@/lib/motion'
+import { approach, clamp, steepProgress, stillMotion, wareLook, flightEndsAt, LEAF_SIZE, POUR_IN_MS } from '@/lib/motion'
 
 const BOWL = 'M14 58 C 26 62, 34 74, 40 90 C 48 110, 66 120, 84 120 C 108 120, 124 102, 132 80 C 136 70, 142 62, 150 58'
 // [centre line, max width], in painting order
@@ -67,8 +67,9 @@ export function Gaiwan({ paint, stage, tea, setup, steep, pouredAt, pickedAt, ti
       const since = pouredAt === null || still ? Infinity : clock - pouredAt
       const look = wareLook(stage, setup, steepProgress(steep, clock), since, pickedAt === null || still ? Infinity : clock - pickedAt)
       const n = now.current
+      const arriving = stage === 'setup' && pickedAt !== null && !still && clock - pickedAt < flightEndsAt(setup.grams)
       n.level = approach(n.level, look.level, stage === 'rest' ? 0.8 : 5, dt)
-      n.leaves = approach(n.leaves, look.leaves, stage === 'empty' ? 5 : 14, dt)
+      n.leaves = arriving ? look.leaves : approach(n.leaves, look.leaves, stage === 'empty' ? 5 : 14, dt)
       n.steam = approach(n.steam, look.steam, 2.5, dt)
       n.dark = approach(n.dark, look.dark, 5, dt)
       const T = still ? 0 : ms / 1000
@@ -83,8 +84,9 @@ export function Gaiwan({ paint, stage, tea, setup, steep, pouredAt, pickedAt, ti
         const a = i * 2.4 + T * (0.3 + (i % 3) * 0.08)
         const reach = 17 + n.level * 12 // spread flat on the bottom when dry
         const lx = 84 + Math.cos(a) * reach * (0.5 + (i % 4) / 5)
-        const ly = 112 - n.level * 15 + Math.sin(a * 1.3) * n.level * 11 - (i % 3) * 3
-        el.setAttribute('opacity', clamp(n.leaves - i).toFixed(2))
+        const ly = 109 - n.level * 12 + Math.sin(a * 1.3) * n.level * 11 - (i % 3) * 3
+        // a leaf flying in from the scroll is there or not: it never fades (tea-flight.jsx hands it over)
+        el.setAttribute('opacity', arriving ? (i < look.leaves ? '1' : '0') : clamp(n.leaves - i).toFixed(2))
         el.setAttribute('transform', `translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${((((i * 47) % 180) - 90 + Math.sin(a) * 30) * clamp(0.2 + n.level * 2)).toFixed(0)}) scale(${(0.8 + n.dark * 0.4).toFixed(2)})`)
       })
 
@@ -140,7 +142,7 @@ export function Gaiwan({ paint, stage, tea, setup, steep, pouredAt, pickedAt, ti
           </g>
           <g fill="var(--ink)">
             {LEAVES.map((i) => (
-              <g key={i} ref={(el) => (leaves.current[i] = el)} opacity="0">
+              <g key={i} ref={(el) => (leaves.current[i] = el)} data-leaf opacity="0">
                 <g transform={`scale(${LEAF_SIZE / 32}) translate(-16 -16)`} stroke="var(--ink)" strokeWidth="0">
                   {shown.leaf}
                 </g>

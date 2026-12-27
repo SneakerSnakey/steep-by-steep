@@ -406,7 +406,7 @@ export default function App() {
           </div>
         </div>
       </section>
-      {flying && <TeaFlight key={flight.at} tea={tea} grams={flight.grams} from={flight.from} name={name} ware={ware} />}
+      {flying && <TeaFlight key={flight.at} at={flight.at} tea={tea} grams={flight.grams} from={flight.from} name={name} ware={ware} />}
       {alertAt && <Wash key={alertAt} />}
     </main>
   )
