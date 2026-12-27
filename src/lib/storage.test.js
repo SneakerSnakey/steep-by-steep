@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { loadSetup, saveSetup, SETUP_KEY, loadTapped, saveTapped } from './storage'
+import { loadSetup, saveSetup, SETUP_KEY, loadTapped, saveTapped, loadLook, saveLook } from './storage'
 import { GRAMS, MLS, TEMPS } from '@/data/teas'
 
 const fakeStorage = () => {
@@ -63,4 +63,13 @@ describe('tap hint', () => {
     expect(loadTapped(broken)).toBe(false)
     expect(() => saveTapped(broken)).not.toThrow()
   })
+})
+
+test('the style starts as calligraphy and comes back as chosen', () => {
+  const st = fakeStorage()
+  expect(loadLook(st)).toBe('ink')
+  saveLook('night', st)
+  expect(loadLook(st)).toBe('night')
+  saveLook('nonsense', st)
+  expect(loadLook(st)).toBe('ink')
 })

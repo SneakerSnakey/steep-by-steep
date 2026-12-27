@@ -18,16 +18,19 @@ Pick your Chinese tea, tap once, and know when to pour: a steep timer worked out
 - Earlier prototype, reference only (not the app): `docs/references/old_build/`
 
 ## Key files
-- Both screens, plus when the app saves and when the alert plays: `src/app.jsx`
+- What the app does, shared by every style (session, saving, sound, Back, what the gaiwan shows): `src/use-tea.js`
+- The styles only draw it: calligraphy in `src/looks/ink.jsx` (styles in `src/index.css`), water and night in `src/looks/modern.jsx` and `modern.css`. `src/app.jsx` switches between them. A change to behavior goes in `use-tea.js`; check it in all three.
+- Water and night's moving ground (WebGL): `src/components/ground.jsx`; their amounts: `src/components/dial.jsx`
+- How leaves lie, float and tumble: `src/lib/leaves.js`
 - Session rules (pour, discard, finish, coming back within 2 h): `src/lib/session.js`
 - Everything saved to browser storage goes through `src/lib/storage.js`
 - Steep time formula: `src/lib/steep.js`; brew check levels and note wording: `src/lib/brew.js`
 - The 8 teas and their base times: `src/data/teas.jsx`
 - Calligraphy: pieces in `src/data/scrolls.js`, picking and writing pace in `src/lib/scrolls.js`, drawing in `src/components/scroll.jsx`
 - Paper aging: `src/lib/age.js` and `src/components/paper.jsx`; pour-off: `src/components/alert.jsx`
-- Sound (water, stream, birds, mute): `src/lib/sound.js`; the bell: `src/lib/alert.js`
+- Sound (water, birds, mute): `src/lib/sound.js`; the bell: `src/lib/alert.js`
 - Tea list banner: `src/components/tea-scroll.jsx`, its torn outline and holes in `src/lib/cloth.js`; the picked tea flying to the title and the gaiwan: `src/components/tea-flight.jsx`
-- Moving parts: what they should look like in `src/lib/motion.js`; gaiwan with leaves, water, steam and the pour in `src/components/gaiwan.jsx`; the ink countdown (WebGL) in `src/components/ink-water.jsx`; brush sliders in `src/components/ui/slider.jsx`
+- Other moving parts: what they should look like in `src/lib/motion.js`; gaiwan with leaves, water, steam and the pour in `src/components/gaiwan.jsx`; the ink countdown (WebGL) in `src/components/ink-water.jsx`; brush sliders in `src/components/ui/slider.jsx`
 
 ## Working habits
 - Check screens in Playwright at phone (390px) and laptop (1280px) widths, with zero console errors.

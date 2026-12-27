@@ -69,6 +69,27 @@ export function saveQuiet(quiet, storage = store()) {
   }
 }
 
+// The chosen style: calligraphy (the main one), water or night.
+export const LOOK_KEY = 'tea-steep.look'
+export const LOOKS = ['ink', 'water', 'night']
+
+export function loadLook(storage = store()) {
+  try {
+    const look = storage?.getItem(LOOK_KEY)
+    return LOOKS.includes(look) ? look : LOOKS[0]
+  } catch {
+    return LOOKS[0]
+  }
+}
+
+export function saveLook(look, storage = store()) {
+  try {
+    storage?.setItem(LOOK_KEY, look)
+  } catch {
+    /* storage blocked: the app opens in calligraphy next time */
+  }
+}
+
 // The start screen's "tap to brew" hint: shown until the gaiwan has been tapped once.
 export const TAPPED_KEY = 'tea-steep.tapped'
 

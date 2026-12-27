@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './looks/modern.css'
 import App from './app.jsx'
 
 const root = document.getElementById('root')
@@ -10,13 +11,13 @@ createRoot(root).render(
   </StrictMode>,
 )
 
-// show the app once its brush fonts are in, so words don't jump from a stand-in font;
+// show the app once its style's fonts are in, so words don't jump from a stand-in font;
 // a slow connection gets the app after 2.5 s anyway
 const ff = document.fonts
+const FONTS = { ink: ['Words', '"Nanum Brush Script"'], water: ['Hanken'], night: ['Hanken', 'Newsreader'] }
 const fonts = ff
   ? Promise.all([
-      ff.load('40px Words', 'ag'),
-      ff.load('40px "Nanum Brush Script"', '0123456789'),
+      ...(FONTS[document.documentElement.dataset.look] ?? FONTS.ink).map((f) => ff.load(`40px ${f}`, 'ag0123456789')),
       ff.load('40px "Tea Glyphs"', '小心'),
     ]).catch(() => {})
   : Promise.resolve()

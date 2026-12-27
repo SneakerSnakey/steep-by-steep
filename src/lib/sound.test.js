@@ -16,12 +16,6 @@ describe('water', () => {
     expect(part(0, 0.03)).toBeLessThan(part(0.3, 0.7) / 2)
     expect(part(0.97, 1)).toBeLessThan(part(0.3, 0.7) / 2)
   })
-
-  test('the stream loops without a gap', () => {
-    const w = waterSamples({ seconds: 2, density: 260, from: 380, to: 2400, fall: false }, seeded())
-    expect(loudness(w.slice(0, 2000))).toBeGreaterThan(loudness(w) / 3)
-    expect(loudness(w.slice(-2000))).toBeGreaterThan(loudness(w) / 3)
-  })
 })
 
 test('a browser without sound still works', () => {

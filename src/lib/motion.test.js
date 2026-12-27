@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { approach, BANNER_AWAY, BANNER_HUNG, bannerClosing, bannerOpening, flightPoint, inkSpread, leafLandsAt, leavesLanded, steepProgress, wareLook } from './motion'
+import { approach, BANNER_AWAY, BANNER_HUNG, bannerClosing, bannerOpening, flightPoint, inkSpread, leafLandsAt, leavesLanded, POUR_OFF_MS, steepProgress, tipAngle, wareLook, wareSize } from './motion'
 
 const setup = { grams: 6, ml: 150, temp: 90 }
 const steep = { steep: 1, startedAt: 1000, endsAt: 11000 }
@@ -19,8 +19,19 @@ describe('motion', () => {
   it('shows the setup in the gaiwan', () => {
     const a = wareLook('setup', setup, 0, 0)
     expect(a.leaves).toBe(6)
-    expect(wareLook('setup', { ...setup, ml: 300 }, 0, 0).level).toBeGreaterThan(a.level)
-    expect(wareLook('setup', { ...setup, temp: 100 }, 0, 0).steam).toBeGreaterThan(a.steam)
+    expect(wareSize(300)).toBeGreaterThan(wareSize(150))
+    // no water has been poured yet, so nothing may look like it
+    expect(a).toMatchObject({ level: 0, steam: 0, dark: 0 })
+  })
+  it('holds as much water as the teaware does', () => {
+    const at = (ml) => wareLook('steep', { ...setup, ml }, 0.5, 9000).level
+    expect(at(300)).toBeGreaterThan(at(150))
+  })
+  it('tips to pour off, then comes all the way back', () => {
+    expect(tipAngle(0)).toBe(0)
+    expect(tipAngle(1200)).toBeGreaterThan(30)
+    expect(tipAngle(POUR_OFF_MS)).toBe(0)
+    expect(tipAngle(NaN)).toBe(0)
   })
   it('is empty before a tea is picked, and keeps only the leaves between steeps', () => {
     expect(wareLook('empty', setup, 0, 0)).toMatchObject({ level: 0, leaves: 0, steam: 0 })
@@ -28,9 +39,9 @@ describe('motion', () => {
   })
   it('fills only once the water has fallen in', () => {
     expect(wareLook('steep', setup, 0, 100).level).toBe(0)
-    expect(wareLook('steep', setup, 0.2, 3000).level).toBe(wareLook('setup', setup, 0, 0).level)
+    expect(wareLook('steep', setup, 0.2, 3000).level).toBeGreaterThan(0.3)
   })
-  it('lands the picked leaves one by one, then lets the water in', () => {
+  it('lands the picked leaves one by one, into a dry gaiwan', () => {
     expect(leavesLanded(0, 6)).toBe(0)
     expect(leavesLanded(leafLandsAt(0, 6), 6)).toBe(1)
     expect(leavesLanded(leafLandsAt(5, 6) + 1, 6)).toBe(6)

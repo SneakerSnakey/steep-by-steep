@@ -1,6 +1,7 @@
 // The paper (DESIGN.md, B1): fine grain, faint hairline scratches, darker worn edges.
 // It ages with `age` (0 fresh, 1 aged): more scratches, age spots, cup rings, darker edges.
 // Also holds the shared SVG filters.
+import { DryBrush } from './dry-brush'
 import { useMemo } from 'react'
 import { smoothPath } from '@/lib/brush'
 import { edgeStrength, markStrength, NEW_SCRATCHES, RINGS, SPOTS } from '@/lib/age'
@@ -55,15 +56,9 @@ export function Paper({ age = 0 }) {
   const rings = useMemo(() => RING_SPOTS.map((_, i) => ringPath(71 + i * 13)), [])
   return (
     <>
+      <DryBrush />
       <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
         <defs>
-          <filter id="dry-brush" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" result="w" />
-            <feDisplacementMap in="SourceGraphic" in2="w" scale="5" result="d" />
-            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="g" />
-            <feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.95" result="holes" />
-            <feComposite in="d" in2="holes" operator="in" />
-          </filter>
           <radialGradient id="worn-edges" cx="50%" cy="48%" r="75%">
             <stop offset="55%" stopColor="var(--stain)" stopOpacity="0" />
             <stop offset="100%" stopColor="var(--stain)" stopOpacity="1" />

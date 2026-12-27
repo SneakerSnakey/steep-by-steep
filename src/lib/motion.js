@@ -11,8 +11,17 @@ export const stillMotion = () => globalThis.matchMedia?.('(prefers-reduced-motio
 export const POUR_IN_MS = 1300 // the water's fall into the gaiwan
 export const LID_OFF_MS = 1150 // how long the lid stays aside for it
 
+// Pouring off at 0: the gaiwan tips, the tea runs out, and it comes back.
+export const POUR_OFF_MS = 3000
+const TIP = 34
+const smooth = (t) => t * t * (3 - 2 * t)
+export function tipAngle(since) {
+  if (!(since >= 0) || since >= POUR_OFF_MS) return 0
+  return TIP * (smooth(clamp(since / 650)) - smooth(clamp((since - 1950) / 600)))
+}
+
 // The picked tea flying from the scroll: its name arrives first, then leaf after leaf
-// lands in the gaiwan, and only then the water rises.
+// lands in the gaiwan.
 export const NAME_FLIGHT_MS = 800
 export const LEAF_FLIGHT_MS = 850
 export const LEAF_SIZE = 11 // a leaf inside the gaiwan, in the drawing's own units
@@ -37,6 +46,7 @@ export function steepProgress(s, now) {
 }
 
 // The inside of the gaiwan: water height 0..1, leaves, steam 0..1 and how dark the tea is 0..1.
+// Before Pour it's dry: no water and no steam, only the leaves.
 // stage: 'empty' (start, tea list), 'setup', 'steep' or 'rest' (between steeps)
 // sincePour, sincePick: ms since the tap; Infinity when there was none to show (after a reload).
 export function wareLook(stage, setup, progress, sincePour, sincePick = Infinity) {
@@ -44,12 +54,14 @@ export function wareLook(stage, setup, progress, sincePour, sincePick = Infinity
   const full = 0.3 + 0.55 * (Math.max(0, MLS.indexOf(setup.ml)) / (MLS.length - 1))
   const steam = (setup.temp - 60) / 40
   if (stage === 'setup') {
-    const wet = sincePick >= flightEndsAt(setup.grams)
-    return { level: wet ? full : 0, leaves: leavesLanded(sincePick, setup.grams), steam: wet ? steam : 0, dark: 0 }
+    return { level: 0, leaves: leavesLanded(sincePick, setup.grams), steam: 0, dark: 0 }
   }
   if (stage === 'steep') return { level: full * clamp((sincePour - 350) / 900), leaves, steam: steam * 0.6, dark: progress }
   return { level: 0, leaves, steam: 0, dark: stage === 'rest' ? 1 : 0 }
 }
+
+// The teaware's size follows the ml while setting up.
+export const wareSize = (ml) => 0.8 + 0.2 * (Math.max(0, MLS.indexOf(ml)) / (MLS.length - 1))
 
 // how far the ink has spread from the gaiwan, as a share of the screen's diagonal
 export const inkSpread = (progress) => 0.03 + 0.8 * Math.pow(progress, 0.75)

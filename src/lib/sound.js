@@ -1,13 +1,13 @@
-// Every sound, made in the browser (no sound files): water falling in and pouring off, a stream
-// and birds in the background while a tea is going, and the bell at 0.
+// Every sound, made in the browser (no sound files): quiet water, only while it falls in and
+// pours off, birds in the background while a tea is going, and the bell at 0.
 import { playBell } from './alert'
 
 const RATE = 22050
 
 // Water is thousands of tiny bubbles, each one a short ringing drop whose pitch rises a little.
 // density: bubbles a second. from, to: the pitch range in Hz. rise: how much the whole sound
-// climbs by the end, as a gaiwan filling up does. fall: a soft start and end, or an endless loop.
-export function waterSamples({ seconds, density, from, to, rise = 0, fall = true }, random = Math.random) {
+// climbs by the end, as a gaiwan filling up does. It starts and ends softly.
+export function waterSamples({ seconds, density, from, to, rise = 0 }, random = Math.random) {
   const n = Math.round(seconds * RATE)
   const out = new Float32Array(n)
   for (let b = 0; b < seconds * density; b++) {
@@ -15,14 +15,14 @@ export function waterSamples({ seconds, density, from, to, rise = 0, fall = true
     const at = start / n
     const f = from * Math.pow(to / from, random() ** 1.6) * (1 + rise * at)
     const damping = 0.13 * f + 0.0072 * Math.pow(f, 1.5)
-    const level = random() ** 3 * Math.sqrt(from / f) * (fall ? Math.min(1, at * 9, (1 - at) * 5) : 1)
+    const level = random() ** 3 * Math.sqrt(from / f) * Math.min(1, at * 9, (1 - at) * 5)
     const length = Math.min(n, Math.ceil((5 / damping) * RATE))
     const climb = random() < 0.3 ? 0.1 * damping : 0
     for (let i = 0; i < length; i++) {
       const t = i / RATE
       const k = start + i
-      if (k >= n && fall) break
-      out[k % n] += level * Math.sin(2 * Math.PI * f * (1 + climb * t) * t) * Math.exp(-damping * t)
+      if (k >= n) break
+      out[k] += level * Math.sin(2 * Math.PI * f * (1 + climb * t) * t) * Math.exp(-damping * t)
     }
   }
   let peak = 0
@@ -32,8 +32,7 @@ export function waterSamples({ seconds, density, from, to, rise = 0, fall = true
 }
 
 const POUR_IN = { seconds: 1.5, density: 900, from: 420, to: 2600, rise: 0.5 }
-const POUR_OFF = { seconds: 2.9, density: 700, from: 500, to: 3200, rise: 0.25 }
-const STREAM = { seconds: 9, density: 260, from: 380, to: 2400, fall: false }
+const POUR_OFF = { seconds: 1.5, density: 700, from: 500, to: 3200, rise: 0.25 }
 
 // bird calls as notes: [start s, length s, from Hz, to Hz]
 const CALLS = [
@@ -46,7 +45,6 @@ const CALLS = [
 export function createSound(Ctx = globalThis.AudioContext || globalThis.webkitAudioContext) {
   let ctx = null
   let master, nature
-  let stream = null
   let birds = null
   let quiet = false
   let on = false
@@ -63,10 +61,9 @@ export function createSound(Ctx = globalThis.AudioContext || globalThis.webkitAu
     }
     return buffers.get(recipe)
   }
-  const water = (recipe, level, delay, out, loop = false) => {
+  const water = (recipe, level, delay, out) => {
     const source = ctx.createBufferSource()
     source.buffer = buffer(recipe)
-    source.loop = loop
     const gain = ctx.createGain()
     gain.gain.value = level
     source.connect(gain).connect(out)
@@ -112,7 +109,7 @@ export function createSound(Ctx = globalThis.AudioContext || globalThis.webkitAu
 
   return {
     // makes the water ahead of time, one sound per pause, so the Pour tap never stutters
-    prepare: () => [POUR_IN, STREAM, POUR_OFF].forEach((recipe, i) => setTimeout(() => samplesOf(recipe), 3600 + i * 400)),
+    prepare: () => [POUR_IN, POUR_OFF].forEach((recipe, i) => setTimeout(() => samplesOf(recipe), 3600 + i * 400)),
     // browsers allow sound only from a tap, so the Pour tap calls this
     unlock() {
       if (!ctx && Ctx) {
@@ -126,13 +123,12 @@ export function createSound(Ctx = globalThis.AudioContext || globalThis.webkitAu
       }
       ctx?.resume?.()
     },
-    pourIn: () => ctx && water(POUR_IN, 0.3, 0.3, master),
-    pourOff: () => ctx && water(POUR_OFF, 0.2, 0.5, master),
+    pourIn: () => ctx && water(POUR_IN, 0.12, 0.3, master),
+    pourOff: () => ctx && water(POUR_OFF, 0.09, 0.45, master),
     bell: () => ctx && playBell(ctx, master),
     startNature() {
       if (!ctx || on) return
       on = true
-      stream ??= water(STREAM, 0.09, 0, nature, true)
       settle()
       nextBird(1800)
     },

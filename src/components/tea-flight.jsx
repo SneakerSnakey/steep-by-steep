@@ -5,13 +5,14 @@
 import { useLayoutEffect, useRef } from 'react'
 import { clamp, flightPoint, leafLandsAt, LEAF_FLIGHT_MS, LEAF_SIZE, NAME_FLIGHT_MS } from '@/lib/motion'
 
-// at: when the tea was picked. from: where the leaf and the words were on the scroll. name, ware: refs to where they go.
+// at: when the tea was picked. from: where the leaf and the words were on the list. name, ware: refs to where they go;
+// without from.words only the leaves fly.
 export function TeaFlight({ at, tea, grams, from, name, ware }) {
   const words = useRef([])
   const leaves = useRef([])
   useLayoutEffect(() => {
     const running = []
-    const targets = name.current.querySelectorAll('[data-name-word]')
+    const targets = name?.current.querySelectorAll('[data-name-word]')
     words.current.forEach((el, i) => {
       const a = from.words[i]
       const b = targets[i].getBoundingClientRect()
@@ -54,7 +55,7 @@ export function TeaFlight({ at, tea, grams, from, name, ware }) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="pointer-events-none fixed inset-0 z-20" aria-hidden="true" data-testid="flight">
-      {tea.name.split(' ').map((w, i) => (
+      {from.words && tea.name.split(' ').map((w, i) => (
         <span key={w} ref={(el) => (words.current[i] = el)} className="tea-word t-name absolute whitespace-nowrap text-ink-muted">
           {w}
         </span>

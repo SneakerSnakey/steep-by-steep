@@ -2,11 +2,12 @@
 // into a tea bowl while a soft ink wash darkens the paper twice.
 import { useEffect, useMemo, useRef } from 'react'
 import { brushOutline, samplePath } from '@/lib/brush'
+import { POUR_OFF_MS } from '@/lib/motion'
 
 // the pour: the gaiwan tilts and a stream of brush characters and ink drops flows from
 // its rim into a small tea bowl beside it. Coordinates are the gaiwan drawing's own
 // (0..160 wide, 0..140 tall), so it lines up at every screen size.
-const STREAM = 'M148 89 C 161 84, 177 96, 186 125'
+const STREAM = 'M145 98 C 158 90, 176 99, 186 125'
 const CUP = [
   ['M166 126 C 168 142, 178 151, 187 151 C 196 151, 206 142, 208 126', 4.5],
   ['M180 155 C 184 157, 191 157, 195 155', 2.4],
@@ -17,15 +18,14 @@ const GLYPHS = '茶香清和静水'
 const DROPS = (() => {
   const out = []
   let g = 0
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 9; i++) {
     const kind = i % 3 === 2 ? 'dot' : GLYPHS[g++ % GLYPHS.length]
-    out.push([kind, 0.45 + i * 0.19, Math.sin(i * 2.3) * 1.6, Math.sin(i * 1.7) * 12])
+    out.push([kind, 0.45 + i * 0.16, Math.sin(i * 2.3) * 1.6, Math.sin(i * 1.7) * 12])
   }
   return out
 })()
-const TRAVEL = 1.0 // seconds from rim to bowl
-const FADE_AT = 3.1 // everything fades out after this
-export const POUR_MS = 3800
+const TRAVEL = 0.9 // seconds from rim to bowl
+const FADE_AT = 2.5 // everything fades out after this
 
 export function PourStream() {
   const path = useMemo(() => samplePath(STREAM, 80), [])
@@ -52,7 +52,7 @@ export function PourStream() {
         el.setAttribute('opacity', p > 0.85 ? ((1 - p) / 0.15).toFixed(2) : '1')
       })
       if (root.current) root.current.style.opacity = t > FADE_AT ? Math.max(0, 1 - (t - FADE_AT) / 0.5) : 1
-      if (t < POUR_MS / 1000) id = requestAnimationFrame(frame)
+      if (t < POUR_OFF_MS / 1000) id = requestAnimationFrame(frame)
     }
     id = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(id)
