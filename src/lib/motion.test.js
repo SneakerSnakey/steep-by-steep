@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { approach, inkSpread, steepProgress, wareLook } from './motion'
+import { approach, flightPoint, inkSpread, leafLandsAt, leavesLanded, steepProgress, wareLook } from './motion'
 
 const setup = { grams: 6, ml: 150, temp: 90 }
 const steep = { steep: 1, startedAt: 1000, endsAt: 11000 }
@@ -29,6 +29,19 @@ describe('motion', () => {
   it('fills only once the water has fallen in', () => {
     expect(wareLook('steep', setup, 0, 100).level).toBe(0)
     expect(wareLook('steep', setup, 0.2, 3000).level).toBe(wareLook('setup', setup, 0, 0).level)
+  })
+  it('lands the picked leaves one by one, then lets the water in', () => {
+    expect(leavesLanded(0, 6)).toBe(0)
+    expect(leavesLanded(leafLandsAt(0, 6), 6)).toBe(1)
+    expect(leavesLanded(leafLandsAt(5, 6) + 1, 6)).toBe(6)
+    expect(wareLook('setup', setup, 0, Infinity, leafLandsAt(2, 6)).level).toBe(0)
+    expect(wareLook('setup', setup, 0, Infinity, 5000)).toEqual(wareLook('setup', setup, 0, Infinity))
+  })
+  it('flies a leaf from the scroll into the gaiwan, over the rim', () => {
+    const way = (t) => flightPoint([40, 300], [220, 280], [290, 330], t)
+    expect(way(0)).toEqual([40, 300])
+    expect(way(1)).toEqual([290, 330])
+    expect(way(0.5)[1]).toBeLessThan(280)
   })
   it('settles at the same speed at any frame rate', () => {
     const once = approach(0, 1, 4, 0.1)

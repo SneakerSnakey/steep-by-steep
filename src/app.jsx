@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { PourStream, POUR_MS, Wash } from '@/components/alert'
 import { BrewNote } from '@/components/brew-note'
 import { CloseMark } from '@/components/close-mark'
@@ -6,17 +7,19 @@ import { Gaiwan } from '@/components/gaiwan'
 import { InkWater } from '@/components/ink-water'
 import { Paper } from '@/components/paper'
 import { Scroll } from '@/components/scroll'
+import { TeaFlight } from '@/components/tea-flight'
+import { TeaScroll } from '@/components/tea-scroll'
 import { PIECES } from '@/data/scrolls'
 import { piecesFor, writtenShare } from '@/lib/scrolls'
 import { Slider } from '@/components/ui/slider'
-import { TEAS, teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
+import { teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { loadSetup, saveSetup, loadSession, saveSession, loadTapped, saveTapped } from '@/lib/storage'
 import { reduce, canPour, canDiscard, canFinish, isRunning, secondsLeft, resume, toSaved } from '@/lib/session'
 import { paperAge, paperColor } from '@/lib/age'
 import { brewCheck } from '@/lib/brew'
 import { playBell } from '@/lib/alert'
 import { createAwake } from '@/lib/awake'
-import { LID_OFF_MS } from '@/lib/motion'
+import { flightEndsAt, LID_OFF_MS, stillMotion } from '@/lib/motion'
 
 // Redraws a few times a second while active; always reads the real clock.
 function useNow(active) {
@@ -35,17 +38,9 @@ function TeaName({ name, bold = false }) {
   const tone = bold ? 'num-bold text-ink' : 'text-ink-muted'
   return (
     <h2 className="t-name m-0 font-normal">
-      <span className={`block ${tone}`}>{first}</span>
-      <span className={`block ${tone}`}>{rest.join(' ')}</span>
+      <span data-name-word className={`block ${tone}`}>{first}</span>
+      <span data-name-word className={`block ${tone}`}>{rest.join(' ')}</span>
     </h2>
-  )
-}
-
-function Leaf({ tea }) {
-  return (
-    <svg viewBox="0 0 32 32" className="size-6 shrink-0 overflow-visible lg:size-12" fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" filter="url(#dry-brush)" aria-hidden="true">
-      {tea.leaf}
-    </svg>
   )
 }
 
@@ -98,6 +93,14 @@ export default function App() {
   const ware = useRef(null)
   const [pouredAt, setPouredAt] = useState(null) // the last tap on Pour: the water falls once, never after a reload
   const [lidOff, setLidOff] = useState(false)
+  const name = useRef(null)
+  const [flight, setFlight] = useState(null) // the picked tea on its way from the scroll: { at, from, grams }
+  useEffect(() => {
+    if (!flight) return
+    const id = setTimeout(() => setFlight(null), flightEndsAt(flight.grams))
+    return () => clearTimeout(id)
+  }, [flight])
+  const [pickedAt, setPickedAt] = useState(null)
   const [ringAt, setRingAt] = useState(null) // the last tap on the gaiwan that opened the tea list
   useEffect(() => {
     if (!pouredAt) return
@@ -146,6 +149,13 @@ export default function App() {
   }, [state.steep])
 
   const setSetup = (part) => dispatch({ type: 'setSetup', setup: part })
+  const pickTea = (t, from) => {
+    const at = Date.now()
+    // on the page before the tea changes, so the title and sliders already know to wait for it
+    if (!stillMotion()) flushSync(() => setFlight({ at, from, grams: state.setup.grams }))
+    setPickedAt(at)
+    dispatch({ type: 'pickTea', teaId: t.id })
+  }
   const pour = () => {
     // sound and screen-awake can only be switched on from a tap, so Pour does it
     const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext
@@ -204,6 +214,7 @@ export default function App() {
 
   // what the gaiwan shows inside, and where its lid is
   const stage = steeping ? (running ? 'steep' : 'rest') : tea && !state.listOpen ? 'setup' : 'empty'
+  const flying = Boolean(flight) && stage === 'setup'
   const lid = stage === 'setup' ? 'lifted' : stage === 'steep' && lidOff ? 'off' : alertAt ? 'ajar' : 'on'
 
   const aside = state.listOpen || (Boolean(tea) && !steeping) // gaiwan on the right while choosing
@@ -239,6 +250,7 @@ export default function App() {
       className="paper-bg relative flex h-full flex-col overflow-clip bg-paper p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
       style={{ '--paper': paperColor(age) }}
       data-age={age.toFixed(3)}
+      data-arriving={Boolean(flight)}
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
@@ -254,7 +266,7 @@ export default function App() {
           <div className="fade col-start-1 row-start-1" data-show={state.listOpen} aria-hidden={!state.listOpen}>
             <TeaName name="Pick your tea" bold />
           </div>
-          <div className="fade col-start-1 row-start-1" data-show={Boolean(tea) && !state.listOpen} aria-hidden={!tea || state.listOpen}>
+          <div ref={name} className="fade fade-name col-start-1 row-start-1" data-show={Boolean(tea) && !state.listOpen} aria-hidden={!tea || state.listOpen}>
             {tea && <TeaName name={tea.name} />}
           </div>
         </div>
@@ -309,24 +321,7 @@ export default function App() {
       <section className="relative z-10 flex flex-1 items-center">
         {/* left: tea list, then sliders, then the timer */}
         <div className="relative w-[56%] max-w-[420px] lg:max-w-[560px] self-stretch">
-          <ul
-            className="fade absolute inset-0 m-0 flex list-none flex-col justify-center gap-1 p-0"
-            data-show={state.listOpen}
-            aria-hidden={!state.listOpen}
-          >
-            {TEAS.map((t, i) => (
-              <li key={t.id} className="tea-line" style={{ '--i': i }}>
-                <button
-                  className="t-word flex min-h-11 items-center gap-2 whitespace-nowrap text-left text-ink-muted lg:min-h-14 lg:gap-4 short:min-h-11"
-                  onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
-                  tabIndex={state.listOpen ? 0 : -1}
-                >
-                  <Leaf tea={t} />
-                  {t.name}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <TeaScroll open={state.listOpen} picked={flying ? tea.id : null} onPick={pickTea} />
 
           <div
             className="fade absolute inset-0 flex flex-col justify-center gap-4 pr-4 lg:pb-[70px] short:gap-1 short:pb-[96px]"
@@ -385,7 +380,7 @@ export default function App() {
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'gaiwan'}
             >
-              <Gaiwan paint={!started} stage={stage} setup={state.setup} steep={state} pouredAt={pouredAt} tipping={Boolean(alertAt)} />
+              <Gaiwan paint={!started} stage={stage} tea={tea} setup={state.setup} steep={state} pouredAt={pouredAt} pickedAt={pickedAt} tipping={Boolean(alertAt)} />
             </button>
             {/* Pour, or on the start screen "tap to brew", in the same spot under the gaiwan */}
             <div className="grid justify-items-center">
@@ -411,6 +406,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      {flying && <TeaFlight key={flight.at} tea={tea} grams={flight.grams} from={flight.from} name={name} ware={ware} />}
       {alertAt && <Wash key={alertAt} />}
     </main>
   )

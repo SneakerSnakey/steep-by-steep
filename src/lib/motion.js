@@ -11,6 +11,25 @@ export const stillMotion = () => globalThis.matchMedia?.('(prefers-reduced-motio
 export const POUR_IN_MS = 1300 // the water's fall into the gaiwan
 export const LID_OFF_MS = 1150 // how long the lid stays aside for it
 
+// The picked tea flying from the scroll: its name arrives first, then leaf after leaf
+// lands in the gaiwan, and only then the water rises.
+export const NAME_FLIGHT_MS = 800
+export const LEAF_FLIGHT_MS = 850
+export const LEAF_SIZE = 11 // a leaf inside the gaiwan, in the drawing's own units
+const FIRST_LEAF_MS = 240 // the lid gets out of the way first
+const leafGap = (grams) => Math.min(75, 600 / grams)
+export const leafLandsAt = (i, grams) => FIRST_LEAF_MS + LEAF_FLIGHT_MS + i * leafGap(grams)
+export const leavesLanded = (sincePick, grams) => clamp(Math.floor((sincePick - leafLandsAt(0, grams)) / leafGap(grams)) + 1, 0, grams)
+export const flightEndsAt = (grams) => leafLandsAt(grams - 1, grams) + 150
+
+// a leaf's way: up off the scroll, over the rim, down into the bowl
+export function flightPoint([x0, y0], [rx, ry], [x1, y1], t) {
+  const u = 1 - t
+  const k = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]
+  const top = Math.min(y0, ry) - 50
+  return [k[0] * x0 + k[1] * (x0 + (rx - x0) * 0.4) + k[2] * rx + k[3] * x1, k[0] * y0 + k[1] * top + k[2] * top + k[3] * y1]
+}
+
 // how much of the steep has passed, 0..1; 0 before the first Pour
 export function steepProgress(s, now) {
   if (s.steep === 0 || s.endsAt === null) return 0
@@ -19,11 +38,15 @@ export function steepProgress(s, now) {
 
 // The inside of the gaiwan: water height 0..1, leaves, steam 0..1 and how dark the tea is 0..1.
 // stage: 'empty' (start, tea list), 'setup', 'steep' or 'rest' (between steeps)
-export function wareLook(stage, setup, progress, sincePour) {
+// sincePour, sincePick: ms since the tap; Infinity when there was none to show (after a reload).
+export function wareLook(stage, setup, progress, sincePour, sincePick = Infinity) {
   const leaves = stage === 'empty' ? 0 : clamp(setup.grams, 0, GRAMS.at(-1))
   const full = 0.3 + 0.55 * (Math.max(0, MLS.indexOf(setup.ml)) / (MLS.length - 1))
   const steam = (setup.temp - 60) / 40
-  if (stage === 'setup') return { level: full, leaves, steam, dark: 0 }
+  if (stage === 'setup') {
+    const wet = sincePick >= flightEndsAt(setup.grams)
+    return { level: wet ? full : 0, leaves: leavesLanded(sincePick, setup.grams), steam: wet ? steam : 0, dark: 0 }
+  }
   if (stage === 'steep') return { level: full * clamp((sincePour - 350) / 900), leaves, steam: steam * 0.6, dark: progress }
   return { level: 0, leaves, steam: 0, dark: stage === 'rest' ? 1 : 0 }
 }

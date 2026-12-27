@@ -51,7 +51,8 @@ Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Scr
   - "change tea" (setting up) and "discard steep" (steeping) sit under the tea name, on a slip that runs off the left edge of the screen, tilted about 1.5° so it rises slightly to the right.
   - "finish" is a small brushed ✕ on a slip that runs off the right edge, top right, tilted the other way. It shows only between steeps.
   - "Pour" and "tap to brew" sit on a slip under the gaiwan, centred.
-  - The tea list stays as words with leaves, with no slips: it's a list to pick from.
+  - The tea list has no slips: the teas are written on a scroll, and everything on the scroll can be tapped.
+- **The tea scroll:** the tea list is a Chinese hanging scroll: a cord, two brush-ink rods with knobs, a mount in the paper's color with 36% stain above and below, and the sheet itself with 4% stain, both with the paper's grain. Leaves and names are written on the sheet in ink. It's the only scroll in the app.
 - No boxes, cards, borders, drop shadows or rounded corners. Everything else sits straight on the paper, and a slip is paper on paper, not a box.
 - Sliders are a thin ink line with one brush stroke painted over it up to a round blot of ink. The stroke gets thicker as the value grows.
 - The gaiwan shows the setup: leaves for the grams, the water's height for the ml, steam for the temperature. The lid is lifted while you set up.
@@ -66,8 +67,10 @@ Ink and water move; paper doesn't. Everything glides from one place to the next,
 
 - The gaiwan paints itself stroke by stroke, left to right, on the start screen. After that it's one object that never leaves: it glides and resizes from screen to screen.
 - A tap on it spreads one thin ring of ink across the paper as the tea list opens.
-- Words come in from slightly below and out of a soft blur, like ink settling. The tea list comes in one line after another.
-- Setting up: the slider's stroke follows the finger and bends a little, then settles. Leaves drop in, the water rises or falls and the steam thickens as the values change. A changed amount rolls up or down.
+- Words come in from slightly below and out of a soft blur, like ink settling.
+- The tea list: the scroll unrolls downward from its top rod.
+- Picking a tea: its ink leaves the scroll. The two words of its name glide to the top left and become the tea name. Its leaf turns into as many leaves as the grams, which fly one by one over the rim into the open gaiwan. Meanwhile the scroll rolls up, and the water rises once the last leaf is in.
+- Setting up: the slider's stroke follows the finger and bends a little, then settles. Leaves drop in, the water rises or falls and the steam thickens as the values change. The leaves inside are the picked tea's own shape. A changed amount rolls up or down.
 - Pour: the lid slides aside and the water falls in one brush stroke, then the lid closes. The timer counts from the tap and appears once the water is in.
 - **Ink in water** is the countdown: while the tea steeps, ink spreads slowly from the gaiwan and has filled the whole screen at 0. It stays light enough to read every word on it. Meanwhile the leaves drift and the tea darkens.
 - The paper ages second by second through each steep, never a jump.

@@ -38,6 +38,7 @@
   --edge: 24px;
   --paper: var(--paper-fresh);
   --slow: cubic-bezier(0.45, 0, 0.25, 1);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   --settle: cubic-bezier(0.2, 0.75, 0.2, 1);
 
   /* shadcn theme variables, mapped to the same look */
@@ -268,14 +269,69 @@ body {
     translate: 0 var(--from);
   }
 }
-/* the tea list comes in one line after another */
-[data-show='true'] > .tea-line {
-  animation: tea-line 0.6s var(--settle) calc(0.4s + var(--i) * 55ms) both;
+/* the tea list: a hanging scroll. --open unrolls it: the sheet shows down to the lower rod,
+   which carries what's still rolled up. */
+@property --open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
-@keyframes tea-line {
-  from {
-    opacity: 0;
-    translate: 0 14px;
+.tea-scroll {
+  --open: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    --open 0.65s var(--slow) 0.12s,
+    opacity 0.25s linear 0.7s;
+}
+.tea-scroll[data-open='true'] {
+  --open: 1;
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    --open 0.95s var(--slow) 0.4s,
+    opacity 0.3s linear 0.2s;
+}
+/* the mount: darker paper above and below, a thin line where the sheet is pasted on */
+.tea-sheet {
+  padding: 22px 7px;
+  background-color: color-mix(in srgb, var(--paper), var(--stain) 36%);
+  background-image: var(--grain);
+  clip-path: inset(0 0 calc((1 - var(--open)) * 100%) 0);
+}
+.tea-sheet-paper {
+  background-color: color-mix(in srgb, var(--paper), var(--stain) 4%);
+  background-image: var(--grain);
+  box-shadow: inset 0 0 0.9em rgb(110 79 40 / 0.35);
+}
+.tea-rod {
+  top: calc(var(--open) * 100%);
+  transform: translateY(-50%) scaleY(calc(1.7 - var(--open) * 0.7));
+}
+@media (min-width: 1024px) {
+  .tea-sheet {
+    padding: 32px 12px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 759px) {
+  .tea-sheet {
+    padding: 22px 12px;
+  }
+}
+/* a picked tea on its way: its name lands exactly on the real one, which then takes over */
+[data-arriving='true'] .fade[data-show='true'] {
+  transition-delay: 0.9s;
+}
+[data-arriving='true'] .fade-name[data-show='true'] {
+  transition: opacity 0s 0.8s;
+}
+.tea-word {
+  transform-origin: 0 0;
+  animation: tea-word 0s 0.82s forwards;
+}
+@keyframes tea-word {
+  to {
+    visibility: hidden;
   }
 }
 
@@ -474,7 +530,9 @@ body {
   .ware,
   .tilt,
   .tea-level,
-  .lid {
+  .lid,
+  .tea-scroll,
+  .tea-scroll[data-open='true'] {
     transition: none;
   }
   .fade[data-show='false'] {
@@ -484,8 +542,7 @@ body {
   .paint,
   .tick,
   .roll-up,
-  .roll-down,
-  [data-show='true'] > .tea-line {
+  .roll-down {
     animation: none;
   }
   .scroll-enter,

@@ -3,9 +3,10 @@
 // It's alive: leaves, water and steam follow the setup, and Pour drops water in from above.
 // The brush strokes are drawings of their own, so only the light, unfiltered part redraws
 // on every frame.
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { brushOutline, smoothPath } from '@/lib/brush'
-import { approach, clamp, steepProgress, stillMotion, wareLook, POUR_IN_MS } from '@/lib/motion'
+import { TEAS } from '@/data/teas'
+import { approach, clamp, steepProgress, stillMotion, wareLook, LEAF_SIZE, POUR_IN_MS } from '@/lib/motion'
 
 const BOWL = 'M14 58 C 26 62, 34 74, 40 90 C 48 110, 66 120, 84 120 C 108 120, 124 102, 132 80 C 136 70, 142 62, 150 58'
 // [centre line, max width], in painting order
@@ -40,8 +41,11 @@ function Brushed({ id, strokes, cut: [x, y, a, w], paint }) {
 const LEAVES = Array.from({ length: 15 }, (_, i) => i)
 const STEAM = [0, 1, 2]
 
-// stage: 'empty', 'setup', 'steep' or 'rest'. pouredAt: the last tap on Pour, or null after a reload.
-export function Gaiwan({ paint, stage, setup, steep, pouredAt, tipping }) {
+// stage: 'empty', 'setup', 'steep' or 'rest'. tea: its leaves are the ones inside.
+// pouredAt, pickedAt: the last tap on Pour and on a tea, or null after a reload.
+export function Gaiwan({ paint, stage, tea, setup, steep, pouredAt, pickedAt, tipping }) {
+  const [shown, setShown] = useState(tea ?? TEAS[0]) // keeps its leaves while they fade out
+  if (tea && tea !== shown) setShown(tea)
   const latest = useRef(null)
   const water = useRef(null)
   const stream = useRef(null)
@@ -49,7 +53,7 @@ export function Gaiwan({ paint, stage, setup, steep, pouredAt, tipping }) {
   const steam = useRef([])
   const now = useRef({ level: 0, leaves: 0, steam: 0, dark: 0 }) // what's drawn, always moving toward the look
   useEffect(() => {
-    latest.current = { stage, setup, steep, pouredAt }
+    latest.current = { stage, setup, steep, pouredAt, pickedAt }
   })
   useEffect(() => {
     const still = stillMotion()
@@ -58,13 +62,13 @@ export function Gaiwan({ paint, stage, setup, steep, pouredAt, tipping }) {
     const frame = (ms) => {
       const dt = Math.min(0.05, (ms - last) / 1000)
       last = ms
-      const { stage, setup, steep, pouredAt } = latest.current
+      const { stage, setup, steep, pouredAt, pickedAt } = latest.current
       const clock = Date.now()
       const since = pouredAt === null || still ? Infinity : clock - pouredAt
-      const look = wareLook(stage, setup, steepProgress(steep, clock), since)
+      const look = wareLook(stage, setup, steepProgress(steep, clock), since, pickedAt === null || still ? Infinity : clock - pickedAt)
       const n = now.current
       n.level = approach(n.level, look.level, stage === 'rest' ? 0.8 : 5, dt)
-      n.leaves = approach(n.leaves, look.leaves, 5, dt)
+      n.leaves = approach(n.leaves, look.leaves, stage === 'empty' ? 5 : 14, dt)
       n.steam = approach(n.steam, look.steam, 2.5, dt)
       n.dark = approach(n.dark, look.dark, 5, dt)
       const T = still ? 0 : ms / 1000
@@ -114,7 +118,7 @@ export function Gaiwan({ paint, stage, setup, steep, pouredAt, tipping }) {
     }
     id = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(id)
-  }, [stage, setup, pouredAt])
+  }, [stage, setup, pouredAt, pickedAt])
 
   return (
     <div className="relative" aria-hidden="true">
@@ -136,7 +140,11 @@ export function Gaiwan({ paint, stage, setup, steep, pouredAt, tipping }) {
           </g>
           <g fill="var(--ink)">
             {LEAVES.map((i) => (
-              <path key={i} ref={(el) => (leaves.current[i] = el)} d="M-5 0 C -2 -3, 3 -3, 6 0 C 3 2, -2 3, -5 0 Z" opacity="0" />
+              <g key={i} ref={(el) => (leaves.current[i] = el)} opacity="0">
+                <g transform={`scale(${LEAF_SIZE / 32}) translate(-16 -16)`} stroke="var(--ink)" strokeWidth="0">
+                  {shown.leaf}
+                </g>
+              </g>
             ))}
           </g>
         </g>
