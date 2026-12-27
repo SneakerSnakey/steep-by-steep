@@ -6,7 +6,7 @@ import { brushOutline, samplePath } from '@/lib/brush'
 // the pour: the gaiwan tilts and a stream of brush characters and ink drops flows from
 // its rim into a small tea bowl beside it. Coordinates are the gaiwan drawing's own
 // (0..160 wide, 0..140 tall), so it lines up at every screen size.
-const STREAM = 'M151 74 C 164 70, 178 88, 186 124'
+const STREAM = 'M148 89 C 161 84, 177 96, 186 125'
 const CUP = [
   ['M166 126 C 168 142, 178 151, 187 151 C 196 151, 206 142, 208 126', 4.5],
   ['M180 155 C 184 157, 191 157, 195 155', 2.4],

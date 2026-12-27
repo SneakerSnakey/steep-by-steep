@@ -3,6 +3,7 @@ import { PourStream, POUR_MS, Wash } from '@/components/alert'
 import { BrewNote } from '@/components/brew-note'
 import { CloseMark } from '@/components/close-mark'
 import { Gaiwan } from '@/components/gaiwan'
+import { InkWater } from '@/components/ink-water'
 import { Paper } from '@/components/paper'
 import { Scroll } from '@/components/scroll'
 import { PIECES } from '@/data/scrolls'
@@ -15,7 +16,7 @@ import { paperAge, paperColor } from '@/lib/age'
 import { brewCheck } from '@/lib/brew'
 import { playBell } from '@/lib/alert'
 import { createAwake } from '@/lib/awake'
-
+import { LID_OFF_MS } from '@/lib/motion'
 
 // Redraws a few times a second while active; always reads the real clock.
 function useNow(active) {
@@ -51,9 +52,14 @@ function Leaf({ tea }) {
 // the amount in bold, the unit smaller and quieter after a gap, so "6 g" never reads as "69"
 function SliderValue({ text }) {
   const [, num, unit] = text.match(/^(\d+)\s*(.*)$/) ?? [null, text, '']
+  // a changed amount rolls in: from below when it goes up, from above when it goes down
+  const [seen, setSeen] = useState({ num, roll: '' })
+  if (seen.num !== num) setSeen({ num, roll: Number(num) > Number(seen.num) ? 'roll-up' : 'roll-down' })
   return (
     <div className="t-num text-ink">
-      <span className="num-bold">{num}</span>
+      <span key={num} className={`num-bold inline-block ${seen.roll}`}>
+        {num}
+      </span>
       {unit && <span className="unit">{unit}</span>}
     </div>
   )
@@ -89,6 +95,16 @@ export default function App() {
   const awake = useRef(null)
   const [alertAt, setAlertAt] = useState(null) // when the last pour-off alert started
   const lastDiscard = useRef(0)
+  const ware = useRef(null)
+  const [pouredAt, setPouredAt] = useState(null) // the last tap on Pour: the water falls once, never after a reload
+  const [lidOff, setLidOff] = useState(false)
+  const [ringAt, setRingAt] = useState(null) // the last tap on the gaiwan that opened the tea list
+  useEffect(() => {
+    if (!pouredAt) return
+    setLidOff(true)
+    const id = setTimeout(() => setLidOff(false), LID_OFF_MS)
+    return () => clearTimeout(id)
+  }, [pouredAt])
   // the start screen's "tap to brew": once the gaiwan has painted, until the first ever tap
   const [tapped, setTapped] = useState(loadTapped)
   const [hintReady, setHintReady] = useState(false)
@@ -138,6 +154,7 @@ export default function App() {
     awake.current ??= createAwake()
     awake.current.start()
     setAlertAt(null)
+    setPouredAt(Date.now())
     dispatch({ type: 'pour', now: Date.now() })
   }
   const discard = () => {
@@ -153,7 +170,10 @@ export default function App() {
   }
   const tapWare = () => {
     if (canPour(state) && !running) pour()
-    else if (!steeping && !state.listOpen) dispatch({ type: 'openList' })
+    else if (!steeping && !state.listOpen) {
+      setRingAt(Date.now())
+      dispatch({ type: 'openList' })
+    }
   }
 
   // the browser's Back button steps back one screen instead of leaving the site: while
@@ -181,6 +201,10 @@ export default function App() {
       history.back()
     }
   }, [screen, backs])
+
+  // what the gaiwan shows inside, and where its lid is
+  const stage = steeping ? (running ? 'steep' : 'rest') : tea && !state.listOpen ? 'setup' : 'empty'
+  const lid = stage === 'setup' ? 'lifted' : stage === 'steep' && lidOff ? 'off' : alertAt ? 'ajar' : 'on'
 
   const aside = state.listOpen || (Boolean(tea) && !steeping) // gaiwan on the right while choosing
   const started = Boolean(tea) || state.listOpen // past the start screen
@@ -212,12 +236,13 @@ export default function App() {
 
   return (
     <main
-      className="paper-bg relative flex h-full flex-col overflow-hidden bg-paper p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
+      className="paper-bg relative flex h-full flex-col overflow-clip bg-paper p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
       style={{ '--paper': paperColor(age) }}
       data-age={age.toFixed(3)}
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
+      <InkWater steep={state} running={running} ringAt={ringAt} ware={ware} />
       {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={leaving.share} done={false} leaving />}
       {/* a text's meaning waits until the pour-off has played, so it never sits under it */}
       {piece && <Scroll key={pieceKey} piece={piece} share={share} done={!running && !alertAt} />}
@@ -271,12 +296,12 @@ export default function App() {
 
       {/* the timer: top centre, shown only while it counts down */}
       <div
-        className="fade pointer-events-none absolute left-1/2 top-[calc(168px+env(safe-area-inset-top))] z-10 -translate-x-1/2 lg:top-6"
+        className="fade fade-timer pointer-events-none absolute left-1/2 top-[calc(168px+env(safe-area-inset-top))] z-10 lg:top-6"
         data-show={running}
         aria-hidden={!running}
         aria-live="polite"
       >
-        <span className="t-timer block text-ink" data-testid="timer">
+        <span key={left} className="t-timer tick block text-ink" data-testid="timer">
           {left}
         </span>
       </div>
@@ -289,8 +314,8 @@ export default function App() {
             data-show={state.listOpen}
             aria-hidden={!state.listOpen}
           >
-            {TEAS.map((t) => (
-              <li key={t.id}>
+            {TEAS.map((t, i) => (
+              <li key={t.id} className="tea-line" style={{ '--i': i }}>
                 <button
                   className="t-word flex min-h-11 items-center gap-2 whitespace-nowrap text-left text-ink-muted lg:min-h-14 lg:gap-4 short:min-h-11"
                   onClick={() => dispatch({ type: 'pickTea', teaId: t.id })}
@@ -352,13 +377,15 @@ export default function App() {
               <p className="t-word m-0 text-[22px] text-ink-muted lg:text-[28px]">a steep timer for Chinese tea</p>
             </div>
             <button
+              ref={ware}
               className="tilt block"
               data-pouring={Boolean(alertAt)}
+              data-lid={lid}
               data-aside={Boolean(aside)}
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'gaiwan'}
             >
-              <Gaiwan key={started ? "later" : "start"} paint={!started} />
+              <Gaiwan paint={!started} stage={stage} setup={state.setup} steep={state} pouredAt={pouredAt} tipping={Boolean(alertAt)} />
             </button>
             {/* Pour, or on the start screen "tap to brew", in the same spot under the gaiwan */}
             <div className="grid justify-items-center">

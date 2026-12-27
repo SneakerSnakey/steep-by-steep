@@ -25,6 +25,7 @@ Pick your Chinese tea, tap once, and know when to pour: a steep timer worked out
 - The 8 teas and their base times: `src/data/teas.jsx`
 - Calligraphy: pieces in `src/data/scrolls.js`, picking and writing pace in `src/lib/scrolls.js`, drawing in `src/components/scroll.jsx`
 - Paper aging: `src/lib/age.js` and `src/components/paper.jsx`; pour-off: `src/components/alert.jsx`
+- Moving parts: what they should look like in `src/lib/motion.js`; gaiwan with leaves, water, steam and the pour in `src/components/gaiwan.jsx`; the ink countdown (WebGL) in `src/components/ink-water.jsx`; brush sliders in `src/components/ui/slider.jsx`
 
 ## Working habits
 - Check screens in Playwright at phone (390px) and laptop (1280px) widths, with zero console errors.

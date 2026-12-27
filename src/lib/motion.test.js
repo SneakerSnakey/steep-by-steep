@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest'
+import { approach, inkSpread, steepProgress, wareLook } from './motion'
+
+const setup = { grams: 6, ml: 150, temp: 90 }
+const steep = { steep: 1, startedAt: 1000, endsAt: 11000 }
+
+describe('motion', () => {
+  it('follows the steep from the tap to 0', () => {
+    expect(steepProgress({ steep: 0, startedAt: null, endsAt: null }, 5000)).toBe(0)
+    expect(steepProgress(steep, 1000)).toBe(0)
+    expect(steepProgress(steep, 6000)).toBe(0.5)
+    expect(steepProgress(steep, 99000)).toBe(1)
+  })
+  it('spreads the ink further all the way to 0', () => {
+    expect(inkSpread(0)).toBeLessThan(0.1)
+    expect(inkSpread(0.5)).toBeGreaterThan(inkSpread(0.2))
+    expect(inkSpread(1)).toBeGreaterThan(0.75)
+  })
+  it('shows the setup in the gaiwan', () => {
+    const a = wareLook('setup', setup, 0, 0)
+    expect(a.leaves).toBe(6)
+    expect(wareLook('setup', { ...setup, ml: 300 }, 0, 0).level).toBeGreaterThan(a.level)
+    expect(wareLook('setup', { ...setup, temp: 100 }, 0, 0).steam).toBeGreaterThan(a.steam)
+  })
+  it('is empty before a tea is picked, and keeps only the leaves between steeps', () => {
+    expect(wareLook('empty', setup, 0, 0)).toMatchObject({ level: 0, leaves: 0, steam: 0 })
+    expect(wareLook('rest', setup, 1, 60000)).toMatchObject({ level: 0, leaves: 6, steam: 0 })
+  })
+  it('fills only once the water has fallen in', () => {
+    expect(wareLook('steep', setup, 0, 100).level).toBe(0)
+    expect(wareLook('steep', setup, 0.2, 3000).level).toBe(wareLook('setup', setup, 0, 0).level)
+  })
+  it('settles at the same speed at any frame rate', () => {
+    const once = approach(0, 1, 4, 0.1)
+    expect(approach(approach(0, 1, 4, 0.05), 1, 4, 0.05)).toBeCloseTo(once)
+  })
+})

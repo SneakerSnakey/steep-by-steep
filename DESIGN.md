@@ -31,10 +31,10 @@ A sheet of old kraft paper with one gaiwan brushed on it in sumi ink, and lots o
 ## Colors
 
 - **Paper (paper-fresh to paper-aged):** the whole background. Steep 1 of a new tea is paper-fresh; each steep yellows it one even step, reaching paper-aged at steep 8 and staying there. It's the only thing that shows which steep you're on.
-- **Ink:** the gaiwan, the "Pick your tea" title, the tea list's leaves, slider values, the timer, every button's word or ✕ on its slip, and the slider lines and thumbs. Never used as a background, except the pour-off alert's brief ink wash.
+- **Ink:** the gaiwan, the "Pick your tea" title, the tea list's leaves, slider values, the timer, every button's word or ✕ on its slip, and the slider lines and thumbs. Never used as a background, except the ink in water that spreads while the tea steeps, and the pour-off alert's brief ink wash.
 - **Ink-muted:** both words of the tea name, the tea names in the tea list and a calligraphy text's meaning. The tea name stays quiet so the buttons lead.
 - **Slip:** only for buttons. Always the paper's own color mixed with 10% stain (#C2AC8D on fresh paper), with the same fine grain as the paper and worn, darker edges like the paper's own, so slips age with the paper steep by steep. Each button sits on a slip: a small torn piece of slightly darker paper laid on the main paper, with ragged edges and a slight tilt. Never for the tea name, notes or any text you can't tap.
-- **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges) and the slips' tint and worn edges. Never for text or the drawing.
+- **Wear and stain:** only for the paper's own marks (scratches, age spots, cup rings, darker worn edges) and the slips' tint and worn edges. Stain is also the tea inside the gaiwan, pale when it's poured and darker as it steeps. Never for text or the brush strokes.
 - **Seal (red):** only for the brew check's warning: 小心 ("be careful") in brush characters next to its note line (like "100° will burn green tea, so try 80°"). Half-strength red when the brew is good (not critical, but not normal), full red at issues (bad, but you can try), and a red seal stamp with paper-colored characters when it ruins the tea. Nothing when the brew is perfect. The note's words are ink at about 70% and its numbers full ink, so the values stand out. Never for decoration, buttons, the tea name or normal text.
 - **Pour-off alert:** at 0, the gaiwan tips toward a small brushed tea bowl beside it and pours a stream of brush characters (茶 tea, 香 aroma, 清 clear, 和 harmony, 静 calm, 水 water) with ink drops between them into the bowl, while a soft ink wash darkens the whole paper to about 40% and clears, twice. Ink only, no new color.
 - No other colors.
@@ -53,7 +53,8 @@ Two brush fonts. Yuji Boku for words: formal Japanese ink brush. Nanum Brush Scr
   - "Pour" and "tap to brew" sit on a slip under the gaiwan, centred.
   - The tea list stays as words with leaves, with no slips: it's a list to pick from.
 - No boxes, cards, borders, drop shadows or rounded corners. Everything else sits straight on the paper, and a slip is paper on paper, not a box.
-- Sliders are a thin ink line with a small round ink thumb.
+- Sliders are a thin ink line with one brush stroke painted over it up to a round blot of ink. The stroke gets thicker as the value grows.
+- The gaiwan shows the setup: leaves for the grams, the water's height for the ml, steam for the temperature. The lid is lifted while you set up.
 
 ## Icons
 
@@ -61,12 +62,20 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 
 ## Motion
 
-- The gaiwan paints itself stroke by stroke, left to right, on the start screen.
+Ink and water move; paper doesn't. Everything glides from one place to the next, nothing just appears.
+
+- The gaiwan paints itself stroke by stroke, left to right, on the start screen. After that it's one object that never leaves: it glides and resizes from screen to screen.
+- A tap on it spreads one thin ring of ink across the paper as the tea list opens.
+- Words come in from slightly below and out of a soft blur, like ink settling. The tea list comes in one line after another.
+- Setting up: the slider's stroke follows the finger and bends a little, then settles. Leaves drop in, the water rises or falls and the steam thickens as the values change. A changed amount rolls up or down.
+- Pour: the lid slides aside and the water falls in one brush stroke, then the lid closes. The timer counts from the tap and appears once the water is in.
+- **Ink in water** is the countdown: while the tea steeps, ink spreads slowly from the gaiwan and has filled the whole screen at 0. It stays light enough to read every word on it. Meanwhile the leaves drift and the tea darkens.
 - The paper ages second by second through each steep, never a jump.
-- On phone, while the tea steeps, the gaiwan settles to the bottom of the screen like a tea table, and the calligraphy hangs above it, sized to fit the space (slower 0.9 s slide).
-- While the tea steeps, one calligraphy piece writes itself in faint ink (about 30%) on the right. Drawings paint stroke by stroke over the whole steep, finishing just before 0. Texts write one character about every second, top to bottom and right to left, then stay. At 0, after the pour-off, a text's meaning fades in centred under it in ink-muted words; drawings have no words. Characters come from Yuji Boku.
-- At 0: the pour and the ink wash play together, with one soft bell.
-- Slow and calm only: no bounces, springs or wobbles.
+- On phone, while the tea steeps, the gaiwan settles to the bottom of the screen like a tea table, and the calligraphy hangs above it, sized to fit the space.
+- While the tea steeps, one calligraphy piece writes itself on the right, in ink at about 70% so it stands out from the ink in the water. Drawings paint stroke by stroke over the whole steep, finishing just before 0. Texts soak into the paper one character about every second, top to bottom and right to left, then stay. At 0, after the pour-off, a text's meaning fades in centred under it in ink-muted words; drawings have no words. Characters come from Yuji Boku.
+- At 0: the gaiwan tips and empties, the pour and the ink wash play together with one soft bell, and the ink in the water clears.
+- Slow and calm: only the slider's stroke may bend, and nothing bounces.
+- With "reduce motion" on, the ink still spreads as the countdown, and the pour-off at 0 still plays, but nothing else drifts, bends or blurs.
 
 ## Do's and don'ts
 
@@ -77,5 +86,5 @@ None. The gaiwan, the tea leaf silhouettes and the words carry everything. Leaf 
 - Do keep the strokes unfinished: cuts and dry ends are part of the look.
 - Don't add a second drawing style: no thin even pen lines, no clean geometric shapes.
 - Do save the red seal for warnings, so it means something when it appears.
-- Don't add any other accent color, gradient, glow or shadow; the wear marks and worn edges of the paper and its slips are the only shading.
+- Don't add any other accent color, gradient, glow or shadow; the paper's wear marks, the worn edges and the ink in the water are the only shading.
 - Don't use emoji, icon sets, white or gray backgrounds, or purple and indigo.

@@ -52,7 +52,7 @@ function Text({ piece, shares, done, leaving }) {
             {[...col].map((ch, j) => {
               const s = shares[n++]
               return (
-                <span key={j} className="scroll-char block" style={{ clipPath: `inset(0 0 ${((1 - s) * 100).toFixed(1)}% 0)` }}>
+                <span key={j} className="scroll-char block" data-soaking={s > 0 && s < 1} style={{ '--soak': s.toFixed(3) }}>
                   {ch}
                 </span>
               )

@@ -38,6 +38,7 @@
   --edge: 24px;
   --paper: var(--paper-fresh);
   --slow: cubic-bezier(0.45, 0, 0.25, 1);
+  --settle: cubic-bezier(0.2, 0.75, 0.2, 1);
 
   /* shadcn theme variables, mapped to the same look */
   --radius: 0;
@@ -217,7 +218,11 @@ body {
 
 /* one rhythm for every change: the old thing fades out, then the new one fades in */
 .fade {
-  transition: opacity 0.45s var(--slow);
+  translate: var(--fade-x, 0) 0;
+  transition:
+    opacity 0.45s var(--slow),
+    translate 0.7s var(--settle),
+    filter 0.45s var(--slow);
 }
 .fade[data-show='true'] {
   transition-delay: 0.45s;
@@ -225,6 +230,53 @@ body {
 .fade[data-show='false'] {
   opacity: 0;
   pointer-events: none;
+  /* it comes in from slightly below, out of a soft blur, like ink settling */
+  translate: var(--fade-x, 0) 12px;
+  filter: blur(5px);
+}
+/* the timer is centred, and waits for the water to fall past it (it counts from the tap) */
+.fade-timer {
+  --fade-x: -50%;
+}
+.fade-timer[data-show='true'] {
+  transition-delay: 1.15s;
+}
+/* each second settles into the paper */
+.tick {
+  animation: tick 0.42s ease-out;
+}
+@keyframes tick {
+  from {
+    opacity: 0.3;
+    filter: blur(6px);
+  }
+}
+/* a changed amount rolls to its new number */
+.roll-up,
+.roll-down {
+  animation: roll 0.19s var(--settle);
+}
+.roll-up {
+  --from: 34%;
+}
+.roll-down {
+  --from: -34%;
+}
+@keyframes roll {
+  from {
+    opacity: 0.1;
+    translate: 0 var(--from);
+  }
+}
+/* the tea list comes in one line after another */
+[data-show='true'] > .tea-line {
+  animation: tea-line 0.6s var(--settle) calc(0.4s + var(--i) * 55ms) both;
+}
+@keyframes tea-line {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
 }
 
 /* the gaiwan sliding aside for the tea list and sliders, back to centre for steeping */
@@ -278,13 +330,27 @@ body {
   }
 }
 .scroll-ink {
-  opacity: 0.3;
+  opacity: 0.7; /* it has to stand out from the ink in the water */
 }
 .scroll-brush {
   transition: stroke-dashoffset 0.25s linear;
 }
+/* a character soaks in from its top right corner, soft at the wet edge */
+@property --soak {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
 .scroll-char {
-  transition: clip-path 0.25s linear;
+  --soaked: linear-gradient(200deg, #000 calc(var(--soak) * 135% - 35%), transparent calc(var(--soak) * 135%));
+  -webkit-mask-image: var(--soaked);
+  mask-image: var(--soaked);
+  transition:
+    --soak 0.25s linear,
+    filter 0.4s linear;
+}
+.scroll-char[data-soaking='true'] {
+  filter: blur(1.2px);
 }
 .scroll-leave {
   animation: scroll-leave 0.45s ease forwards;
@@ -334,7 +400,38 @@ body {
   transition: transform 0.7s var(--slow), width 0.9s var(--slow);
 }
 .tilt[data-pouring='true'] {
-  transform: rotate(14deg);
+  transform: rotate(26deg);
+}
+/* the tea stays level while the gaiwan tips */
+.tea-level {
+  transform-box: view-box;
+  transform-origin: 84px 84px;
+  transition: transform 0.7s var(--slow);
+}
+.tea-level[data-tipping='true'] {
+  transform: rotate(-26deg);
+}
+/* the lid: lifted while setting up, aside while the water falls in, ajar while it pours off */
+.lid {
+  transform-origin: 50% 36%;
+  transition: transform 0.75s var(--slow);
+}
+[data-lid='lifted'] > div > .lid {
+  transform: translate(7%, -20%) rotate(12deg);
+}
+[data-lid='off'] > div > .lid {
+  transform: translate(48%, -28%) rotate(18deg);
+  transition-duration: 0.4s;
+}
+[data-lid='ajar'] > div > .lid {
+  transform: translate(-3%, -6%) rotate(-5deg);
+}
+.slider-thumb {
+  outline: none;
+}
+.slider-thumb:focus-visible {
+  outline: 1.5px dashed var(--ink-muted);
+  outline-offset: 5px;
 }
 /* on phones the gaiwan is big in the middle and smaller beside the tea list and sliders */
 /* its real size changes (not just how it looks), so its tap area never covers the sliders */
@@ -374,10 +471,21 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .fade,
-  .ware {
+  .ware,
+  .tilt,
+  .tea-level,
+  .lid {
     transition: none;
   }
-  .paint {
+  .fade[data-show='false'] {
+    translate: var(--fade-x, 0) 0;
+    filter: none;
+  }
+  .paint,
+  .tick,
+  .roll-up,
+  .roll-down,
+  [data-show='true'] > .tea-line {
     animation: none;
   }
   .scroll-enter,

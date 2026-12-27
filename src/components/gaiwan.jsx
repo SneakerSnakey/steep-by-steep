@@ -1,38 +1,152 @@
 // The gaiwan (DESIGN.md, Z1): tapered sumi brush strokes, closed lid inside a flared rim,
 // bowl deeper on the left, two cuts where the brush lifted. Paints itself stroke by stroke.
-import { useMemo } from 'react'
-import { brushOutline } from '@/lib/brush'
+// It's alive: leaves, water and steam follow the setup, and Pour drops water in from above.
+// The brush strokes are drawings of their own, so only the light, unfiltered part redraws
+// on every frame.
+import { useEffect, useRef } from 'react'
+import { brushOutline, smoothPath } from '@/lib/brush'
+import { approach, clamp, steepProgress, stillMotion, wareLook, POUR_IN_MS } from '@/lib/motion'
 
-const STROKES = [
-  // [centre line, max width], in painting order
-  ['M14 58 C 26 62, 34 74, 40 90 C 48 110, 66 120, 84 120 C 108 120, 124 102, 132 80 C 136 70, 142 62, 150 58', 9], // bowl
-  ['M34 58 C 48 38, 104 32, 128 54', 7], // lid
-  ['M74 38 C 74 30, 86 29, 86 37', 6], // knob
-  ['M66 126 C 76 130, 94 130, 104 125', 4.5], // foot
-]
+const BOWL = 'M14 58 C 26 62, 34 74, 40 90 C 48 110, 66 120, 84 120 C 108 120, 124 102, 132 80 C 136 70, 142 62, 150 58'
+// [centre line, max width], in painting order
+const BODY = [
+  [BOWL, 9, 0],
+  ['M66 126 C 76 130, 94 130, 104 125', 4.5, 3], // foot, painted last
+].map(([d, w, i]) => [brushOutline(d, w), i])
+const LID = [
+  ['M34 58 C 48 38, 104 32, 128 54', 7, 1],
+  ['M74 38 C 74 30, 86 29, 86 37', 6, 2], // knob
+].map(([d, w, i]) => [brushOutline(d, w), i])
 // cuts: thin slanted gaps of paper, [x, y, angle, width]
-const CUTS = [
-  [118, 44, 30, 3],
-  [130, 86, 20, 3],
-]
+const LID_CUT = [118, 44, 30, 3]
+const BODY_CUT = [130, 86, 20, 3]
 
-export function Gaiwan({ paint = true }) {
-  const shapes = useMemo(() => STROKES.map(([d, w]) => brushOutline(d, w)), [])
+function Brushed({ id, strokes, cut: [x, y, a, w], paint }) {
   return (
-    <svg viewBox="0 0 160 140" className="block w-full overflow-visible" aria-hidden="true">
-      <defs>
-        <mask id="gaiwan-cuts">
-          <rect x="-20" y="-20" width="200" height="180" fill="#fff" />
-          {CUTS.map(([x, y, a, w]) => (
-            <rect key={`${x}-${y}`} x={x - w / 2} y={y - 22} width={w} height={44} fill="#000" transform={`rotate(${a} ${x} ${y})`} />
-          ))}
-        </mask>
-      </defs>
-      <g mask="url(#gaiwan-cuts)" filter="url(#dry-brush)" fill="var(--ink)">
-        {shapes.map((d, i) => (
+    <>
+      <mask id={id} maskUnits="userSpaceOnUse" x="-20" y="-20" width="200" height="180">
+        <rect x="-20" y="-20" width="200" height="180" fill="#fff" />
+        <rect x={x - w / 2} y={y - 22} width={w} height={44} fill="#000" transform={`rotate(${a} ${x} ${y})`} />
+      </mask>
+      <g mask={`url(#${id})`} filter="url(#dry-brush)" fill="var(--ink)">
+        {strokes.map(([d, i]) => (
           <path key={i} d={d} className={paint ? 'paint' : undefined} style={{ animationDelay: `${0.2 + i * 0.55}s` }} />
         ))}
       </g>
-    </svg>
+    </>
+  )
+}
+
+const LEAVES = Array.from({ length: 15 }, (_, i) => i)
+const STEAM = [0, 1, 2]
+
+// stage: 'empty', 'setup', 'steep' or 'rest'. pouredAt: the last tap on Pour, or null after a reload.
+export function Gaiwan({ paint, stage, setup, steep, pouredAt, tipping }) {
+  const latest = useRef(null)
+  const water = useRef(null)
+  const stream = useRef(null)
+  const leaves = useRef([])
+  const steam = useRef([])
+  const now = useRef({ level: 0, leaves: 0, steam: 0, dark: 0 }) // what's drawn, always moving toward the look
+  useEffect(() => {
+    latest.current = { stage, setup, steep, pouredAt }
+  })
+  useEffect(() => {
+    const still = stillMotion()
+    let id
+    let last = performance.now()
+    const frame = (ms) => {
+      const dt = Math.min(0.05, (ms - last) / 1000)
+      last = ms
+      const { stage, setup, steep, pouredAt } = latest.current
+      const clock = Date.now()
+      const since = pouredAt === null || still ? Infinity : clock - pouredAt
+      const look = wareLook(stage, setup, steepProgress(steep, clock), since)
+      const n = now.current
+      n.level = approach(n.level, look.level, stage === 'rest' ? 0.8 : 5, dt)
+      n.leaves = approach(n.leaves, look.leaves, 5, dt)
+      n.steam = approach(n.steam, look.steam, 2.5, dt)
+      n.dark = approach(n.dark, look.dark, 5, dt)
+      const T = still ? 0 : ms / 1000
+
+      const y = 120 - n.level * 56
+      let d = `M-40 170 V${y}`
+      for (let i = 0; i <= 24; i++) d += ` L${i * 10 - 40} ${(y + Math.sin(i * 0.75 + T * 2.6) * 1.3 + Math.sin(i * 0.4 - T * 1.7)).toFixed(1)}`
+      water.current.setAttribute('d', d + ' V170 Z')
+      water.current.setAttribute('opacity', n.level > 0.02 ? (0.26 + n.dark * 0.42).toFixed(2) : '0')
+
+      leaves.current.forEach((el, i) => {
+        const a = i * 2.4 + T * (0.3 + (i % 3) * 0.08)
+        const reach = 17 + n.level * 12 // spread flat on the bottom when dry
+        const lx = 84 + Math.cos(a) * reach * (0.5 + (i % 4) / 5)
+        const ly = 112 - n.level * 15 + Math.sin(a * 1.3) * n.level * 11 - (i % 3) * 3
+        el.setAttribute('opacity', clamp(n.leaves - i).toFixed(2))
+        el.setAttribute('transform', `translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${((((i * 47) % 180) - 90 + Math.sin(a) * 30) * clamp(0.2 + n.level * 2)).toFixed(0)}) scale(${(0.8 + n.dark * 0.4).toFixed(2)})`)
+      })
+
+      steam.current.forEach((el, i) => {
+        const o = n.steam * (0.2 + 0.08 * Math.sin(T * 1.1 + i * 2))
+        el.setAttribute('opacity', o.toFixed(2))
+        if (o < 0.01) return
+        const pts = Array.from({ length: 10 }, (_, j) => {
+          const u = j / 9
+          return [60 + i * 21 + Math.sin(u * 5 - T * 1.5 + i * 1.9) * (2 + u * 9), 26 - u * (30 + n.steam * 40) - (i % 2) * 6]
+        })
+        el.setAttribute('d', brushOutline(smoothPath(pts), 2 + n.steam * 3.4, 20))
+      })
+
+      // the water: one stroke that falls from above the screen, then its tail follows it down
+      const p = since / POUR_IN_MS
+      const ease = (t) => ((t = clamp(t)), t * t * (3 - 2 * t))
+      const top = -900
+      const from = top + (104 - top) * ease((p - 0.6) / 0.34)
+      const to = top + (104 - top) * ease((p - 0.14) / 0.34)
+      stream.current.setAttribute(
+        'd',
+        stage === 'steep' && p < 1 && to - from > 3
+          ? brushOutline(`M86 ${from} C 82 ${from + (to - from) * 0.35}, 88 ${from + (to - from) * 0.7}, 83 ${to}`, 9, 30)
+          : 'M0 0',
+      )
+      // nothing to move on the start screen and the tea list: stop once it has emptied
+      const quiet = stage === 'empty' && n.level < 0.01 && n.leaves < 0.01 && n.steam < 0.01
+      const settled = still && ['level', 'leaves', 'steam', 'dark'].every((k) => Math.abs(n[k] - look[k]) < 0.004) && stage !== 'steep'
+      if (!quiet && !settled) id = requestAnimationFrame(frame)
+    }
+    id = requestAnimationFrame(frame)
+    return () => cancelAnimationFrame(id)
+  }, [stage, setup, pouredAt])
+
+  return (
+    <div className="relative" aria-hidden="true">
+      <svg viewBox="0 0 160 140" className="block w-full overflow-visible">
+        <defs>
+          <clipPath id="gaiwan-inside">
+            <path d={`${BOWL} Z`} />
+          </clipPath>
+        </defs>
+        <g fill="var(--ink)">
+          {STEAM.map((i) => (
+            <path key={i} ref={(el) => (steam.current[i] = el)} opacity="0" />
+          ))}
+        </g>
+        <path ref={stream} fill="var(--ink)" />
+        <g clipPath="url(#gaiwan-inside)">
+          <g className="tea-level" data-tipping={tipping}>
+            <path ref={water} fill="var(--stain)" opacity="0" data-testid="water" />
+          </g>
+          <g fill="var(--ink)">
+            {LEAVES.map((i) => (
+              <path key={i} ref={(el) => (leaves.current[i] = el)} d="M-5 0 C -2 -3, 3 -3, 6 0 C 3 2, -2 3, -5 0 Z" opacity="0" />
+            ))}
+          </g>
+        </g>
+      </svg>
+      <svg viewBox="0 0 160 140" className="absolute inset-0 block w-full overflow-visible">
+        <Brushed id="gaiwan-cut-body" strokes={BODY} cut={BODY_CUT} paint={paint} />
+      </svg>
+      <svg viewBox="0 0 160 140" className="lid absolute inset-0 block w-full overflow-visible">
+        <Brushed id="gaiwan-cut-lid" strokes={LID} cut={LID_CUT} paint={paint} />
+      </svg>
+    </div>
   )
 }
