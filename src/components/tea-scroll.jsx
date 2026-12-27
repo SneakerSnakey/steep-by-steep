@@ -4,9 +4,9 @@ import { useRef } from 'react'
 import { TEAS } from '@/data/teas'
 import { brushOutline } from '@/lib/brush'
 
-export function Leaf({ tea, className }) {
+export function Leaf({ tea, className, ...rest }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" filter="url(#dry-brush)" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className={className} fill="var(--ink)" stroke="var(--ink)" strokeWidth="0" filter="url(#dry-brush)" aria-hidden="true" {...rest}>
       {tea.leaf}
     </svg>
   )
@@ -25,14 +25,27 @@ function Rod({ className }) {
   )
 }
 
-// picked: the tea now on its way to the gaiwan; its ink has left the scroll.
+// a full moon of pale tea, with the leaf on it
+function Moon({ tea, gone }) {
+  return (
+    <span className="tea-moon">
+      <svg viewBox="0 0 40 40" className="col-start-1 row-start-1 size-full overflow-visible" filter="url(#dry-brush)" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="var(--stain)" fillOpacity="0.34" />
+      </svg>
+      <Leaf tea={tea} data-from className="relative col-start-1 row-start-1 size-[66%] overflow-visible" style={gone} />
+    </span>
+  )
+}
+
+// picked: the tea now on its way to the gaiwan; its ink has left the scroll and only its moon stays.
 // onPick also gets where its leaf and words were, so they can fly from exactly there.
 export function TeaScroll({ open, picked, onPick }) {
   const root = useRef(null)
   const pick = (tea, e) => {
     const box = (el) => el.getBoundingClientRect()
-    onPick(tea, { leaf: box(e.currentTarget.querySelector('svg')), words: [...e.currentTarget.querySelectorAll('[data-word]')].map(box) })
+    onPick(tea, { leaf: box(e.currentTarget.querySelector('[data-from]')), words: [...e.currentTarget.querySelectorAll('[data-word]')].map(box) })
   }
+  const gone = (t) => (picked === t.id ? { visibility: 'hidden' } : undefined)
   return (
     <div ref={root} className="tea-scroll absolute inset-0 flex items-center" data-open={open} aria-hidden={!open}>
       <div className="relative -ml-3 lg:ml-1">
@@ -42,17 +55,16 @@ export function TeaScroll({ open, picked, onPick }) {
           ))}
         </svg>
         <div className="tea-sheet">
-          <ul className="tea-sheet-paper m-0 flex list-none flex-col gap-1 px-3.5 py-0 lg:px-8 short:gap-0">
+          <ul className="tea-sheet-paper m-0 flex list-none flex-col py-0 pl-1 pr-1.5 lg:px-6">
             {TEAS.map((t) => (
               <li key={t.id}>
                 <button
-                  className="t-word flex min-h-11 w-full items-center gap-2 whitespace-nowrap text-left text-ink-muted lg:min-h-13 lg:gap-4 short:min-h-11"
-                  style={{ visibility: picked === t.id ? 'hidden' : undefined }}
+                  className="tea-row t-word flex w-full items-center gap-1.5 whitespace-nowrap text-left text-ink lg:gap-4"
                   onClick={(e) => pick(t, e)}
                   tabIndex={open ? 0 : -1}
                 >
-                  <Leaf tea={t} className="size-6 shrink-0 overflow-visible lg:size-11" />
-                  <span>
+                  <Moon tea={t} gone={gone(t)} />
+                  <span style={gone(t)}>
                     {t.name.split(' ').map((w, i) => (
                       <span key={w}>
                         {i > 0 && ' '}

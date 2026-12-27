@@ -17,7 +17,7 @@ export function TeaFlight({ at, tea, grams, from, name, ware }) {
       const b = targets[i].getBoundingClientRect()
       Object.assign(el.style, { left: `${b.left}px`, top: `${b.top}px` })
       running.push(
-        el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.height / b.height})` }, { transform: 'none' }], {
+        el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.height / b.height})`, color: 'var(--ink)' }, { transform: 'none' }], {
           duration: NAME_FLIGHT_MS,
           easing: 'cubic-bezier(0.5, 0, 0.15, 1)',
           fill: 'both',
