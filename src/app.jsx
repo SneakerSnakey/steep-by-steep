@@ -9,17 +9,19 @@ import { Paper } from '@/components/paper'
 import { Scroll } from '@/components/scroll'
 import { TeaFlight } from '@/components/tea-flight'
 import { TeaScroll } from '@/components/tea-scroll'
-import { PIECES } from '@/data/scrolls'
-import { piecesFor, writtenShare } from '@/lib/scrolls'
+import { pieceById } from '@/data/scrolls'
+import { writtenShare } from '@/lib/scrolls'
 import { Slider } from '@/components/ui/slider'
 import { teaById, GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
-import { loadSetup, saveSetup, loadSession, saveSession, loadTapped, saveTapped } from '@/lib/storage'
+import { loadSetup, saveSetup, loadSession, saveSession, loadTapped, saveTapped, loadQuiet, saveQuiet } from '@/lib/storage'
 import { reduce, canPour, canDiscard, canFinish, isRunning, secondsLeft, resume, toSaved } from '@/lib/session'
 import { paperAge, paperColor } from '@/lib/age'
 import { brewCheck } from '@/lib/brew'
-import { playBell } from '@/lib/alert'
+import { createSound } from '@/lib/sound'
 import { createAwake } from '@/lib/awake'
 import { flightEndsAt, LID_OFF_MS, stillMotion } from '@/lib/motion'
+
+const ANYWHERE_MS = 3400 // the gaiwan has painted itself by 2.4 s
 
 // Redraws a few times a second while active; always reads the real clock.
 function useNow(active) {
@@ -86,7 +88,8 @@ export default function App() {
   const steeping = state.steep > 0
   const left = secondsLeft(state, now)
   const age = paperAge(state, now)
-  const sound = useRef(null)
+  const [sound] = useState(createSound)
+  const [quiet, setQuiet] = useState(loadQuiet)
   const awake = useRef(null)
   const [alertAt, setAlertAt] = useState(null) // when the last pour-off alert started
   const lastDiscard = useRef(0)
@@ -108,6 +111,9 @@ export default function App() {
     const id = setTimeout(() => setLidOff(false), LID_OFF_MS)
     return () => clearTimeout(id)
   }, [pouredAt])
+  useEffect(() => {
+    if (state.listOpen) sound.prepare()
+  }, [state.listOpen, sound])
   // the start screen's "tap to brew": once the gaiwan has painted, until the first ever tap
   const [tapped, setTapped] = useState(loadTapped)
   const [hintReady, setHintReady] = useState(false)
@@ -128,10 +134,15 @@ export default function App() {
     if (ms <= 0) return
     const id = setTimeout(() => {
       setAlertAt(Date.now())
-      playBell(sound.current)
+      sound.pourOff()
+      sound.bell()
     }, ms + 20)
     return () => clearTimeout(id)
-  }, [state.endsAt])
+  }, [state.endsAt, sound])
+  useEffect(() => {
+    sound.setQuiet(quiet)
+    saveQuiet(quiet)
+  }, [quiet, sound])
 
   // the alert clears itself after its two plays
   useEffect(() => {
@@ -145,8 +156,10 @@ export default function App() {
   useEffect(() => saveSession(toSaved(state)), [state.teaId, state.pours, state.setup])
   // the screen may sleep again once the session ends (finish, or discarding steep 1)
   useEffect(() => {
-    if (state.steep === 0) awake.current?.stop()
-  }, [state.steep])
+    if (state.steep > 0) return
+    awake.current?.stop()
+    sound.stopNature()
+  }, [state.steep, sound])
 
   const setSetup = (part) => dispatch({ type: 'setSetup', setup: part })
   const pickTea = (t, from) => {
@@ -158,9 +171,9 @@ export default function App() {
   }
   const pour = () => {
     // sound and screen-awake can only be switched on from a tap, so Pour does it
-    const Ctx = globalThis.AudioContext || globalThis.webkitAudioContext
-    if (!sound.current && Ctx) sound.current = new Ctx()
-    sound.current?.resume?.()
+    sound.unlock()
+    sound.pourIn()
+    sound.startNature()
     awake.current ??= createAwake()
     awake.current.start()
     setAlertAt(null)
@@ -189,6 +202,19 @@ export default function App() {
   // the browser's Back button steps back one screen instead of leaving the site: while
   // you're past the start screen, one extra history entry sits on top to catch it
   const screen = steeping ? 'steep' : state.listOpen ? 'list' : state.teaId ? 'setup' : 'start'
+  // the start screen: a second after the gaiwan has painted itself, a tap anywhere opens the tea list
+  const [anywhere, setAnywhere] = useState(false)
+  useEffect(() => {
+    if (screen !== 'start') return
+    const id = setTimeout(() => setAnywhere(true), ANYWHERE_MS)
+    return () => {
+      clearTimeout(id)
+      setAnywhere(false)
+    }
+  }, [screen])
+  const tapAnywhere = (e) => {
+    if (anywhere && screen === 'start' && !e.target.closest('button')) tapWare()
+  }
   const guard = useRef(false)
   const [backs, setBacks] = useState(0)
   useEffect(() => {
@@ -226,8 +252,7 @@ export default function App() {
   const showDiscard = canDiscard(state)
   const showFinish = canFinish(state, now)
   // this steep's calligraphy, and the last one fading out for a moment after Pour
-  const picks = piecesFor(state.pours)
-  const piece = steeping ? PIECES[picks.at(-1)] : null
+  const piece = steeping ? pieceById(state.pours.at(-1).piece) : null
   const pieceKey = piece ? `${state.steep}-${piece.id}` : null
   const share = piece ? writtenShare(state, now, piece) : 0
   const shownPiece = useRef(null)
@@ -247,14 +272,21 @@ export default function App() {
 
   return (
     <main
-      className="paper-bg relative flex h-full flex-col overflow-clip bg-paper p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
+      className="paper-bg relative h-full overflow-clip bg-paper"
       style={{ '--paper': paperColor(age) }}
       data-age={age.toFixed(3)}
       data-arriving={Boolean(flight)}
+      data-anywhere={anywhere}
+      onClick={tapAnywhere}
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
       <InkWater steep={state} running={running} ringAt={ringAt} ware={ware} />
+      {/* the paper fills any screen; everything on it stays together in the middle of a very wide one */}
+      <div
+        data-stage
+        className="relative mx-auto flex h-full max-w-[1280px] flex-col p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
+      >
       {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={leaving.share} done={false} leaving />}
       {/* a text's meaning waits until the pour-off has played, so it never sits under it */}
       {piece && <Scroll key={pieceKey} piece={piece} share={share} done={!running && !alertAt} />}
@@ -304,6 +336,17 @@ export default function App() {
         onClick={finish}
       >
         <CloseMark />
+      </button>
+
+      {/* sound: from the first Pour on, when there's something to hear */}
+      <button
+        className="t-word slip slip-right fade absolute right-0 top-[calc(76px+env(safe-area-inset-top))] z-20 lg:top-auto lg:bottom-8"
+        data-show={steeping}
+        aria-hidden={!steeping}
+        tabIndex={steeping ? 0 : -1}
+        onClick={() => setQuiet((q) => !q)}
+      >
+        {quiet ? 'unmute' : 'mute'}
       </button>
 
       {/* the timer: top centre, shown only while it counts down */}
@@ -406,6 +449,7 @@ export default function App() {
           </div>
         </div>
       </section>
+      </div>
       {flying && <TeaFlight key={flight.at} at={flight.at} tea={tea} grams={flight.grams} from={flight.from} name={name} ware={ware} />}
       {alertAt && <Wash key={alertAt} />}
     </main>

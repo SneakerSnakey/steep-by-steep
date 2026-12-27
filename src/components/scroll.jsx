@@ -7,7 +7,7 @@ import { unitShares, unitsOf } from '@/lib/scrolls'
 function Drawing({ piece, shares }) {
   const outlines = useMemo(() => piece.strokes.map((s) => brushOutline(s.d, s.w)), [piece])
   return (
-    <svg viewBox="0 0 100 130" className="block h-full max-w-full overflow-visible" aria-hidden="true">
+    <svg viewBox="0 0 100 130" className={`life life-${piece.life} block h-full max-w-full overflow-visible`} aria-hidden="true">
       <defs>
         {piece.strokes.map((s, i) => (
           <mask key={i} id={`scroll-${piece.id}-${i}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="170">
@@ -73,7 +73,7 @@ export function Scroll({ piece, share, done, leaving = false }) {
   const text = piece.kind === 'text'
   return (
     <div
-      className={`scroll ${leaving ? 'scroll-leave' : 'scroll-enter'} scroll-room pointer-events-none absolute right-4 z-0 w-[min(52vw,210px)] lg:right-[6%] lg:w-[22vw]`}
+      className={`scroll ${leaving ? 'scroll-leave' : 'scroll-enter'} scroll-room pointer-events-none absolute right-4 z-0 w-[min(52vw,210px)] lg:right-[6%] lg:w-[min(22vw,290px)]`}
       aria-hidden={leaving}
       data-piece={piece.id}
       data-written={share.toFixed(2)}

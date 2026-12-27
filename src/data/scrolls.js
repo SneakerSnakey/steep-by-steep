@@ -1,5 +1,6 @@
-// The background calligraphy: 20 pieces, one written slowly behind each steep.
+// The background calligraphy: 50 pieces, one written slowly behind each steep.
 // Drawings are brush strokes in a 100 x 130 box, in painting order: [points, max width].
+// Once painted, a drawing keeps moving a little: 'sway' in the wind, 'bob' on water, 'drift' in the air.
 // Texts are columns of brush characters, read top to bottom, right to left.
 import { smoothPath } from '@/lib/brush'
 
@@ -96,7 +97,102 @@ const DRAWINGS = [
     [[[54, 58], [66, 48], [68, 32], [58, 20]], 3.5],
     [[[54, 56], [54, 40], [54, 26]], 2.5],
   ]],
+  ['willow', 'willow', [
+    [[[24, 126], [28, 104], [24, 80], [30, 56], [44, 36]], 6.5],
+    [[[44, 36], [60, 24], [78, 24], [92, 34]], 3.5],
+    [[[52, 30], [50, 52], [55, 74], [51, 96]], 1.8],
+    [[[64, 25], [64, 50], [69, 76], [65, 104]], 1.8],
+    [[[76, 25], [78, 46], [82, 66], [79, 88]], 1.8],
+    [[[90, 33], [93, 52], [96, 68], [93, 82]], 1.6],
+    [[[34, 48], [20, 56], [14, 74], [15, 92]], 1.8],
+  ]],
+  ['geese', 'wild geese', [
+    [[[36, 34], [44, 26], [52, 32], [61, 23], [72, 26]], 4],
+    [[[12, 52], [19, 46], [25, 51], [32, 44], [40, 47]], 3],
+    [[[62, 54], [69, 48], [75, 53], [82, 46], [90, 49]], 3],
+    [[[4, 74], [9, 70], [14, 74], [19, 68], [25, 71]], 2.4],
+    [[[78, 78], [83, 74], [87, 78], [92, 72], [97, 75]], 2.2],
+    [[[14, 112], [40, 106], [66, 110], [90, 104]], 2.5],
+  ]],
+  ['koi', 'koi', [
+    [[[66, 16], [44, 28], [36, 52], [46, 76], [58, 92]], 9],
+    [[[66, 16], [68, 36], [64, 60], [58, 92]], 4],
+    [[[58, 92], [50, 104], [36, 112]], 5],
+    [[[58, 92], [64, 106], [76, 114]], 4.5],
+    [[[38, 44], [26, 48], [18, 58]], 4],
+    [[[67, 40], [78, 42], [86, 50]], 3.5],
+    [ring(84, 88, 8, -60, 300), 1.6],
+  ]],
+  ['waterfall', 'waterfall', [
+    [[[4, 34], [18, 22], [34, 20], [40, 30]], 6],
+    [[[62, 28], [72, 14], [86, 16], [97, 28]], 6],
+    [[[40, 32], [36, 54], [38, 78], [34, 100]], 5.5],
+    [[[62, 30], [66, 52], [63, 76], [68, 100]], 5],
+    [[[47, 30], [46, 58], [48, 96]], 2],
+    [[[55, 34], [56, 62], [54, 100]], 1.8],
+    [[[16, 112], [32, 104], [50, 110], [68, 104], [86, 112]], 3],
+    [[[28, 122], [50, 120], [74, 123]], 2],
+  ]],
+  ['sunrise', 'sun over the sea', [
+    [ring(56, 42, 22, -170, 345), 5],
+    [[[4, 78], [30, 74], [56, 78], [96, 74]], 3.5],
+    [[[18, 92], [40, 89], [62, 93], [82, 90]], 2.6],
+    [[[34, 105], [54, 103], [74, 106]], 2.2],
+    [[[46, 116], [56, 115], [66, 117]], 1.8],
+  ]],
+  ['swallow', 'swallow', [
+    [[[20, 40], [36, 46], [54, 54], [66, 66]], 8],
+    [[[40, 48], [54, 30], [74, 18], [94, 14]], 5],
+    [[[36, 50], [28, 68], [16, 84], [4, 94]], 5],
+    [[[66, 66], [80, 78], [94, 84]], 2.6],
+    [[[66, 66], [74, 84], [80, 100]], 2.6],
+    [[[20, 40], [14, 38], [8, 40]], 2],
+  ]],
+  ['butterfly', 'butterfly', [
+    [[[52, 48], [50, 64], [46, 82]], 4.5],
+    [[[52, 52], [60, 28], [80, 18], [90, 32], [76, 50], [54, 58]], 4.5],
+    [[[52, 62], [68, 64], [78, 76], [68, 88], [50, 72]], 3.5],
+    [[[48, 54], [34, 34], [16, 30], [10, 44], [24, 58], [48, 60]], 4.5],
+    [[[47, 64], [32, 68], [26, 80], [36, 88], [47, 74]], 3.5],
+    [[[52, 48], [54, 38], [60, 30]], 1.4],
+    [[[51, 48], [47, 38], [40, 32]], 1.4],
+  ]],
+  ['persimmon', 'persimmons', [
+    [[[4, 26], [28, 30], [54, 24], [78, 30], [96, 20]], 5],
+    [[[34, 30], [36, 42], [34, 52]], 2],
+    [ring(34, 69, 16, -80, 335), 5],
+    [[[25, 54], [34, 57], [44, 53]], 3.5],
+    [[[70, 29], [71, 48], [70, 72]], 2],
+    [ring(70, 88, 15, -80, 335), 5],
+    [[[62, 74], [70, 77], [79, 73]], 3.5],
+    [[[52, 25], [60, 14], [74, 10]], 4],
+  ]],
+  ['bridge', 'bridge at dusk', [
+    [[[4, 82], [24, 62], [50, 54], [76, 62], [96, 82]], 6],
+    [[[22, 88], [32, 72], [50, 67], [68, 72], [78, 88]], 3],
+    [[[26, 60], [26, 48]], 2.2],
+    [[[50, 53], [50, 40]], 2.2],
+    [[[74, 60], [74, 48]], 2.2],
+    [[[14, 60], [30, 46], [50, 40], [70, 46], [86, 60]], 2.4],
+    [[[6, 98], [36, 96], [64, 98], [94, 96]], 2.6],
+    [[[28, 110], [50, 108], [72, 111]], 2],
+  ]],
+  ['teapot', 'warm teapot', [
+    [[[24, 76], [22, 96], [36, 112], [58, 112], [72, 96], [70, 76]], 6],
+    [[[22, 76], [46, 71], [72, 76]], 4.5],
+    [[[47, 69], [44, 63], [50, 62], [49, 69]], 3],
+    [[[70, 98], [84, 90], [92, 74]], 4.5],
+    [[[24, 80], [8, 78], [8, 98], [26, 102]], 3.5],
+    [[[50, 54], [42, 42], [56, 30], [48, 14]], 2],
+    [[[62, 56], [58, 46], [68, 36], [64, 26]], 1.6],
+  ]],
 ]
+
+const LIFE = {
+  plum: 'sway', bamboo: 'sway', pine: 'sway', orchid: 'sway', lotus: 'sway', willow: 'sway', persimmon: 'sway',
+  lake: 'bob', moon: 'bob', boat: 'bob', koi: 'bob', sunrise: 'bob', bridge: 'bob', waterfall: 'bob',
+  crane: 'drift', mountain: 'drift', geese: 'drift', swallow: 'drift', butterfly: 'drift', teapot: 'drift',
+}
 
 const TEXTS = [
   ['ichigo', ['一期一会'], 'one time, one meeting'],
@@ -109,14 +205,37 @@ const TEXTS = [
   ['fuurin', ['其疾如風', '其徐如林'], 'swift as wind,\nstill as forest\nSun\u00a0Tzu'],
   ['fusen', ['不戦而屈人之兵'], 'win without fighting\nSun\u00a0Tzu'],
   ['mizu', ['水無常形'], 'water has no fixed shape\nSun\u00a0Tzu'],
+  ['kissako', ['喫茶去'], 'go and drink tea\nZhaozhou'],
+  ['heijoshin', ['平常心是道'], 'the everyday mind is the way'],
+  ['buji', ['無事是貴人'], 'at peace, wanting nothing\nLinji'],
+  ['muichimotsu', ['本来無一物'], 'from the start, not one thing\nHuineng'],
+  ['kumo', ['行到水窮処', '坐看雲起時'], 'where the water ends,\nsit and watch clouds rise\nWang\u00a0Wei'],
+  ['minami', ['悠然見南山'], 'at ease, I see the south hills\nTao\u00a0Yuanming'],
+  ['jozen', ['上善若水'], 'the highest good is like water\nLaozi'],
+  ['chisoku', ['知足者富'], 'enough is already rich\nLaozi'],
+  ['shizuka', ['致虚極', '守静篤'], 'empty yourself, keep still\nLaozi'],
+  ['senri', ['千里之行', '始於足下'], 'a long road starts underfoot\nLaozi'],
+  ['shizen', ['道法自然'], 'the way follows nature\nLaozi'],
+  ['seifu', ['清風明月'], 'fresh wind, bright moon'],
+  ['matsu', ['松樹千年翠'], 'the pine, green a thousand years'],
+  ['kacho', ['花鳥風月'], 'flowers, birds, wind, moon'],
+  ['suzushi', ['心静自然涼'], 'a calm heart keeps cool'],
+  ['suiteki', ['水滴石穿'], 'drops of water wear through stone'],
+  ['hakuun', ['白雲自去来'], 'white clouds come and go'],
+  ['hoho', ['歩歩清風起'], 'each step stirs a fresh breeze'],
+  ['haru', ['春有百花', '秋有月'], 'flowers in spring,\nthe moon in autumn\nWumen'],
+  ['ichiyo', ['一葉知秋'], 'one leaf tells of autumn'],
 ]
 
 export const PIECES = [
   ...DRAWINGS.map(([id, meaning, strokes]) => ({
     id,
     kind: 'drawing',
+    life: LIFE[id],
     meaning,
     strokes: strokes.map(([pts, w]) => ({ d: smoothPath(pts), w })),
   })),
   ...TEXTS.map(([id, columns, meaning]) => ({ id, kind: 'text', columns, meaning })),
 ]
+
+export const pieceById = (id) => PIECES.find((p) => p.id === id)

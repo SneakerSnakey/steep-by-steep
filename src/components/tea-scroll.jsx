@@ -79,13 +79,14 @@ export function TeaScroll({ open, picked, onPick }) {
     const show = (s) => {
       look.current = s
       const h = cloth.current.offsetHeight
+      const margin = bar.current.closest('[data-stage]').offsetLeft // the empty paper beside it on a very wide screen
       const end = list.current.offsetTop + list.current.offsetHeight + 4 // the torn point starts here
       const middle = rod.current.offsetTop + rod.current.offsetHeight / 2
       const y = s.fall * end
       const big = rod.current.offsetHeight / 16
       const thick = big * Math.sqrt(900 * (1 - s.fall) + 196) * (1 - clamp(s.tip * 1.6)) // thinner as it unrolls
       bar.current.style.visibility = s.bar > 0 ? 'visible' : 'hidden'
-      bar.current.style.transform = s.bar < 1 ? `translateX(${(s.bar - 1) * (bar.current.offsetWidth + 70)}px)` : ''
+      bar.current.style.transform = s.bar < 1 ? `translateX(${(s.bar - 1) * (bar.current.offsetWidth + 70 + margin)}px)` : ''
       hang.current.style.visibility = s.fall > 0 ? '' : 'hidden'
       hang.current.style.transform = s.sway || s.stretch !== 1 ? `skewX(${s.sway}deg) scaleY(${s.stretch})` : ''
       cloth.current.style.clipPath = s.tip < 1 ? `inset(-8px -12px ${h - y}px -12px)` : ''

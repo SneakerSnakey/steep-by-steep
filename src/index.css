@@ -169,6 +169,20 @@ body {
 .slip-mid {
   transform: rotate(-1deg);
 }
+/* a screen wider than the stage: slips at its sides lie on the paper instead of running off it */
+@media (min-width: 1281px) {
+  .slip-left {
+    margin-left: -0.6em;
+    padding-left: 0.6em;
+  }
+  .slip-right {
+    margin-right: 0.4em;
+    padding-right: 0.9em;
+  }
+}
+[data-anywhere='true'] {
+  cursor: pointer;
+}
 /* slider amounts: the number heavier, the unit smaller and quieter */
 /* bold: slider amounts, and the "Pick your tea" title (scaled with its size) */
 .num-bold {
@@ -388,6 +402,45 @@ body {
 .scroll-brush {
   transition: stroke-dashoffset 0.25s linear;
 }
+/* a drawing keeps breathing: plants sway from the root, water bobs, air drifts */
+.life {
+  transform-origin: 50% 100%;
+  animation: 7s ease-in-out infinite alternate;
+}
+.life-sway {
+  animation-name: life-sway;
+}
+.life-bob {
+  animation-name: life-bob;
+}
+.life-drift {
+  animation-name: life-drift;
+  animation-duration: 9s;
+}
+@keyframes life-sway {
+  from {
+    transform: skewX(-1.6deg);
+  }
+  to {
+    transform: skewX(1.6deg);
+  }
+}
+@keyframes life-bob {
+  from {
+    transform: translateY(-3px) rotate(-0.5deg);
+  }
+  to {
+    transform: translateY(3px) rotate(0.5deg);
+  }
+}
+@keyframes life-drift {
+  from {
+    transform: translate(-6px, 3px);
+  }
+  to {
+    transform: translate(6px, -4px);
+  }
+}
 /* a character soaks in from its top right corner, soft at the wet edge */
 @property --soak {
   syntax: '<number>';
@@ -534,6 +587,7 @@ body {
     translate: var(--fade-x, 0) 0;
     filter: none;
   }
+  .life,
   .paint,
   .tick,
   .roll-up,

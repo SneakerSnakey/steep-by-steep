@@ -1,8 +1,7 @@
 // Which calligraphy piece goes with each steep, and how much of it is written. Pure, so it can be tested.
 import { PIECES } from '@/data/scrolls'
 
-// a well-mixed number from a Pour's time, so the pick looks random but comes back the
-// same after a reload or reopen
+// a well-mixed number from a Pour's time, so the pick looks random but can be tested
 const mix = (n) => {
   let x = Math.floor(n) % 4294967296 ^ 0x9e3779b9
   x = Math.imul(x ^ (x >>> 16), 0x45d9f3b)
@@ -10,18 +9,13 @@ const mix = (n) => {
   return (x ^ (x >>> 16)) >>> 0
 }
 
-// one piece per Pour, picked at random, never the same twice in a row
-export function piecesFor(pours, count = PIECES.length) {
-  const out = []
-  for (const p of pours) {
-    const prev = out.at(-1)
-    if (prev === undefined) out.push(mix(p.startedAt) % count)
-    else {
-      const k = mix(p.startedAt) % (count - 1)
-      out.push(k >= prev ? k + 1 : k)
-    }
-  }
-  return out
+// The piece for a Pour at this moment: at random, but never one this tea has already shown
+// (`seen`, ids in order). Only a tea longer than every piece starts over.
+export function pickPiece(seen, now) {
+  const round = seen.slice(Math.floor(seen.length / PIECES.length) * PIECES.length)
+  const used = round.length ? round : seen.slice(-1) // a new round never opens with the last one
+  const left = PIECES.filter((p) => !used.includes(p.id))
+  return left[mix(now) % left.length].id
 }
 
 // How far the writing has got, 0..1. Drawings take the whole steep and are finished just

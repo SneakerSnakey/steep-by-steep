@@ -1,10 +1,13 @@
 // What the screen is doing: picking, set up, or steeping. Pure, so it can be tested.
 import { teaById, GRAMS, MLS, TEMPS } from '@/data/teas'
+import { pickPiece } from './scrolls'
+import { pieceById } from '@/data/scrolls'
 import { steepSeconds } from './steep'
 
 // listOpen: tea list showing. teaId: picked tea or null. steep: 0 before the first Pour.
-// pours: every Pour of this session, oldest first, as { startedAt, endsAt } (ms), so
-// "discard steep" can take them back one at a time.
+// pours: every Pour of this session, oldest first, as { startedAt, endsAt, piece } (ms, and
+// the calligraphy it writes), so "discard steep" can take them back one at a time.
+// seen: every calligraphy piece this tea has shown, discarded steeps too, so none comes twice.
 // startedAt / endsAt: the last Pour's, or null before the first Pour.
 export const initialState = (setup) => ({
   listOpen: false,
@@ -12,6 +15,7 @@ export const initialState = (setup) => ({
   setup,
   steep: 0,
   pours: [],
+  seen: [],
   endsAt: null,
   startedAt: null,
 })
@@ -29,14 +33,15 @@ export function reduce(s, action) {
     case 'openList':
       return s.steep === 0 ? { ...s, listOpen: true } : s
     case 'pickTea':
-      return s.steep === 0 ? { ...s, teaId: action.teaId, listOpen: false } : s
+      return s.steep === 0 ? { ...s, teaId: action.teaId, listOpen: false, seen: [] } : s
     case 'setSetup':
       // only before the first Pour: no changing settings mid-session
       return s.steep === 0 ? { ...s, setup: { ...s.setup, ...action.setup } } : s
     case 'pour': {
       if (!canPour(s) || isRunning(s, action.now)) return s
       const secs = steepSeconds(teaById(s.teaId), s.setup, s.steep + 1)
-      return withPours(s, [...s.pours, { startedAt: action.now, endsAt: action.now + secs * 1000 }])
+      const piece = pickPiece(s.seen, action.now)
+      return withPours({ ...s, seen: [...s.seen, piece] }, [...s.pours, { startedAt: action.now, endsAt: action.now + secs * 1000, piece }])
     }
     case 'discard':
       // takes back the last Pour, even mid-countdown. Back past steep 1 is the
@@ -81,10 +86,17 @@ export function resume(setup, saved, now) {
   if (!(now - last.startedAt < KEEP_MS)) return fresh
   // a steep still running when you come back keeps counting down (the page may simply
   // have been reloaded); one that ran out while you were away counts as done
-  const pours = saved.pours
+  // (a session saved before pieces were kept gets them now)
+  let seen = Array.isArray(saved.seen) ? saved.seen.filter(pieceById) : []
+  const pours = saved.pours.map((p) => {
+    if (pieceById(p.piece)) return p
+    const piece = pickPiece(seen, p.startedAt)
+    seen = [...seen, piece]
+    return { ...p, piece }
+  })
   // the session's own setup: steep times stay right even if the sliders were saved differently since
-  return withPours({ ...fresh, teaId: saved.teaId, setup: validSetup(saved.setup) ? saved.setup : setup }, pours)
+  return withPours({ ...fresh, seen, teaId: saved.teaId, setup: validSetup(saved.setup) ? saved.setup : setup }, pours)
 }
 
-// what gets saved: the tea, the setup and every Pour; nothing before the first Pour
-export const toSaved = (s) => (s.steep > 0 ? { teaId: s.teaId, setup: s.setup, pours: s.pours } : null)
+// what gets saved: the tea, the setup, every Pour and the pieces seen; nothing before the first Pour
+export const toSaved = (s) => (s.steep > 0 ? { teaId: s.teaId, setup: s.setup, pours: s.pours, seen: s.seen } : null)

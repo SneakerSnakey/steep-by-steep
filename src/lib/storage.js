@@ -50,6 +50,25 @@ export function saveSession(saved, storage = store()) {
   }
 }
 
+// Sound switched off with "mute": remembered until "unmute".
+export const QUIET_KEY = 'tea-steep.quiet'
+
+export function loadQuiet(storage = store()) {
+  try {
+    return storage?.getItem(QUIET_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function saveQuiet(quiet, storage = store()) {
+  try {
+    storage?.setItem(QUIET_KEY, quiet ? '1' : '0')
+  } catch {
+    /* storage blocked: sound is simply back on next time */
+  }
+}
+
 // The start screen's "tap to brew" hint: shown until the gaiwan has been tapped once.
 export const TAPPED_KEY = 'tea-steep.tapped'
 

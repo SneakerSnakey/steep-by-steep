@@ -1,51 +1,66 @@
 import { describe, expect, test } from 'vitest'
 import { PIECES } from '@/data/scrolls'
-import { piecesFor, writtenShare, unitShares, unitsOf, WRITE_SHARE, CHAR_MS } from './scrolls'
+import { pickPiece, writtenShare, unitShares, unitsOf, WRITE_SHARE, CHAR_MS } from './scrolls'
 import { initialState, reduce, resume, toSaved } from './session'
 
 const SETUP = { grams: 6, ml: 100, temp: 95 }
-const pours = (times) => times.map((t) => ({ startedAt: t, endsAt: t + 10_000 }))
 
 describe('background calligraphy', () => {
-  test('20 pieces: 10 drawings and 10 texts, each text with its meaning in words', () => {
-    expect(PIECES).toHaveLength(20)
-    expect(new Set(PIECES.map((p) => p.id)).size).toBe(20)
-    expect(PIECES.filter((p) => p.kind === 'drawing').length).toBe(10)
-    expect(PIECES.filter((p) => p.kind === 'text').length).toBe(10)
-    expect(PIECES.filter((p) => p.meaning.includes('Sun Tzu')).length).toBe(5) // from The Art of War
-    for (const p of PIECES) expect(unitsOf(p)).toBeGreaterThan(0)
+  test('50 pieces: 20 drawings and 30 texts, each text with its meaning in words', () => {
+    expect(PIECES).toHaveLength(50)
+    expect(new Set(PIECES.map((p) => p.id)).size).toBe(50)
+    expect(PIECES.filter((p) => p.kind === 'drawing').length).toBe(20)
+    expect(new Set(PIECES.filter((p) => p.kind === 'text').map((p) => p.columns.join(''))).size).toBe(30)
+    for (const p of PIECES) {
+      expect(unitsOf(p)).toBeGreaterThan(0)
+      expect(p.meaning).toBeTruthy()
+      if (p.kind === 'drawing') expect(['sway', 'bob', 'drift']).toContain(p.life)
+    }
   })
 
-  test('one piece each steep, picked at random: every piece turns up', () => {
-    const seen = new Set()
-    for (let t = 1_796_000_000_000; seen.size < 20 && t < 1_796_000_002_000; t++) seen.add(piecesFor(pours([t]))[0])
-    expect(seen.size).toBe(20)
+  test('picked at random: every piece can turn up first', () => {
+    const first = new Set()
+    for (let t = 0; t < 2000; t++) first.add(pickPiece([], 1_796_000_000_000 + t))
+    expect(first.size).toBe(50)
   })
 
-  test('never the same piece twice in a row', () => {
-    const times = Array.from({ length: 2000 }, (_, i) => 1_796_000_000_000 + i * 37_123)
-    const picks = piecesFor(pours(times))
-    for (let i = 1; i < picks.length; i++) expect(picks[i]).not.toBe(picks[i - 1])
-    expect(Math.min(...picks)).toBe(0)
-    expect(Math.max(...picks)).toBe(19)
+  test('one tea never shows the same piece twice, and starts over only after all of them', () => {
+    let seen = []
+    for (let i = 0; i < 101; i++) seen = [...seen, pickPiece(seen, 1_796_000_000_000 + i * 37_123)]
+    expect(new Set(seen.slice(0, 50)).size).toBe(50)
+    expect(new Set(seen.slice(50, 100)).size).toBe(50)
+    for (let i = 1; i < seen.length; i++) expect(seen[i]).not.toBe(seen[i - 1])
   })
+
+  const steeping = (n) => {
+    let s = reduce(initialState(SETUP), { type: 'pickTea', teaId: 'green' })
+    for (let i = 0; i < n; i++) s = reduce(s, { type: 'pour', now: 1_796_000_000_000 + i * 600_000 })
+    return s
+  }
 
   test('the same piece comes back after a reload or reopen', () => {
-    let s = initialState(SETUP)
-    s = reduce(s, { type: 'pickTea', teaId: 'green' })
-    s = reduce(s, { type: 'pour', now: 1_796_000_000_000 })
-    s = reduce(s, { type: 'pour', now: 1_796_000_060_000 })
-    const back = resume(SETUP, toSaved(s), 1_796_000_065_000)
-    expect(piecesFor(back.pours)).toEqual(piecesFor(s.pours))
+    const s = steeping(3)
+    const back = resume(SETUP, JSON.parse(JSON.stringify(toSaved(s))), s.startedAt + 5000)
+    expect(back.pours).toEqual(s.pours)
+    expect(back.seen).toEqual(s.seen)
   })
 
-  test('discard steep brings back the piece before; the next Pour writes a new one', () => {
-    let s = reduce(initialState(SETUP), { type: 'pickTea', teaId: 'green' })
-    s = reduce(s, { type: 'pour', now: 1_796_000_000_000 })
-    const first = piecesFor(s.pours)
-    s = reduce(s, { type: 'pour', now: 1_796_000_060_000 })
+  test('a session saved by the version before still opens, with a piece for every steep', () => {
+    const { teaId, setup, pours } = toSaved(steeping(3))
+    const old = { teaId, setup, pours: pours.map(({ startedAt, endsAt }) => ({ startedAt, endsAt })) }
+    const back = resume(SETUP, old, pours.at(-1).startedAt + 5000)
+    expect(new Set(back.pours.map((p) => p.piece)).size).toBe(3)
+    expect(back.seen).toEqual(back.pours.map((p) => p.piece))
+  })
+
+  test('discard steep brings back the piece before, and the discarded one never returns for this tea', () => {
+    let s = steeping(2)
+    const [first, dropped] = s.seen
     s = reduce(s, { type: 'discard' })
-    expect(piecesFor(s.pours)).toEqual(first)
+    expect(s.pours.at(-1).piece).toBe(first)
+    for (let i = 0; i < 40; i++) s = reduce(s, { type: 'pour', now: 1_796_010_000_000 + i * 600_000 })
+    expect(s.pours.slice(1).map((p) => p.piece)).not.toContain(dropped)
+    expect(reduce(steeping(0), { type: 'pickTea', teaId: 'red' }).seen).toEqual([])
   })
 
   test('a drawing writes itself over the whole steep and is finished just before 0', () => {
