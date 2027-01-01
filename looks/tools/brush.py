@@ -16,13 +16,15 @@ def streaks(seed):
     return norm(a).astype('f4')
 class Ink:
     def __init__(s,w,h): s.a=np.zeros((h,w),'f4'); s.t=np.ones((h,w),'f4')*9; s.w,s.h=w,h; s.clock=0.; s.n=0
-    def stroke(s,pts,dry=.15,load=1.,tone=1.,dur=None,gap=.12,seed=None,spline=True,rough=1.):
-        """pts: (x,y,half width). dry: 0 wet .. 1 very dry; load: how long the ink lasts (bigger = longer)."""
+    def stroke(s,pts,dry=.15,load=1.,tone=1.,dur=None,gap=.12,seed=None,spline=True,rough=1.,base=.35,side=0.,wob=0.):
+        """pts: (x,y,half width). dry: 0 wet .. 1 very dry; load: how long the ink lasts (bigger = longer). base: dryness at the very start, as a share.
+        side: a brush held on its side, one edge crisp and the other breaking up (the sign picks the edge)."""
         s.n+=1; seed=seed or s.n*17+3
         P=np.array(pts,float); d=np.r_[0,np.cumsum(np.hypot(*np.diff(P[:,:2],axis=0).T))]
         L=d[-1]; n=max(8,int(L/1.5)); u=np.linspace(0,L,n)
         if spline and len(P)>2: C=CubicSpline(d,P[:,:2],bc_type='natural')(u); W=np.interp(u,d,P[:,2]); W=gaussian_filter(W,n/len(P)/6,mode='nearest')
         else: C=np.c_[np.interp(u,d,P[:,0]),np.interp(u,d,P[:,1])]; W=np.interp(u,d,P[:,2])
+        if wob: R0=np.random.default_rng(seed+900); C=C+gaussian_filter(R0.standard_normal((n,2)),(min(n/5,70),0),mode='reflect')*wob*np.sqrt(min(n/5,70))*1.9*np.sin(np.pi*np.linspace(0,1,n))[:,None]**.5; W=W*(1+gaussian_filter(R0.standard_normal(n),min(n/6,45),mode='reflect')*np.sqrt(min(n/6,45))*.42)
         T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; N=np.c_[-T[:,1],T[:,0]]
         m=W.max()*1.4+6; x0,y0=np.maximum(0,(C.min(0)-m).astype(int)); x1,y1=np.minimum([s.w,s.h],(C.max(0)+m).astype(int)+1)
         yy,xx=np.mgrid[y0:y1,x0:x1]; q=np.c_[xx.ravel(),yy.ravel()]
@@ -35,7 +37,8 @@ class Ink:
         too=TOOTH[q[:,1]%1024,(q[:,0]+seed*31)%1024]
         e1=map_coordinates(S,[(u[i]*2.2)%1023,np.where(v>0,200.,230.)],order=1,mode='wrap')
         prog=u[i]/L
-        dr=dry*(.35+1.1*prog**(1.2*load))+.25*dry*np.clip(1-np.gradient(u)[0],0,1)
+        dr=dry*(base+(1.45-base)*prog**(1.2*load))+(.25*dry*np.clip(1-np.gradient(u)[0],0,1) if base>.3 else 0)
+        if side: dr=dr+abs(side)*np.clip((v*np.sign(side)+.35)/1.35,0,1)**1.5*np.clip(prog/.12,0,1)*(.55+.6*prog)
         edge=1-.10*rough*(e1-.3)-.16*rough*dr*st
         dd=D/np.maximum(W[i],.6)
         soft=np.maximum(1.1/np.maximum(W[i],1.),.012)

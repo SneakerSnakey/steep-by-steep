@@ -90,12 +90,10 @@ class Water {
     this.a = b; this.b = a;
   }
 }
-// touches become ripples; `where` turns a screen point into grid units or null
-function touches(el, where, drop) {
-  const last = {}; const hit = (e, k) => { const g = where(e.clientX, e.clientY); if (g) drop(g, k); };
-  el.addEventListener('pointerdown', (e) => { last[e.pointerId] = [e.clientX, e.clientY]; hit(e, 1); }, true);
-  el.addEventListener('pointermove', (e) => { const l = last[e.pointerId]; if (!l && e.pointerType !== 'mouse') return; const q = l || (last.m ||= [e.clientX, e.clientY]), d = Math.hypot(e.clientX - q[0], e.clientY - q[1]); if (d > 16) { q[0] = e.clientX; q[1] = e.clientY; hit(e, l ? .4 : .14); } }, true);
-  for (const k of ['pointerup', 'pointercancel']) el.addEventListener(k, (e) => delete last[e.pointerId], true);
+// A finished tap, and nothing else, becomes a ring: no moves, no hover, no drags, no keyboard.
+function taps(el, drop) {
+  let p = null; el.addEventListener('pointerdown', (e) => (p = [e.clientX, e.clientY]), true);
+  el.addEventListener('click', (e) => { if (p && e.detail && Math.hypot(e.clientX - p[0], e.clientY - p[1]) < 8) drop(e.clientX, e.clientY); p = null; }, true);
 }
 
 // WebGL2, one full-screen shader
