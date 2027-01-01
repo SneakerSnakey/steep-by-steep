@@ -16,7 +16,7 @@ def streaks(seed):
     return norm(a).astype('f4')
 class Ink:
     def __init__(s,w,h): s.a=np.zeros((h,w),'f4'); s.t=np.ones((h,w),'f4')*9; s.w,s.h=w,h; s.clock=0.; s.n=0
-    def stroke(s,pts,dry=.15,load=1.,tone=1.,dur=None,gap=.12,seed=None,spline=True,rough=1.,base=.35,side=0.,wob=0.,nib=None,split=1):
+    def stroke(s,pts,dry=.15,load=1.,tone=1.,dur=None,gap=.12,seed=None,spline=True,rough=1.,base=.35,side=0.,wob=0.,nib=None,split=1,taper=None):
         """pts: (x,y,half width). dry: 0 wet .. 1 very dry; load: how long the ink lasts (bigger = longer). base: dryness at the very start, as a share.
         side: a brush held on its side, one edge crisp and the other breaking up (the sign picks the edge)."""
         s.n+=1; seed=seed or s.n*17+3
@@ -27,6 +27,7 @@ class Ink:
         if wob: R0=np.random.default_rng(seed+900); C=C+gaussian_filter(R0.standard_normal((n,2)),(min(n/5,70),0),mode='reflect')*wob*np.sqrt(min(n/5,70))*1.9*np.sin(np.pi*np.linspace(0,1,n))[:,None]**.5; W=W*(1+gaussian_filter(R0.standard_normal(n),min(n/6,45),mode='reflect')*np.sqrt(min(n/6,45))*.84*wob)
         T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; N=np.c_[-T[:,1],T[:,0]]
         if nib: lo,an=nib; f=np.clip(T@np.array([np.cos(np.radians(an)),np.sin(np.radians(an))]),0,1); W=W*gaussian_filter(lo+(1-lo)*f**1.3,min(n/12,14),mode='nearest')
+        if taper: pr=np.linspace(0,1,n); W=W*np.clip(.5+.5*np.sqrt(pr/taper[0]),0,1)*np.clip(.08+.92*((1-pr)/taper[1])**.8,0,1)
         m=W.max()*1.4+6; x0,y0=np.maximum(0,(C.min(0)-m).astype(int)); x1,y1=np.minimum([s.w,s.h],(C.max(0)+m).astype(int)+1)
         yy,xx=np.mgrid[y0:y1,x0:x1]; q=np.c_[xx.ravel(),yy.ravel()]
         QQ=q; cut=np.linspace(0,n,split+1).astype(int)

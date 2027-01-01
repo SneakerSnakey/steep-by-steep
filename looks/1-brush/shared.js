@@ -6,6 +6,7 @@ const seconds = (tea, s, n) => Math.max(3, Math.round((tea.first + tea.added * (
 function advice(tea, s) {
   const off = s.temp - tea.ideal, a = Math.abs(off), n = tea.name.toLowerCase(), c = (s.grams / s.ml) * 100;
   if (a > 5) return a <= 10 ? `${s.temp}° is a touch ${off > 0 ? 'hot' : 'cool'} for ${n}, ${tea.ideal}° is best` : `${s.temp}° is too ${off > 0 ? 'hot' : 'cool'} for ${n}, so try ${tea.ideal}°`;
+  if (c < 4 && s.grams === 15) return `${s.ml} ml is a lot for ${s.grams} g, so use less water`;
   if (c < 4 || c > 7) return `${s.grams} g is a little ${c > 7 ? 'strong' : 'light'} for ${s.ml} ml, so try ${Math.min(15, Math.max(3, Math.round(s.ml * 0.05)))} g`;
   return '';
 }

@@ -18,16 +18,18 @@ L={
 'i':(.46,[[(.16,.02),(.10,.56),(.18,.94),(.42,.84)],[(.20,-.56,1.0),(.26,-.44,1.3),(.32,-.32,1.2)]]),
 'f':(.74,[[(.86,-.66),(.64,-.90),(.44,-.66),(.34,.1),(.26,1.0),(.20,1.5)],[(-.04,.10,1.4),(.32,.04,1.6),(.80,-.08,1.0)]]),
 }
-def word(ink,parts,x,y,sz,w,seed=1,dry=.30,lo=.30,lean=.08,up=0):
-    for n,p in enumerate(parts):
-        if p==' ': x+=.5*sz; continue
-        adv,ST=L[p]
+def word(ink,txt,x,y,sz,w,seed=1,dry=.24,lo=.27,lean=.10,rise=.05):
+    """txt: (letter, pressure, size, drop). Pressure falls along the word, letters lean on each other."""
+    for n,(p,pr,k,dy) in enumerate(txt):
+        adv,ST=L[p]; s_=sz*k; yy=y+(1-k)*sz+dy*sz-rise*(x)
         for m,st in enumerate(ST):
-            P=[(x+q[0]*sz-(q[1]-1)*lean*sz,y+q[1]*sz-up*(x),w*(q[2] if len(q)>2 else 1)) for q in st]; P[0]=(*P[0][:2],P[0][2]*.8); P[-1]=(*P[-1][:2],P[-1][2]*.35)
-            ink.stroke(P,dry=dry*(.7+.6*np.random.default_rng(seed+n*3+m).random()),base=0,load=1.1,nib=(lo,98),dur=.05+.045*len(P),gap=.04,seed=seed*31+n*5+m,wob=.25,split=max(1,len(P)//2))
-        x+=adv*sz
-        y-=up*0
+            P=[(x+q[0]*s_-(q[1]-1)*lean*s_,yy+q[1]*s_,w*pr*(q[2] if len(q)>2 else 1)) for q in st]
+            ink.stroke(P,dry=dry*(.5+.28*min(n,2)),base=0,load=1.0,nib=(lo,104),dur=.05+.045*len(P),gap=.04,seed=seed*31+n*5+m,wob=.3,split=max(1,len(P)//2),taper=(.14,.34))
+        x+=adv*s_*.99
     return x
-t=Ink(1330,880); word(t,list('Steep'),70,210,185,23,seed=3); word(t,list('by'),300,560,160,20,seed=12); word(t,list('steep'),700,545,160,20,seed=17); t.save(O+'title.png')
-c=Ink(980,1040); word(c,list('Pour'),60,250,235,25,seed=5,dry=.2); word(c,list('it off'),100,700,205,24,seed=8,dry=.2); c.save(O+'cmd.png')
-Image.fromarray(np.vstack([255-np.asarray(Image.open(O+n+'.png').getchannel(0).resize((1000,int(1000*h/w)))) for n,w,h in (('title',1330,880),('cmd',980,1040))])).save('see_l.png')
+L['E']=(.74,[[(.02,.60,.5),(.34,.52,.6),(.60,.24),(.50,.02),(.22,.06),(.10,.34),(.10,.70),(.30,.98),(.62,.86),(.84,.58)]])
+L['q']=(1.05,[[(.20,-.30),(.16,.3),(.11,.9),(.05,1.42)],[(.12,.50),(.34,.10),(.66,-.06),(.88,.20),(.78,.70),(.44,.98),(.10,.92)]])
+t=Ink(1330,920)
+word(t,[('S',1.35,1.18,0),('t',1.1,1.05,.03),('e',.82,.92,.04),('E',.72,1.0,0),('q',1.05,.96,-.02)],80,250,190,25,seed=3)
+word(t,[('b',1.0,.9,0),('y',1.05,.95,.02)],300,625,140,21,seed=12); word(t,[('s',1.2,1.1,0),('t',1.25,1.2,.0),('E',.72,.98,.03),('e',.8,1.04,0),('p',1.1,1.04,-.02)],630,625,164,21,seed=17); t.save(O+'title.png')
+Image.fromarray(255-np.asarray(Image.open(O+'title.png').getchannel(0))).save('see_l.png')
