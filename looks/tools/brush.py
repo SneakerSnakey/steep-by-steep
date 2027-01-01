@@ -16,7 +16,7 @@ def streaks(seed):
     return norm(a).astype('f4')
 class Ink:
     def __init__(s,w,h): s.a=np.zeros((h,w),'f4'); s.t=np.ones((h,w),'f4')*9; s.w,s.h=w,h; s.clock=0.; s.n=0
-    def stroke(s,pts,dry=.15,load=1.,tone=1.,dur=None,gap=.12,seed=None,spline=True,rough=1.,base=.35,side=0.,wob=0.):
+    def stroke(s,pts,dry=.15,load=1.,tone=1.,dur=None,gap=.12,seed=None,spline=True,rough=1.,base=.35,side=0.,wob=0.,nib=None,split=1):
         """pts: (x,y,half width). dry: 0 wet .. 1 very dry; load: how long the ink lasts (bigger = longer). base: dryness at the very start, as a share.
         side: a brush held on its side, one edge crisp and the other breaking up (the sign picks the edge)."""
         s.n+=1; seed=seed or s.n*17+3
@@ -24,32 +24,35 @@ class Ink:
         L=d[-1]; n=max(8,int(L/1.5)); u=np.linspace(0,L,n)
         if spline and len(P)>2: C=CubicSpline(d,P[:,:2],bc_type='natural')(u); W=np.interp(u,d,P[:,2]); W=gaussian_filter(W,n/len(P)/6,mode='nearest')
         else: C=np.c_[np.interp(u,d,P[:,0]),np.interp(u,d,P[:,1])]; W=np.interp(u,d,P[:,2])
-        if wob: R0=np.random.default_rng(seed+900); C=C+gaussian_filter(R0.standard_normal((n,2)),(min(n/5,70),0),mode='reflect')*wob*np.sqrt(min(n/5,70))*1.9*np.sin(np.pi*np.linspace(0,1,n))[:,None]**.5; W=W*(1+gaussian_filter(R0.standard_normal(n),min(n/6,45),mode='reflect')*np.sqrt(min(n/6,45))*.42)
+        if wob: R0=np.random.default_rng(seed+900); C=C+gaussian_filter(R0.standard_normal((n,2)),(min(n/5,70),0),mode='reflect')*wob*np.sqrt(min(n/5,70))*1.9*np.sin(np.pi*np.linspace(0,1,n))[:,None]**.5; W=W*(1+gaussian_filter(R0.standard_normal(n),min(n/6,45),mode='reflect')*np.sqrt(min(n/6,45))*.84*wob)
         T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]+1e-9; N=np.c_[-T[:,1],T[:,0]]
+        if nib: lo,an=nib; f=np.clip(T@np.array([np.cos(np.radians(an)),np.sin(np.radians(an))]),0,1); W=W*gaussian_filter(lo+(1-lo)*f**1.3,min(n/12,14),mode='nearest')
         m=W.max()*1.4+6; x0,y0=np.maximum(0,(C.min(0)-m).astype(int)); x1,y1=np.minimum([s.w,s.h],(C.max(0)+m).astype(int)+1)
         yy,xx=np.mgrid[y0:y1,x0:x1]; q=np.c_[xx.ravel(),yy.ravel()]
-        D,i=cKDTree(C).query(q,distance_upper_bound=m); ok=np.isfinite(D); i=i[ok]; D=D[ok]; q=q[ok]
-        v=((q-C[i])*N[i]).sum(1)/np.maximum(W[i],.6)        # across, -1..1
-        al=((q-C[i])*T[i]).sum(1)                            # beyond the ends
-        S=streaks(seed); R=np.random.default_rng(seed)
-        row=(u[i]*.9+al)%1023; col=(v*.5+.5)*np.clip(W[i]*.9,7,90)+40*(seed%3)
-        st=map_coordinates(S,[row,col%255],order=1,mode='wrap')
-        too=TOOTH[q[:,1]%1024,(q[:,0]+seed*31)%1024]
-        e1=map_coordinates(S,[(u[i]*2.2)%1023,np.where(v>0,200.,230.)],order=1,mode='wrap')
-        prog=u[i]/L
-        dr=dry*(base+(1.45-base)*prog**(1.2*load))+(.25*dry*np.clip(1-np.gradient(u)[0],0,1) if base>.3 else 0)
-        if side: dr=dr+abs(side)*np.clip((v*np.sign(side)+.35)/1.35,0,1)**1.5*np.clip(prog/.12,0,1)*(.55+.6*prog)
-        edge=1-.10*rough*(e1-.3)-.16*rough*dr*st
-        dd=D/np.maximum(W[i],.6)
-        soft=np.maximum(1.1/np.maximum(W[i],1.),.012)
-        body=np.clip((edge-dd)/soft,0,1)
-        # flying white: bristles out of ink, only the paper's tooth still takes it
-        th=dr*1.05; k=np.clip((st*.82+too*.18-th*.80)/.10,0,1); k=np.where(dr<.06,1,k)
-        ink=body*k*(tone*(.86+.14*st))*(.93+.1*np.abs(v).clip(0,1)**3)
-        dur=dur if dur is not None else L**.62/60
-        t=s.clock+dur*np.clip(prog+.03*np.abs(v)*(R.random(1)[0]),0,1)
-        A=s.a[q[:,1],q[:,0]]; s.a[q[:,1],q[:,0]]=np.maximum(A,1-(1-A)*(1-ink*.9)) if tone<1 else np.maximum(A,ink)
-        new=(ink>.04)&(s.t[q[:,1],q[:,0]]>8); s.t[q[new,1],q[new,0]]=t[new]
+        QQ=q; cut=np.linspace(0,n,split+1).astype(int)
+        for c0,c1 in zip(cut[:-1],cut[1:]):
+            q=QQ; D,i=cKDTree(C[c0:c1]).query(q,distance_upper_bound=m); ok=np.isfinite(D); i=i[ok]+c0; D=D[ok]; q=q[ok]
+            v=((q-C[i])*N[i]).sum(1)/np.maximum(W[i],.6)        # across, -1..1
+            al=((q-C[i])*T[i]).sum(1)                            # beyond the ends
+            S=streaks(seed); R=np.random.default_rng(seed)
+            row=(u[i]*.9+al)%1023; col=(v*.5+.5)*np.clip(W[i]*.9,7,90)+40*(seed%3)
+            st=map_coordinates(S,[row,col%255],order=1,mode='wrap')
+            too=TOOTH[q[:,1]%1024,(q[:,0]+seed*31)%1024]
+            e1=map_coordinates(S,[(u[i]*2.2)%1023,np.where(v>0,200.,230.)],order=1,mode='wrap')
+            prog=u[i]/L
+            dr=dry*(base+(1.45-base)*prog**(1.2*load))+(.25*dry*np.clip(1-np.gradient(u)[0],0,1) if base>.3 else 0)
+            if side: dr=dr+abs(side)*np.clip((v*np.sign(side)+.35)/1.35,0,1)**1.5*np.clip(prog/.12,0,1)*(.55+.6*prog)
+            edge=1-.10*rough*(e1-.3)-.16*rough*dr*st
+            dd=D/np.maximum(W[i],.6)
+            soft=np.maximum(1.1/np.maximum(W[i],1.),.012)
+            body=np.clip((edge-dd)/soft,0,1)
+            # flying white: bristles out of ink, only the paper's tooth still takes it
+            th=dr*1.05; k=np.clip((st*.82+too*.18-th*.80)/.10,0,1); k=np.where(dr<.06,1,k)
+            ink=body*k*(tone*(.86+.14*st))*(.93+.1*np.abs(v).clip(0,1)**3)
+            dur=dur if dur is not None else L**.62/60
+            t=s.clock+dur*np.clip(prog+.03*np.abs(v)*(R.random(1)[0]),0,1)
+            A=s.a[q[:,1],q[:,0]]; s.a[q[:,1],q[:,0]]=np.maximum(A,1-(1-A)*(1-ink*.9)) if tone<1 else np.maximum(A,ink)
+            new=(ink>.04)&(s.t[q[:,1],q[:,0]]>8); s.t[q[new,1],q[new,0]]=t[new]
         s.clock+=dur+gap; return s
     def save(s,path,bleed=.45):
         a=np.clip(gaussian_filter(s.a,bleed),0,1); t=np.where(s.t>8,1,s.t/max(s.clock,1e-6)).clip(0,1)

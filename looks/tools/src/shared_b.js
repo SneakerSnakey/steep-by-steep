@@ -45,7 +45,7 @@ const F = {
     document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) this.act(b.dataset.act); const t = e.target.closest('[data-tea]'); if (t) { this.tea = TEAS.find((x) => x.id === t.dataset.tea); this.go('setup'); } });
     const s = Q.get('s') || 'start', at = Q.get('at');
     if (s === 'rest') { this.done = 1; this.steep = 2; }
-    this.go(s, at !== null ? +at : { steep: 8, pour: 2.6, start: 0, rest: 3 }[s] || 0);
+    this.go(s, at !== null ? +at : { steep: 8, pour: 2.9, start: 0, rest: 3 }[s] || 0);
   },
 };
 let audio;
