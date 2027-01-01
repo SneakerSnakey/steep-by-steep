@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Steep by steep, the lamp</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main id="stage">
+  <h1 data-in="start">Steep by steep</h1><p class="sub" data-in="start">A steep timer for Chinese tea</p>
+  <button class="quiet tl" data-in="list" data-act="start">Back</button>
+  <button class="quiet tl" data-in="setup" data-act="list">Change tea</button>
+  <div class="pick" data-in="list" id="pick" tabindex="0" role="listbox" aria-label="Tea"><div class="rail" id="rail"></div></div>
+  <div class="dots" data-in="list" id="dots"></div>
+  <button class="go" data-in="list" id="use">Brew this tea</button>
+  <p class="name" data-in="setup" data-t="tea"></p>
+  <div class="wheels" data-in="setup"><div class="wh" data-k="grams"></div><div class="wh" data-k="ml"></div><div class="wh" data-k="temp"></div></div>
+  <p class="note" data-in="setup" data-t="note"></p>
+  <p class="status" data-in="steep rest"><span data-t="tea"></span><span data-in="steep">, steep <span data-t="steep"></span></span></p>
+  <p class="sr" role="timer" id="timer"></p>
+  <p class="sr" data-in="pour" role="alert">Pour it off</p>
+  <p class="mean" data-in="rest">A thousand rivers<br>with water,<br>a thousand moons<em>Chan verse</em></p>
+  <button class="go" data-in="start" data-act="brew">Brew tea</button>
+  <button class="go" data-in="setup rest" data-act="pour">Pour <span data-t="dur"></span> s</button>
+  <div class="foot" data-in="steep"><button class="quiet" data-act="discard">Discard steep</button><button class="quiet" data-act="mute" data-t="mute"></button></div>
+  <div class="foot" data-in="rest"><button class="quiet" data-act="discard">Discard steep</button><button class="quiet" data-act="start">Finish</button></div>
+</main>
+<script src="assets.js"></script><script src="shared.js"></script><script src="main.js"></script></body></html>

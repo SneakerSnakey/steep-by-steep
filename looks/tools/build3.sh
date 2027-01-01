@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/841488261799/scratchpad/w; O=/home/user/steep-by-steep/looks/3-cup; mkdir -p $O
+a=""; for i in 0 1 2 3 4 5 6 7 8 9; do a="$a d$i=ink/d$i.png"; done; for i in 0 1 2 3; do a="$a c$i=ink/c$i.png"; done; for n in dry half open; do a="$a leaf_$n=ink/leaf_$n.png::90"; done; for t in green yellow white light-oolong dark-oolong red sheng shu; do a="$a t_$t=rk/$t.png::90"; done
+[ -f $O/assets.js ] && [ -z "$1" ] || v/bin/python pack.py $O/assets.js $a cup=rk/bare.png::92 lid=rk/lid.png::92 cloth=ink/cloth.png::86
+cp src/cup.html $O/index.html; cp src/cup.css $O/style.css; cp src/cup.js $O/main.js; cp src/shared.js $O/; F=n/node_modules/@fontsource/alegreya-sans/files; cp $F/alegreya-sans-latin-500-normal.woff2 $O/al500.woff2; cp $F/alegreya-sans-latin-800-normal.woff2 $O/al800.woff2

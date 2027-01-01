@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Steep by steep, into the cup</title>
+<meta name="claude:search" content="A working design sketch of a steep timer for Chinese tea: pick a tea, set leaf, water and heat, pour and watch the countdown. The look is a top view into a blue and white gaiwan where leaves open in the tea. Touch the screen to make ripples.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main id="stage">
+  <h1 class="sr">Steep by steep</h1>
+  <svg class="arc" data-in="start" viewBox="0 0 390 844" aria-hidden="true"><path id="ap" d="M22 500A173 173 0 0 1 368 500" fill="none"/><text><textPath href="#ap" startOffset="50%" text-anchor="middle">Steep by steep</textPath></text></svg>
+  <p class="sub" data-in="start">A steep timer for Chinese tea</p>
+  <p class="head" data-in="list">Pick your tea</p><nav class="tray" data-in="list" id="tray"></nav>
+  <button class="quiet tl" data-in="list" data-act="start">Back</button>
+  <button class="quiet tl" data-in="setup" data-act="list">Change tea</button><p class="tr" data-in="setup" data-t="tea"></p>
+  <div class="amounts" data-in="setup"><div class="amt" data-k="grams"></div><div class="amt" data-k="ml"></div><div class="amt" data-k="temp"></div></div>
+  <p class="note" data-in="setup" data-t="note"></p>
+  <p class="status tl" data-in="steep rest" data-t="tea"></p><p class="tr" data-in="steep">Steep <span data-t="steep"></span></p><p class="tr" data-in="rest">Steep <span data-t="done"></span> done</p>
+  <p class="sr" role="timer" id="timer"></p>
+  <p class="now" data-in="pour" role="alert">Pour<br>it off</p>
+  <p class="mean" data-in="rest">Clouds drift,<br>water flows</p>
+  <button class="go" data-in="start" data-act="brew">Brew tea</button>
+  <button class="go" data-in="setup rest" data-act="pour">Pour <span data-t="dur"></span> s</button>
+  <button class="quiet bl" data-in="steep rest" data-act="discard">Discard</button><button class="quiet br" data-in="steep" data-act="mute" data-t="mute"></button><button class="quiet br" data-in="rest" data-act="start">Finish</button>
+</main>
+<script src="assets.js"></script><script src="shared.js"></script><script src="main.js"></script></body></html>
