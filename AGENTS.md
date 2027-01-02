@@ -18,9 +18,10 @@ Pick your Chinese tea, tap once, and know when to pour: a steep timer worked out
 - Earlier prototype, reference only (not the app): `docs/references/old_build/`
 
 ## Key files
-- What the app does, shared by every style (session, saving, sound, Back, what the gaiwan shows): `src/use-tea.js`
-- The styles only draw it: calligraphy in `src/looks/ink.jsx` (styles in `src/index.css`), water and night in `src/looks/modern.jsx` and `modern.css`. `src/app.jsx` switches between them. A change to behavior goes in `use-tea.js`; check it in all three.
-- Water and night's moving ground (WebGL): `src/components/ground.jsx`; their amounts: `src/components/dial.jsx`
+- What the app does (session, saving, sound, Back, what the gaiwan shows): `src/use-tea.js`
+- The look only draws it: calligraphy in `src/looks/ink.jsx` (styles in `src/index.css`, every size in `--u` units). A change to behavior goes in `use-tea.js`.
+- Buttons: `src/components/buttons.jsx`; the painted timer: `src/components/painted-timer.jsx` with digits in `src/assets/digits`; the steep's seal: `src/components/steep-count.jsx`; drawing on the paper: `src/components/drawing.jsx` and `src/lib/ink-stroke.js`
+- Shelved, nothing opens them: the water and night styles (`src/looks/modern.jsx`, `modern.css`, `ground.jsx`, `dial.jsx`, `look-picker.jsx`).
 - How leaves lie, float and tumble: `src/lib/leaves.js`
 - Session rules (pour, discard, finish, coming back within 2 h): `src/lib/session.js`
 - Everything saved to browser storage goes through `src/lib/storage.js`
