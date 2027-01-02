@@ -13,8 +13,6 @@ import { createSound } from '@/lib/sound'
 import { createAwake } from '@/lib/awake'
 import { flightEndsAt, LID_OFF_MS, POUR_OFF_MS, stillMotion } from '@/lib/motion'
 
-const ANYWHERE_MS = 3400 // the gaiwan has painted itself by 2.4 s
-
 // Redraws a few times a second while active; always reads the real clock.
 function useNow(active) {
   const [, tick] = useState(0)
@@ -125,17 +123,6 @@ export function useTea() {
   }, [])
 
   const screen = steeping ? 'steep' : state.listOpen ? 'list' : state.teaId ? 'setup' : 'start'
-  // the start screen: a second after the gaiwan has painted itself, a tap anywhere opens the tea list
-  const [anywhere, setAnywhere] = useState(false)
-  useEffect(() => {
-    if (screen !== 'start') return
-    const id = setTimeout(() => setAnywhere(true), ANYWHERE_MS)
-    return () => {
-      clearTimeout(id)
-      setAnywhere(false)
-    }
-  }, [screen])
-
   // the browser's Back button steps back one screen instead of leaving the site: while
   // you're past the start screen, one extra history entry sits on top to catch it
   const guard = useRef(false)
@@ -168,7 +155,7 @@ export function useTea() {
   const piece = steeping ? pieceById(state.pours.at(-1).piece) : null
 
   return {
-    state, now, tea, steeping, running, screen, stage, lid, piece, anywhere,
+    state, now, tea, steeping, running, screen, stage, lid, piece,
     left: secondsLeft(state, now),
     next: tea ? steepSeconds(tea, state.setup, state.steep + 1) : null, // the coming steep's seconds
     check: brewCheck(tea, state.setup),

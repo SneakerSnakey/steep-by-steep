@@ -46,7 +46,7 @@ export function steepProgress(s, now) {
 }
 
 // The inside of the gaiwan: water height 0..1, leaves, steam 0..1 and how dark the tea is 0..1.
-// Before Pour it's dry: no water and no steam, only the leaves.
+// Before Pour it's dry: no water, only the leaves, and as much steam as the kettle is hot.
 // stage: 'empty' (start, tea list), 'setup', 'steep' or 'rest' (between steeps)
 // sincePour, sincePick: ms since the tap; Infinity when there was none to show (after a reload).
 export function wareLook(stage, setup, progress, sincePour, sincePick = Infinity) {
@@ -54,7 +54,8 @@ export function wareLook(stage, setup, progress, sincePour, sincePick = Infinity
   const full = 0.3 + 0.55 * (Math.max(0, MLS.indexOf(setup.ml)) / (MLS.length - 1))
   const steam = (setup.temp - 60) / 40
   if (stage === 'setup') {
-    return { level: 0, leaves: leavesLanded(sincePick, setup.grams), steam: 0, dark: 0 }
+    const landed = leavesLanded(sincePick, setup.grams)
+    return { level: 0, leaves: landed, steam: landed === setup.grams ? steam * 0.5 : 0, dark: 0 }
   }
   if (stage === 'steep') return { level: full * clamp((sincePour - 350) / 900), leaves, steam: steam * 0.6, dark: progress }
   return { level: 0, leaves, steam: 0, dark: stage === 'rest' ? 1 : 0 }

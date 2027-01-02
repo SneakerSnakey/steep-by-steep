@@ -22,7 +22,7 @@ function Stroke({ share }) {
     let last = performance.now()
     const draw = () => {
       const [w, h] = [svg.current.clientWidth, svg.current.clientHeight]
-      const size = w > 330 ? 11 : 9 // the blot's radius
+      const size = clamp(h * 0.24, 8, 15) // the blot's radius
       const x = size + s.share * (w - 2 * size)
       const y = h / 2
       const bend = clamp(s.bend, -h * 0.3, h * 0.3)
@@ -58,7 +58,7 @@ function Slider({ className, 'aria-label': label, value, min = 0, max = 100, ...
   return (
     <SliderPrimitive.Root
       data-slot="slider"
-      className={cn('relative flex h-11 w-full cursor-pointer touch-none items-center select-none', className)}
+      className={cn('relative flex h-[max(30px,calc(44*var(--u)))] w-full cursor-pointer touch-none items-center select-none', className)}
       value={value}
       min={min}
       max={max}

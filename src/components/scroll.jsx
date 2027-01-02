@@ -61,7 +61,7 @@ function Text({ piece, shares, done, leaving }) {
         ))}
       </div>
       {/* its meaning, centred right under the characters once the steep is done */}
-      <p className="scroll-meaning fade m-0 mt-3 w-max max-w-full whitespace-pre-line text-center text-ink-muted lg:mt-4" data-show={done && !leaving}>
+      <p className="scroll-meaning t-word fade m-0 mt-3 w-max max-w-full whitespace-pre-line text-center text-ink-muted wide:mt-4" data-show={done && !leaving}>
         {piece.meaning}
       </p>
     </div>
@@ -73,7 +73,7 @@ export function Scroll({ piece, share, done, leaving = false }) {
   const text = piece.kind === 'text'
   return (
     <div
-      className={`scroll ${leaving ? 'scroll-leave' : 'scroll-enter'} scroll-room pointer-events-none absolute right-4 z-0 w-[min(52vw,210px)] lg:right-[6%] lg:w-[min(22vw,290px)]`}
+      className={`scroll ${leaving ? 'scroll-leave' : 'scroll-enter'} scroll-room pointer-events-none absolute right-4 z-0 w-[calc(200*var(--u))] wide:right-[6%] wide:w-[calc(290*var(--u))]`}
       aria-hidden={leaving}
       data-piece={piece.id}
       data-written={share.toFixed(2)}
@@ -81,7 +81,7 @@ export function Scroll({ piece, share, done, leaving = false }) {
       {text ? (
         <Text piece={piece} shares={shares} done={done} leaving={leaving} />
       ) : (
-        <div className="scroll-ink flex h-full justify-center pt-[clamp(0px,calc(100cqh-170px),84px)] lg:pt-0">
+        <div className="scroll-ink flex h-full justify-center pt-[clamp(0px,calc(100cqh-170*var(--u)),84*var(--u))] wide:pt-0">
           <Drawing piece={piece} shares={shares} />
         </div>
       )}

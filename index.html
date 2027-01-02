@@ -23,11 +23,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="apple-mobile-web-app-title" content="Steep by steep" />
     <!-- plain paper until the app and its brush fonts are ready, so nothing flickers on opening -->
-    <script>try { document.documentElement.dataset.look = localStorage.getItem('tea-steep.look') || 'ink' } catch {}</script>
     <style>
       html, body { margin: 0; background: #c9b79a; }
-      html[data-look='water'], html[data-look='water'] body { background: #dbe6df; }
-      html[data-look='night'], html[data-look='night'] body { background: #0c1110; }
       #root { opacity: 0; transition: opacity 0.45s ease; }
       #root.ready { opacity: 1; }
     </style>

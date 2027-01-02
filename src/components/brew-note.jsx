@@ -28,7 +28,7 @@ export function BrewNote({ check, show }) {
   const { note, fill, level } = last.current
   return (
     <p
-      className="fade pointer-events-none absolute inset-x-0 bottom-0 m-0 flex items-start gap-3 lg:max-w-[960px]"
+      className="fade pointer-events-none absolute inset-x-0 bottom-0 m-0 flex items-start gap-3 wide:max-w-[calc(960*var(--u))]"
       data-show={visible}
       data-level={visible ? level : undefined}
       aria-hidden={!visible}

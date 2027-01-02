@@ -131,7 +131,8 @@ export function Gaiwan({ paint, stage, tea, setup, steep, pouredAt, pickedAt, ti
       const near = ['level', 'leaves', 'steam', 'dark'].every((k) => Math.abs(n[k] - look[k]) < 0.006)
       const lies = stage === 'empty' || heap.current.asleep
       const tipping = tippedAt !== null && clock - tippedAt < POUR_OFF_MS + 100
-      if (stage === 'steep' ? !still || !near || clock < steep.endsAt : !near || !lies || arriving || tipping) id = requestAnimationFrame(frame)
+      const steaming = look.steam > 0 && !still
+      if (stage === 'steep' ? !still || !near || clock < steep.endsAt : !near || !lies || arriving || tipping || steaming) id = requestAnimationFrame(frame)
     }
     id = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(id)

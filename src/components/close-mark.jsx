@@ -8,7 +8,7 @@ const STROKES = [
 
 export function CloseMark() {
   return (
-    <svg viewBox="0 0 34 34" className="block size-7 overflow-visible lg:size-10" fill="currentColor" filter="url(#dry-brush)" aria-hidden="true">
+    <svg viewBox="0 0 34 34" className="block size-[calc(26*var(--u))] overflow-visible wide:size-[calc(34*var(--u))]" fill="currentColor" filter="url(#dry-brush)" aria-hidden="true">
       {STROKES.map((d) => (
         <path key={d} d={d} />
       ))}

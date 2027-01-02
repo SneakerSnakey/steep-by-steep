@@ -35,7 +35,7 @@ const TABS = 5
 const path = (pts) => `M${pts.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}Z`
 
 // w, h: the whole cloth. top: where the list starts. bottom: where it ends. side: the deepest tear.
-// Holes are worn through where no tea is written: beside the short names, and under the list.
+// Holes are worn through where no tea is written: in the torn point under the list.
 export function clothPath({ w, h, top, bottom, side }) {
   const r = random(149)
   const tab = w * 0.085
@@ -55,9 +55,8 @@ export function clothPath({ w, h, top, bottom, side }) {
 
   const row = (bottom - top) / 8
   const holes = [
-    [w - side - row * 0.24, top + row * 0.98, row * 0.12],
-    [w - side - row * 0.3, top + row * 5.32, row * 0.15],
-    [w - side - row * 0.1, top + row * 5.62, row * 0.06],
+    [w * 0.6, bottom + (h - bottom) * 0.3, row * 0.15],
+    [w * 0.52, bottom + (h - bottom) * 0.42, row * 0.06],
     [w * 0.3, bottom + (h - bottom) * 0.22, row * 0.09],
   ].map(([x, y, size]) =>
     path(

@@ -1,17 +1,20 @@
-// The main style, calligraphy: one gaiwan brushed in sumi ink on old kraft paper (DESIGN.md).
+// The app's look, calligraphy: one gaiwan brushed in sumi ink on old kraft paper (DESIGN.md).
 import { useEffect, useRef, useState } from 'react'
 import { PourStream, Wash } from '@/components/alert'
 import { BrewNote } from '@/components/brew-note'
+import { BrushButton, ScrapButton } from '@/components/buttons'
 import { CloseMark } from '@/components/close-mark'
+import { Drawing } from '@/components/drawing'
 import { Gaiwan } from '@/components/gaiwan'
 import { InkWater } from '@/components/ink-water'
-import { LookPicker } from '@/components/look-picker'
+import { PaintedTimer } from '@/components/painted-timer'
 import { Paper } from '@/components/paper'
 import { Scroll } from '@/components/scroll'
+import { SteepCount } from '@/components/steep-count'
 import { TeaFlight } from '@/components/tea-flight'
 import { TeaScroll } from '@/components/tea-scroll'
 import { Slider } from '@/components/ui/slider'
-import { GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
+import { GRAMS, MLS, TEMPS, TEAS, mlLabel } from '@/data/teas'
 import { paperAge, paperColor } from '@/lib/age'
 
 // the tea name stays quiet in half ink; the tea list's title "Pick your tea" is bold, full ink
@@ -68,13 +71,27 @@ function PourWord({ seconds }) {
   )
 }
 
-export function Ink({ app, look, onLook }) {
-  const { state, now, tea, steeping, running, stage, lid, piece, share, anywhere, left, next, check, showPour, showDiscard, showFinish } = app
+export function Ink({ app }) {
+  const { state, now, tea, steeping, running, stage, lid, piece, share, left, next, check, showPour, showDiscard, showFinish } = app
   const { alertAt, pouredAt, pickedAt, flight, quiet, screen } = app
   const age = paperAge(state, now)
   const ware = useRef(null)
   const name = useRef(null)
-  const [ringAt, setRingAt] = useState(null) // the last tap on the gaiwan that opened the tea list
+  const sheet = useRef(null)
+  const [ring, setRing] = useState(null) // the last tap on the gaiwan or the bare paper: { at, x, y }
+  const ripple = (x, y) => setRing({ at: Date.now(), x, y })
+  const [drawn, setDrawn] = useState(false) // there's something of yours on the paper
+  const [wipedAt, setWipedAt] = useState(null)
+  const wipe = () => {
+    setDrawn(false)
+    setWipedAt(Date.now())
+  }
+  // a new tea starts on a clean sheet
+  const wasSteeping = useRef(false)
+  useEffect(() => {
+    if (wasSteeping.current && !tea) wipe()
+    wasSteeping.current = steeping
+  }, [steeping, tea])
   const [hintReady, setHintReady] = useState(false) // once the gaiwan has painted
   useEffect(() => {
     const id = setTimeout(() => setHintReady(true), 1200)
@@ -85,12 +102,10 @@ export function Ink({ app, look, onLook }) {
   const tapWare = () => {
     if (showPour) app.pour()
     else if (screen === 'start') {
-      setRingAt(Date.now())
+      const box = ware.current.getBoundingClientRect()
+      ripple(box.left + box.width / 2, box.top + box.height * 0.6)
       app.openList()
     }
-  }
-  const tapAnywhere = (e) => {
-    if (anywhere && screen === 'start' && !e.target.closest('button')) tapWare()
   }
 
   const aside = state.listOpen || (Boolean(tea) && !steeping) // gaiwan on the right while choosing
@@ -116,27 +131,27 @@ export function Ink({ app, look, onLook }) {
 
   return (
     <main
+      ref={sheet}
       className="paper-bg relative h-full overflow-clip bg-paper"
       style={{ '--paper': paperColor(age) }}
       data-age={age.toFixed(3)}
       data-arriving={app.arriving}
-      data-anywhere={anywhere}
-      onClick={tapAnywhere}
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
-      <InkWater steep={state} running={running} ringAt={ringAt} ware={ware} />
+      <InkWater steep={state} running={running} colour={(tea ?? TEAS[0]).colour} ring={ring} ware={ware} />
+      <Drawing sheet={sheet} wipedAt={wipedAt} onDrawn={() => setDrawn(true)} onTap={ripple} />
       {/* the paper fills any screen; everything on it stays together in the middle of a very wide one */}
       <div
         data-stage
-        className="relative mx-auto flex h-full max-w-[1280px] flex-col p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
+        className="relative mx-auto flex h-full max-w-[calc(1280*var(--u))] flex-col p-edge pt-[calc(var(--edge)+env(safe-area-inset-top))] pb-[calc(var(--edge)+env(safe-area-inset-bottom))]"
       >
       {leaving && <Scroll key={`leave-${leaving.key}`} piece={leaving.piece} share={leaving.share} done={false} leaving />}
       {/* a text's meaning waits until the pour-off has played, so it never sits under it */}
       {piece && <Scroll key={pieceKey} piece={piece} share={share} done={!running && !alertAt} />}
 
       {/* top: the tea name, or "Pick your tea" once the tea list is open; empty before the first tap */}
-      <header className="relative z-10 h-[140px] shrink-0 lg:h-[226px] short:h-[180px]">
+      <header className="relative z-10 h-[calc(140*var(--u))] shrink-0 wide:h-[calc(222*var(--u))]">
         {/* two titles in the same spot, so one fades out before the other fades in */}
         <div className="grid">
           <div className="fade col-start-1 row-start-1" data-show={state.listOpen} aria-hidden={!state.listOpen}>
@@ -147,31 +162,32 @@ export function Ink({ app, look, onLook }) {
           </div>
         </div>
         {/* always takes its space, so nothing below moves when the words under the name change */}
-        <div className="mt-1.5 grid">
-          <button
-            className="t-word slip slip-left fade col-start-1 row-start-1 justify-self-start"
+        <div className="mt-[calc(9*var(--u))] grid">
+          <ScrapButton
+            className="fade col-start-1 row-start-1 justify-self-start"
             data-show={showChange}
             aria-hidden={!showChange}
             tabIndex={showChange ? 0 : -1}
             onClick={app.openList}
           >
             change tea
-          </button>
-          <button
-            className="t-word slip slip-left fade col-start-1 row-start-1 justify-self-start"
+          </ScrapButton>
+          <ScrapButton
+            className="fade col-start-1 row-start-1 justify-self-start"
             data-show={showDiscard}
             aria-hidden={!showDiscard}
             tabIndex={showDiscard ? 0 : -1}
             onClick={app.discard}
           >
             discard steep
-          </button>
+          </ScrapButton>
         </div>
       </header>
 
-      {/* finish: a brushed ✕ on a slip off the right edge, only when the timer isn't running */}
-      <button
-        className="slip slip-right fade absolute right-0 top-[calc(16px+env(safe-area-inset-top))] z-20 flex h-12 items-center lg:top-7 lg:h-16"
+      {/* top right: finish, a brushed ✕, only when the timer isn't running; then the quiet ones */}
+      <ScrapButton
+        cut={1}
+        className="btn-square fade absolute right-edge top-[calc(20*var(--u)+env(safe-area-inset-top))] z-20"
         data-show={showFinish}
         aria-hidden={!showFinish}
         tabIndex={showFinish ? 0 : -1}
@@ -180,38 +196,41 @@ export function Ink({ app, look, onLook }) {
         onClick={app.finish}
       >
         <CloseMark />
-      </button>
+      </ScrapButton>
+      <div className="pointer-events-none absolute right-edge top-[calc(76*var(--u)+env(safe-area-inset-top))] z-20 flex flex-col items-end gap-[calc(8*var(--u))] wide:top-auto wide:bottom-[calc(28*var(--u))] wide:flex-col-reverse">
+        {/* sound: from the first Pour on, when there's something to hear */}
+        <ScrapButton cut={2} className="fade pointer-events-auto" data-show={steeping} aria-hidden={!steeping} tabIndex={steeping ? 0 : -1} onClick={app.toggleSound}>
+          {quiet ? 'unmute' : 'mute'}
+        </ScrapButton>
+        {/* takes your own brush strokes off the paper */}
+        <ScrapButton cut={0} className="fade pointer-events-auto" data-show={drawn} aria-hidden={!drawn} tabIndex={drawn ? 0 : -1} onClick={wipe}>
+          wipe
+        </ScrapButton>
+      </div>
 
-      {/* sound: from the first Pour on, when there's something to hear */}
-      <button
-        className="t-word slip slip-right fade absolute right-0 top-[calc(76px+env(safe-area-inset-top))] z-20 lg:top-auto lg:bottom-8"
-        data-show={steeping}
-        aria-hidden={!steeping}
-        tabIndex={steeping ? 0 : -1}
-        onClick={app.toggleSound}
-      >
-        {quiet ? 'unmute' : 'mute'}
-      </button>
+      {/* which steep this is, under the discard button */}
+      <div className="pointer-events-none absolute left-edge top-[calc(178*var(--u)+env(safe-area-inset-top))] z-10 wide:top-[calc(268*var(--u))]">
+        <SteepCount steep={state.steep} running={running} show={steeping} />
+      </div>
 
-      {/* the timer: top centre, shown only while it counts down */}
+      {/* the timer, painted by the brush: on the left beside the calligraphy on a phone, top centre
+          on a laptop. Shown only while it counts down */}
       <div
-        className="fade fade-timer pointer-events-none absolute left-1/2 top-[calc(168px+env(safe-area-inset-top))] z-10 lg:top-6"
+        className="fade fade-timer pointer-events-none absolute left-edge top-[calc(226*var(--u)+env(safe-area-inset-top))] z-10 wide:left-1/2 wide:top-[calc(26*var(--u))]"
         data-show={running}
         aria-hidden={!running}
         aria-live="polite"
       >
-        <span key={left} className="t-timer tick block text-ink" data-testid="timer">
-          {left}
-        </span>
+        <PaintedTimer left={left} running={running} />
       </div>
 
       <section className="relative z-10 flex flex-1 items-center">
         {/* left: tea list, then sliders, then the timer */}
-        <div className="relative w-[56%] max-w-[420px] lg:max-w-[560px] self-stretch">
+        <div className="relative w-[56%] max-w-[calc(420*var(--u))] wide:max-w-[calc(560*var(--u))] self-stretch">
           <TeaScroll open={state.listOpen} picked={flight ? tea.id : null} onPick={app.pickTea} />
 
           <div
-            className="fade absolute inset-0 flex flex-col justify-center gap-[clamp(4px,1.6svh,16px)] pr-4 pb-[84px] lg:gap-2 lg:pb-[84px] short:gap-1 short:pb-[70px]"
+            className="fade absolute inset-0 flex flex-col justify-center gap-[calc(12*var(--u))] pr-4 pb-[calc(84*var(--u))] wide:gap-[calc(6*var(--u))] wide:pb-[calc(54*var(--u))]"
             data-show={Boolean(tea) && !state.listOpen && !steeping}
             aria-hidden={!(tea && !state.listOpen && !steeping)}
           >
@@ -236,9 +255,9 @@ export function Ink({ app, look, onLook }) {
               onChange={(temp) => app.setSetup({ temp })}
               format={(c) => `${c} °C`}
             />
-            <button className="t-word slip slip-mid pour mt-2 self-start whitespace-nowrap lg:mt-4 short:mt-1" tabIndex={showChange ? 0 : -1} onClick={app.pour}>
+            <BrushButton className="pour mt-[calc(10*var(--u))] self-start whitespace-nowrap" tabIndex={showChange ? 0 : -1} onClick={app.pour}>
               <PourWord seconds={next} />
-            </button>
+            </BrushButton>
           </div>
         </div>
 
@@ -248,25 +267,25 @@ export function Ink({ app, look, onLook }) {
         {/* the gaiwan: centre at first, right for the list and sliders, back to centre once you Pour */}
         <div
           className="ware pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center justify-center"
-          style={{ transform: aside ? 'translateX(min(28%, 260px))' : steeping ? 'translateY(var(--steep-drop))' : 'none' }}
+          style={{ transform: aside ? `translateX(${state.listOpen ? 'var(--list-aside)' : 'var(--set-aside)'})` : steeping ? 'translateY(var(--steep-drop))' : 'none' }}
         >
-          <div className="pointer-events-auto relative flex flex-col items-center gap-2">
+          <div className="pointer-events-auto relative flex flex-col items-center gap-[calc(12*var(--u))]">
             {alertAt && <PourStream key={alertAt} />}
             {/* the start screen's name and what the app is, above the gaiwan, gone once you tap it */}
             <div
-              className="fade absolute bottom-full mb-6 flex flex-col items-center whitespace-nowrap"
+              className="fade absolute bottom-full mb-[calc(24*var(--u))] flex flex-col items-center whitespace-nowrap"
               data-show={!started}
               aria-hidden={started}
             >
               <h1 className="t-name m-0 font-normal text-ink">Steep by steep</h1>
-              <p className="t-word m-0 text-[22px] text-ink-muted lg:text-[28px]">a steep timer for Chinese tea</p>
+              <p className="t-word tagline m-0 text-ink-muted">a steep timer for Chinese tea</p>
             </div>
             <button
               ref={ware}
               className="tilt block disabled:pointer-events-none"
               disabled={!tappable}
               data-lid={lid}
-              data-aside={Boolean(aside)}
+              data-aside={state.listOpen ? 'list' : aside ? 'setup' : undefined}
               onClick={tapWare}
               aria-label={showPour ? 'Pour' : 'gaiwan'}
             >
@@ -274,30 +293,29 @@ export function Ink({ app, look, onLook }) {
             </button>
             {/* between steeps Pour, or on the start screen "tap to brew", in the same spot under the gaiwan */}
             <div className="grid justify-items-center">
-              <button
-                className="t-word slip slip-mid pour fade col-start-1 row-start-1 whitespace-nowrap"
+              <BrushButton
+                className="pour fade col-start-1 row-start-1 whitespace-nowrap"
                 data-show={showPour && steeping}
                 aria-hidden={!(showPour && steeping)}
                 onClick={app.pour}
                 tabIndex={showPour && steeping ? 0 : -1}
               >
                 <PourWord seconds={next} />
-              </button>
-              <button
-                className="t-word slip slip-mid fade col-start-1 row-start-1 self-center whitespace-nowrap"
+              </BrushButton>
+              <BrushButton
+                className="pour fade col-start-1 row-start-1 self-center whitespace-nowrap"
                 data-show={showHint}
                 aria-hidden={!showHint}
                 onClick={tapWare}
                 tabIndex={showHint ? 0 : -1}
               >
                 tap to brew
-              </button>
+              </BrushButton>
             </div>
           </div>
         </div>
       </section>
       </div>
-      <LookPicker look={look} onLook={onLook} show={screen === 'start'} />
       {flight && <TeaFlight key={flight.at} at={flight.at} tea={tea} grams={flight.grams} from={flight.from} name={name} ware={ware} />}
       {alertAt && <Wash key={alertAt} />}
     </main>

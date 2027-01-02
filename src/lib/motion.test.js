@@ -21,7 +21,7 @@ describe('motion', () => {
     expect(a.leaves).toBe(6)
     expect(wareSize(300)).toBeGreaterThan(wareSize(150))
     // no water has been poured yet, so nothing may look like it
-    expect(a).toMatchObject({ level: 0, steam: 0, dark: 0 })
+    expect(a).toMatchObject({ level: 0, dark: 0 })
   })
   it('holds as much water as the teaware does', () => {
     const at = (ml) => wareLook('steep', { ...setup, ml }, 0.5, 9000).level

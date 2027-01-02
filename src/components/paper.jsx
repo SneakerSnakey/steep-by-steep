@@ -33,7 +33,7 @@ const SPOT_LIST = (() => {
 // the gaiwan, its pour-off bowl, the calligraphy and the words (a ring by the gaiwan reads as
 // part of it); .shots/rings.mjs checks this at phone, tablet and laptop sizes.
 const RING_SPOTS = [
-  [14, 28, 12, 0.8, 10, 45],
+  [57, 5, 12, 0.8, 10, 52],
   [9, 58, 13, 2.4, 8, 82],
   [5, 77, 11, 4.1, 62, 9],
   [24, 46, 14, 5.2, 22, 62],
@@ -100,7 +100,7 @@ export function Paper({ age = 0 }) {
           <svg
             key={i}
             viewBox="0 0 100 100"
-            className="aging absolute top-[var(--ry)] left-[var(--rx)] overflow-visible lg:top-[var(--ly)] lg:left-[var(--lx)]"
+            className="aging absolute top-[var(--ry)] left-[var(--rx)] overflow-visible wide:top-[var(--ly)] wide:left-[var(--lx)]"
             style={{
               '--rx': `${x}%`,
               '--ry': `${y}%`,

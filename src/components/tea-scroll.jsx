@@ -118,8 +118,8 @@ export function TeaScroll({ open, picked, onPick }) {
   const gone = (t) => (picked === t.id ? { visibility: 'hidden' } : undefined)
   return (
     <div className="tea-scroll absolute inset-0 flex items-center" data-open={open} aria-hidden={!open}>
-      <div ref={bar} className="relative -ml-4 lg:ml-1" style={{ visibility: 'hidden' }}>
-        <div ref={rod} className="absolute -inset-x-1.5 top-1.5 h-4 lg:-inset-x-4 lg:h-6">
+      <div ref={bar} className="relative -ml-3 wide:ml-1" style={{ visibility: 'hidden' }}>
+        <div ref={rod} className="absolute -inset-x-1.5 top-1.5 h-[calc(16*var(--u))] wide:-inset-x-4 wide:h-[calc(24*var(--u))]">
           <Rod />
         </div>
         <div ref={hang} className="relative origin-top">
@@ -132,7 +132,7 @@ export function TeaScroll({ open, picked, onPick }) {
               {TEAS.map((t) => (
                 <li key={t.id}>
                   <button
-                    className="tea-row t-word flex w-full items-center gap-1.5 whitespace-nowrap text-left text-ink lg:gap-4"
+                    className="tea-row t-word flex w-full items-center gap-[calc(8*var(--u))] whitespace-nowrap text-left text-ink wide:gap-[calc(14*var(--u))]"
                     onClick={(e) => pick(t, e)}
                     tabIndex={open ? 0 : -1}
                   >
@@ -146,6 +146,10 @@ export function TeaScroll({ open, picked, onPick }) {
                           </span>
                         </span>
                       ))}
+                    </span>
+                    {/* how hot its water should be, the same size on every row */}
+                    <span className="tea-heat" style={gone(t)} aria-label={`${t.ideal} degrees`}>
+                      {t.ideal}°
                     </span>
                   </button>
                 </li>

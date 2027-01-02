@@ -6,6 +6,7 @@ export const TEAS = [
   {
     id: 'green',
     name: 'green tea',
+    colour: '#a3b23c',
     short: 'green tea',
     ideal: 80,
     first: 15,
@@ -21,6 +22,7 @@ export const TEAS = [
   {
     id: 'yellow',
     name: 'yellow tea',
+    colour: '#e3b62f',
     short: 'yellow tea',
     ideal: 85,
     first: 15,
@@ -36,6 +38,7 @@ export const TEAS = [
   {
     id: 'white',
     name: 'white tea',
+    colour: '#dcc27c',
     short: 'white tea',
     ideal: 80,
     first: 28,
@@ -57,6 +60,7 @@ export const TEAS = [
   {
     id: 'light-oolong',
     name: 'light oolong',
+    colour: '#c9b22f',
     short: 'light oolong',
     ideal: 95,
     first: 15,
@@ -78,6 +82,7 @@ export const TEAS = [
   {
     id: 'dark-oolong',
     name: 'dark oolong',
+    colour: '#c0662a',
     short: 'dark oolong',
     ideal: 100,
     first: 10,
@@ -95,6 +100,7 @@ export const TEAS = [
   {
     id: 'red',
     name: 'red tea',
+    colour: '#b3361c',
     short: 'red tea',
     ideal: 90,
     first: 10,
@@ -112,6 +118,7 @@ export const TEAS = [
   {
     id: 'sheng',
     name: 'sheng pu-erh',
+    colour: '#c98f2b',
     short: 'sheng pu-erh',
     ideal: 95,
     first: 10,
@@ -133,6 +140,7 @@ export const TEAS = [
   {
     id: 'shu',
     name: 'shu pu-erh',
+    colour: '#84452a',
     short: 'shu pu-erh',
     ideal: 100,
     first: 15,

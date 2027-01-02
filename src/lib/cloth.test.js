@@ -8,9 +8,9 @@ describe('the torn cloth of the tea banner', () => {
     expect(clothPath(phone)).toBe(clothPath(phone))
   })
 
-  it('has four holes and never tears past its margins beside the list', () => {
+  it('has three holes and never tears past its margins beside the list', () => {
     const [outline, ...holes] = clothPath(phone).split('Z').filter(Boolean)
-    expect(holes).toHaveLength(4)
+    expect(holes).toHaveLength(3)
     const points = outline.slice(1).split('L').map((p) => p.split(' ').map(Number))
     for (const [x, y] of points) {
       expect(x).toBeGreaterThanOrEqual(0)
