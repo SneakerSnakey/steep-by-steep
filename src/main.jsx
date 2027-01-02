@@ -17,7 +17,7 @@ const FONTS = ['Words', '"Nanum Brush Script"']
 const fonts = ff
   ? Promise.all([
       ...FONTS.map((f) => ff.load(`40px ${f}`, 'ag0123456789')),
-      ff.load('40px "Tea Glyphs"', '小心一'),
+      ff.load('40px "Tea Glyphs"', '小心'),
     ]).catch(() => {})
   : Promise.resolve()
 const ready = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')))

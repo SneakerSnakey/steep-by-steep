@@ -14,7 +14,7 @@ import { SteepCount } from '@/components/steep-count'
 import { TeaFlight } from '@/components/tea-flight'
 import { TeaScroll } from '@/components/tea-scroll'
 import { Slider } from '@/components/ui/slider'
-import { GRAMS, MLS, TEMPS, TEAS, mlLabel } from '@/data/teas'
+import { GRAMS, MLS, TEMPS, mlLabel } from '@/data/teas'
 import { paperAge, paperColor } from '@/lib/age'
 
 // the tea name stays quiet in half ink; the tea list's title "Pick your tea" is bold, full ink
@@ -78,20 +78,7 @@ export function Ink({ app }) {
   const ware = useRef(null)
   const name = useRef(null)
   const sheet = useRef(null)
-  const [ring, setRing] = useState(null) // the last tap on the gaiwan or the bare paper: { at, x, y }
-  const ripple = (x, y) => setRing({ at: Date.now(), x, y })
-  const [drawn, setDrawn] = useState(false) // there's something of yours on the paper
-  const [wipedAt, setWipedAt] = useState(null)
-  const wipe = () => {
-    setDrawn(false)
-    setWipedAt(Date.now())
-  }
-  // a new tea starts on a clean sheet
-  const wasSteeping = useRef(false)
-  useEffect(() => {
-    if (wasSteeping.current && !tea) wipe()
-    wasSteeping.current = steeping
-  }, [steeping, tea])
+  const [ring, setRing] = useState(null) // the last tap on the gaiwan that opened the tea list: { at, x, y }
   const [hintReady, setHintReady] = useState(false) // once the gaiwan has painted
   useEffect(() => {
     const id = setTimeout(() => setHintReady(true), 1200)
@@ -103,7 +90,7 @@ export function Ink({ app }) {
     if (showPour) app.pour()
     else if (screen === 'start') {
       const box = ware.current.getBoundingClientRect()
-      ripple(box.left + box.width / 2, box.top + box.height * 0.6)
+      setRing({ at: Date.now(), x: box.left + box.width / 2, y: box.top + box.height * 0.6 })
       app.openList()
     }
   }
@@ -139,8 +126,8 @@ export function Ink({ app }) {
     >
       <Paper age={age} />
       <div className="grain" aria-hidden="true" />
-      <InkWater steep={state} running={running} colour={(tea ?? TEAS[0]).colour} ring={ring} ware={ware} />
-      <Drawing sheet={sheet} wipedAt={wipedAt} onDrawn={() => setDrawn(true)} onTap={ripple} />
+      <InkWater steep={state} running={running} ring={ring} ware={ware} />
+      <Drawing sheet={sheet} />
       {/* the paper fills any screen; everything on it stays together in the middle of a very wide one */}
       <div
         data-stage
@@ -172,15 +159,19 @@ export function Ink({ app }) {
           >
             change tea
           </ScrapButton>
-          <ScrapButton
-            className="fade col-start-1 row-start-1 justify-self-start"
-            data-show={showDiscard}
-            aria-hidden={!showDiscard}
-            tabIndex={showDiscard ? 0 : -1}
-            onClick={app.discard}
-          >
-            discard steep
-          </ScrapButton>
+          {/* which steep this is, on a seal beside the button that takes it back */}
+          <div className="pointer-events-none col-start-1 row-start-1 flex items-center gap-[calc(9*var(--u))] justify-self-start">
+            <ScrapButton
+              className="fade pointer-events-auto"
+              data-show={showDiscard}
+              aria-hidden={!showDiscard}
+              tabIndex={showDiscard ? 0 : -1}
+              onClick={app.discard}
+            >
+              discard steep
+            </ScrapButton>
+            <SteepCount steep={state.steep} show={steeping} />
+          </div>
         </div>
       </header>
 
@@ -202,21 +193,12 @@ export function Ink({ app }) {
         <ScrapButton cut={2} className="fade pointer-events-auto" data-show={steeping} aria-hidden={!steeping} tabIndex={steeping ? 0 : -1} onClick={app.toggleSound}>
           {quiet ? 'unmute' : 'mute'}
         </ScrapButton>
-        {/* takes your own brush strokes off the paper */}
-        <ScrapButton cut={0} className="fade pointer-events-auto" data-show={drawn} aria-hidden={!drawn} tabIndex={drawn ? 0 : -1} onClick={wipe}>
-          wipe
-        </ScrapButton>
-      </div>
-
-      {/* which steep this is, under the discard button */}
-      <div className="pointer-events-none absolute left-edge top-[calc(178*var(--u)+env(safe-area-inset-top))] z-10 wide:top-[calc(268*var(--u))]">
-        <SteepCount steep={state.steep} running={running} show={steeping} />
       </div>
 
       {/* the timer, painted by the brush: on the left beside the calligraphy on a phone, top centre
           on a laptop. Shown only while it counts down */}
       <div
-        className="fade fade-timer pointer-events-none absolute left-edge top-[calc(226*var(--u)+env(safe-area-inset-top))] z-10 wide:left-1/2 wide:top-[calc(26*var(--u))]"
+        className="fade fade-timer pointer-events-none absolute left-edge top-[calc(184*var(--u)+env(safe-area-inset-top))] z-10 wide:left-1/2 wide:top-[calc(26*var(--u))]"
         data-show={running}
         aria-hidden={!running}
         aria-live="polite"

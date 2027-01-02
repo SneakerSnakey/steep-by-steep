@@ -197,26 +197,27 @@ body {
 }
 
 /* which steep this is */
-.steep-count {
-  gap: 0.45em;
-}
 .seal {
   display: grid;
   place-items: center;
-  width: 1.5em;
-  min-height: 1.5em;
-  padding: 0.12em 0;
-  line-height: 1.04;
-  writing-mode: vertical-rl;
-  color: color-mix(in srgb, var(--paper), #fff6e2 55%);
+  min-width: 0.84em;
+  height: 0.84em;
+  padding: 0 0.14em 0.06em;
+  -webkit-text-stroke: 0.03em currentColor;
+  font-family: 'Nanum Brush Script', cursive;
+  font-size: calc(35 * var(--u));
+  line-height: 1;
+  color: color-mix(in srgb, var(--paper), #fff6e2 62%);
   background: var(--seal);
-  border-radius: 0.16em;
+  border-radius: 0.14em;
   filter: url(#dry-brush);
   rotate: -3deg;
   animation: stamp 0.5s var(--slow) 0.35s both;
 }
-.seal[data-long='true'] {
-  font-size: 0.8em;
+@media (min-aspect-ratio: 1/1) {
+  .seal {
+    font-size: max(22px, 54 * var(--u));
+  }
 }
 @keyframes stamp {
   from {
